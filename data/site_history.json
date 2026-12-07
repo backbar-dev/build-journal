@@ -1,7 +1,67 @@
 {
  "repo": "backbar-dev/southbay-site",
- "public": false,
+ "public": true,
  "commits": [
+  {
+   "sha": "0cfc51ae007a445c7bf568a85b710768c94fb017",
+   "short": "0cfc51a",
+   "at": {
+    "utc": "2026-12-07T23:26:07Z",
+    "date": "8 December 2026",
+    "short": "8 Dec",
+    "time": "10:26 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-08"
+   },
+   "subject": "The site's repository was published",
+   "private": false,
+   "published": true
+  },
+  {
+   "sha": "fb72880f628cdcf401f3e7d64849d2ce7e050989",
+   "short": "fb72880",
+   "at": {
+    "utc": "2026-12-07T22:33:18Z",
+    "date": "8 December 2026",
+    "short": "8 Dec",
+    "time": "9:33 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-08"
+   },
+   "subject": "Noticeboard: the owner-approved vocabulary, wording approved, and the journal's address",
+   "private": true,
+   "published": false
+  },
+  {
+   "sha": "644e0f9df43031942b32e44a9828e9a21ee2dc86",
+   "short": "644e0f9",
+   "at": {
+    "utc": "2026-12-07T14:22:57Z",
+    "date": "8 December 2026",
+    "short": "8 Dec",
+    "time": "1:22 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-08"
+   },
+   "subject": "Allow only known file types, and read any file that starts with < as XML",
+   "private": true,
+   "published": false
+  },
+  {
+   "sha": "f04faee6f9035d8f87c3c7a859db4c1cce8a9121",
+   "short": "f04faee",
+   "at": {
+    "utc": "2026-12-07T13:56:34Z",
+    "date": "8 December 2026",
+    "short": "8 Dec",
+    "time": "12:56 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-08"
+   },
+   "subject": "Raw HTML off, with the template's safe shortcodes",
+   "private": true,
+   "published": false
+  },
   {
    "sha": "2021f18e589f6d0207443dd018526df11857465e",
    "short": "2021f18",
@@ -13,7 +73,9 @@
     "zone": "AEDT",
     "iso_date": "2026-12-07"
    },
-   "subject": "Member wording for the access labels"
+   "subject": "Member wording for the access labels",
+   "private": true,
+   "published": false
   },
   {
    "sha": "62748b702df1c22293793c42f42b27a7c552871c",
@@ -26,7 +88,9 @@
     "zone": "AEDT",
     "iso_date": "2026-12-07"
    },
-   "subject": "Footer: How this was built points at the site's page in the build journal"
+   "subject": "Footer: How this was built points at the site's page in the build journal",
+   "private": true,
+   "published": false
   },
   {
    "sha": "d166e2339b8f6ecc272706e1132e0fe11446dc31",
@@ -39,7 +103,9 @@
     "zone": "AEDT",
     "iso_date": "2026-12-07"
    },
-   "subject": "The club's website: the season, the fleet, the noticeboard, the server strip and the members' handbook"
+   "subject": "The club's website: the season, the fleet, the noticeboard, the server strip and the members' handbook",
+   "private": true,
+   "published": false
   },
   {
    "sha": "bcca7c39edfbd9010409fa31adb5163b20dca3fc",
@@ -52,7 +118,9 @@
     "zone": "AEDT",
     "iso_date": "2026-12-07"
    },
-   "subject": "Set up with init.sh: South Bay Sailing Club, public, no editor"
+   "subject": "Set up with init.sh: South Bay Sailing Club, public, no editor",
+   "private": true,
+   "published": false
   },
   {
    "sha": "777b62448e03658bb78fdf0bf426cf43d95ab431",
@@ -65,8 +133,14 @@
     "zone": "AEDT",
     "iso_date": "2026-12-07"
    },
-   "subject": "Start from vps-static-site-template f4e87da"
+   "subject": "Start from vps-static-site-template f4e87da",
+   "private": true,
+   "published": false
   }
  ],
- "withheld": 0
+ "withheld": 0,
+ "withheld_by_part": {
+  "private": 0,
+  "public": 0
+ }
 }

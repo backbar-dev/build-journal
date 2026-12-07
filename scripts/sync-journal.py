@@ -14,8 +14,11 @@ each record's display state, each fix's pull request), and writes:
                                      its rounds and its rejected builds
   content/apps/<app>.md              one page per app
   data/briefs.json                   every app's brief, for "Make your own"
-  data/site_history.json             the club's website's edit history, from a
-                                     checkout of backbar-dev/southbay-site
+  data/site_history.json             the club's website's edit history: before
+                                     the publish from a checkout of
+                                     backbar-dev/southbay-site-history, and
+                                     from the publish on from the public
+                                     backbar-dev/southbay-site
 
   scripts/sync-journal.py [EXAMPLES_DIR] [SITE_DIR]
                           (defaults ../backbar-examples and ../southbay-site)
@@ -137,63 +140,112 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
 SITE_REPO = "backbar-dev/southbay-site"
 
 
+PUBLISHED = "The site's repository was published"
+
+
+def _private_history(site: str) -> list[dict] | None:
+    """The edits before the repository was published, from a checkout of
+    the private history repository (backbar-dev/southbay-site-history).
+    None when it cannot be read."""
+    if not (os.path.isdir(os.path.join(site, ".git")) or os.path.isfile(os.path.join(site, ".git"))):
+        print(f"warning: no checkout of the site's private history at {site}; the edits already copied are kept",
+              file=sys.stderr)
+        return None
+    f = subprocess.run(["git", "-C", site, "fetch", "-q", "origin"], capture_output=True, text=True, timeout=120)
+    if f.returncode != 0:
+        print(f"warning: could not fetch {site}; the edits already copied are kept", file=sys.stderr)
+        return None
+    try:
+        log = subprocess.run(["git", "-C", site, "log", "origin/main", "--format=%H%x09%cI%x09%s"],
+                             capture_output=True, text=True, check=True, timeout=60).stdout
+    except (subprocess.SubprocessError, OSError) as e:
+        print(f"warning: could not read the history in {site} ({e}); the edits already copied are kept",
+              file=sys.stderr)
+        return None
+    out = []
+    for ln in log.splitlines():
+        sha, when, subject = ln.split("\t", 2)
+        out.append({"sha": sha, "when": when, "subject": subject, "root": False})
+    return out
+
+
+def _public_history() -> list[dict] | None:
+    """The edits from the publish on, from the public repository through
+    GitHub's API. None when it cannot be read."""
+    try:
+        out = subprocess.run(
+            ["gh", "api", "--paginate", f"repos/{SITE_REPO}/commits",
+             "-q", '.[] | [.sha, .commit.committer.date, (.commit.message | split("\n")[0]), (.parents | length)] | @tsv'],
+            capture_output=True, text=True, check=True, timeout=120).stdout
+    except (subprocess.SubprocessError, FileNotFoundError):
+        print(f"warning: could not read {SITE_REPO}'s commits; the edits already copied are kept", file=sys.stderr)
+        return None
+    rows = []
+    for ln in out.splitlines():
+        if ln.strip():
+            sha, when, subject, parents = ln.split("\t", 3)
+            rows.append({"sha": sha, "when": when, "subject": subject, "root": parents.strip() == "0"})
+    return rows
+
+
 def write_site_history(site: str, validate) -> int:
-    """The club's website's real edit history: each commit on its main branch,
-    with its date, its subject and, once the repository is public, a link.
-    Authors' names and addresses are never read. A commit whose subject fails
-    the leak check is left out and counted as withheld, and the run reports
-    it. When the checkout cannot be read, the history already copied is kept.
-    Returns the number of problems."""
+    """The club's website's real edit history, in two parts.
+
+    Edits before the repository was published come from the private history
+    checkout and are listed with their date and subject only, never a link.
+    Edits from the publish on come from the public repository, with links.
+    The publish commit re-commits the last private edit, so it is listed once,
+    as "The site's repository was published", and counted once. Authors are
+    never read. A commit whose subject fails the leak check is left out,
+    counted as withheld and reported in the exit status. When a part cannot
+    be read, that part as already copied is kept. Returns the number of
+    problems."""
     path = os.path.join(ROOT, "data", "site_history.json")
     try:
         with open(path, encoding="utf-8") as f:
             before = json.load(f)
     except (OSError, ValueError):
         before = {}
-    out = {"repo": SITE_REPO, "public": None, "commits": None, "withheld": 0}
-    log = None
-    if os.path.isdir(os.path.join(site, ".git")) or os.path.isfile(os.path.join(site, ".git")):
-        f = subprocess.run(["git", "-C", site, "fetch", "-q", "origin"], capture_output=True, text=True, timeout=120)
-        if f.returncode != 0:
-            print(f"warning: could not fetch {site}; the history already copied is kept", file=sys.stderr)
-        else:
-            try:
-                log = subprocess.run(["git", "-C", site, "log", "origin/main", "--format=%H%x09%cI%x09%s"],
-                                     capture_output=True, text=True, check=True, timeout=60).stdout
-            except (subprocess.SubprocessError, OSError) as e:
-                print(f"warning: could not read the history in {site} ({e}); the history already copied is kept",
-                      file=sys.stderr)
-    else:
-        print(f"warning: no checkout of {SITE_REPO} at {site}; the history already copied is kept", file=sys.stderr)
+    prev = before.get("commits") or []
+    deny = validate.load_denylist()
     problems = 0
-    if log is None:
-        out["commits"] = before.get("commits")
-        out["withheld"] = before.get("withheld", 0)
-    else:
-        deny = validate.load_denylist()
-        commits = []
-        for ln in log.splitlines():
-            sha, when, subject = ln.split("\t", 2)
+    withheld = {"private": 0, "public": 0}
+    parts = {}
+    for part, rows in (("public", _public_history()), ("private", _private_history(site))):
+        if rows is None:
+            # Only entries written by this two-part sync say which part they
+            # belong to; older entries are not guessed at.
+            parts[part] = [c for c in prev if "private" in c and bool(c["private"]) == (part == "private")]
+            withheld[part] = (before.get("withheld_by_part") or {}).get(part, 0)
+            continue
+        kept = []
+        for r in rows:
+            subject = PUBLISHED if (part == "public" and r["root"]) else r["subject"]
             subject = re.sub(r"\s*\[skip ci\]", "", subject).strip()
             subject = re.sub(r"\s*\(#\d+\)$", "", subject).strip().rstrip(".").strip()
             found = validate.leak_problems({"subject": subject}, deny)
             if found:
                 problems += 1
-                out["withheld"] += 1
-                print(f"site history: commit {sha[:7]} is withheld: {'; '.join(found)}", file=sys.stderr)
+                withheld[part] += 1
+                print(f"site history: commit {r['sha'][:7]} is withheld: {'; '.join(found)}", file=sys.stderr)
                 continue
-            commits.append({"sha": sha, "short": sha[:7], "at": local(
-                dt.datetime.fromisoformat(when).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")),
-                "subject": subject})
-        out["commits"] = commits
+            kept.append({"sha": r["sha"], "short": r["sha"][:7], "at": local(
+                dt.datetime.fromisoformat(r["when"].replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+                .strftime("%Y-%m-%dT%H:%M:%SZ")),
+                "subject": subject, "private": part == "private", "published": part == "public" and r["root"]})
+        parts[part] = kept
+    commits = sorted(parts["public"] + parts["private"], key=lambda c: c["at"]["utc"], reverse=True)
     try:
         vis = subprocess.run(["gh", "repo", "view", SITE_REPO, "--json", "visibility", "-q", ".visibility"],
                              capture_output=True, text=True, check=True, timeout=60).stdout.strip()
-        out["public"] = vis == "PUBLIC"
+        public = vis == "PUBLIC"
     except (subprocess.SubprocessError, FileNotFoundError):
-        out["public"] = False
+        public = bool(before.get("public"))
+    out = {"repo": SITE_REPO, "public": public, "commits": commits or None,
+           "withheld": withheld["private"] + withheld["public"], "withheld_by_part": withheld}
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write("\n")
     return problems
 
 

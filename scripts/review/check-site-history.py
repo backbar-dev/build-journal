@@ -65,6 +65,9 @@ def main(argv) -> int:
     tmp = tempfile.mkdtemp(prefix="site-history-")
     repo = os.path.join(tmp, "journal")
     shutil.copytree(HERE, repo, ignore=shutil.ignore_patterns(".git", "public", "resources"))
+    # Start from no copied history, so the checks see only the fake sites'
+    # edits (the sync keeps a part it cannot read from the previous file).
+    os.remove(os.path.join(repo, "data", "site_history.json"))
     # hugo.toml sets enableGitInfo, so the copy needs a repository of its own.
     run("git", "init", "-q", repo)
     run("git", "-C", repo, "add", "-A")
