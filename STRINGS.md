@@ -165,3 +165,9 @@ evidence) comes from the build records in backbar-dev/examples
 - When an edit's message fails the privacy check: Not yet available. 1 edit is not listed, because its message did not pass the privacy check. (2 edits are not listed, because their messages did not pass the privacy check.)
 - While the repository is private: Not yet available. The links to each commit are published when the site's repository is made public.
 - Without a history: Not yet available. The site's edit history has not been copied into the build journal.
+
+### The club's website: the two-part history (provisional, awaiting the owner)
+
+- The publish commit's row: The site's repository was published. The commit is 0cfc51a.
+- A row from before the publish: the date and the subject only, such as "Member wording for the access labels.", with no commit named.
+- Under the history, when it holds edits from before the publish: Edits made before the site's repository was published are listed without links, because that part of its history is kept private.

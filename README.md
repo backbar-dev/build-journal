@@ -26,9 +26,12 @@ request's title and merge date with `gh`. It also writes one page per app under 
 brief, the time, the AI expenditure, the decisions, the first failures and
 the rejected builds, with every missing item shown as not yet available) and
 `data/briefs.json` for "Make your own". With a checkout of
-backbar-dev/southbay-site beside this one (`SITE=`), it also writes
-`data/site_history.json`, the club's website's edit history (dates and
-subjects only, never an author), for `/apps/website/`. Commit the files it writes under
+backbar-dev/southbay-site-history beside this one (`SITE=`, default
+`../southbay-site-history`; a checkout of any other repository is refused), it also writes `data/site_history.json`, the club's
+website's edit history for `/apps/website/`: the edits before the site's
+repository was published, from that private checkout, with dates and
+subjects only; and the edits from the publish on, read from the public
+backbar-dev/southbay-site with links. Authors are never read. Commit the files it writes under
 `data/`, `content/builds/` and `content/apps/`, because the server builds
 from this repository alone.
 

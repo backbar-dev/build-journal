@@ -51,6 +51,6 @@ hugo-version:
 ## journal: copy the build journal in from backbar-dev/examples, checked by
 ## its own validators. EXAMPLES is a checkout of that repository.
 EXAMPLES ?= ../backbar-examples
-SITE ?= ../southbay-site
+SITE ?= ../southbay-site-history
 journal:
 	$(PYTHON) scripts/sync-journal.py "$(EXAMPLES)" "$(SITE)"
