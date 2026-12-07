@@ -125,7 +125,7 @@ def main(argv) -> int:
     check("stop: no doubled full stop", ".." not in m, re.search(r"\S*\.\.\s*\S*", m).group(0) if ".." in m else "")
 
     # 3. Hostile subjects: an address, a home path, a deny-list entry.
-    for tag, bad in (("email", "Thanks to jo.bloggs@club.org.au for the photos"),
+    for tag, bad in (("email", "Thanks to jo.bloggs@mail.example.com for the photos"),
                      ("home", "Moved /Users/jo/notes into the handbook"),
                      ("deny", "Tessa Hostile wrote the fleet page")):
         site = fake_site(tmp, tag, ["Start from the template", bad, "Fix the fleet page"])
