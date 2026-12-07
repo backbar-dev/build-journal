@@ -1,0 +1,574 @@
+{
+ "prs": [
+  {
+   "mergedAt": "2026-12-06T11:56:16Z",
+   "number": 51,
+   "state": "MERGED",
+   "title": "Child records, table aliases and matrix rows in a state",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T11:56:16Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "10:56 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   },
+   "findings": [
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.1",
+     "text": "Child records: child_of, CreateUnder, and a mutation run for the parent link."
+    },
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.3",
+     "text": "testkit can seed a record in a given state for an action."
+    },
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.4",
+     "text": "Ownership conditions work under a table alias, and kitlint warns otherwise."
+    },
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.10",
+     "text": "A child record's parent column could be forged; found while fixing 3.1."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T12:08:12Z",
+   "number": 52,
+   "state": "MERGED",
+   "title": "gateway: a display name on the dev sign-in stand-in",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/52",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T12:08:12Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "11:08 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   },
+   "findings": [
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.7",
+     "text": "The development sign-in has a display name."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T12:08:19Z",
+   "number": 29,
+   "state": "MERGED",
+   "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
+   "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+   "repo": "vps-app-template",
+   "merged": {
+    "utc": "2026-12-06T12:08:19Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "11:08 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   },
+   "findings": [
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.2",
+     "text": "The template wires the declaration flag and its generate step."
+    },
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.5",
+     "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+    },
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.6",
+     "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+    },
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.8",
+     "text": "The template's CI runs kitmutate -ops, and the mutation run on access changes, by default."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T12:12:03Z",
+   "number": 53,
+   "state": "MERGED",
+   "title": "kitlint: a provisional decision marked HARD is listed first, and loudly",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/53",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T12:12:03Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "11:12 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   },
+   "findings": [
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.6",
+     "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T12:22:28Z",
+   "number": 30,
+   "state": "MERGED",
+   "title": "The palette error, in the owner's plainer wording",
+   "url": "https://github.com/uppertoe/vps-app-template/pull/30",
+   "repo": "vps-app-template",
+   "merged": {
+    "utc": "2026-12-06T12:22:28Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "11:22 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   },
+   "findings": [
+    {
+     "build": "requests-round-3",
+     "app": "requests",
+     "title": "Requests",
+     "round": 3,
+     "finding": "3.5",
+     "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T19:46:59Z",
+   "number": 58,
+   "state": "MERGED",
+   "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T19:46:59Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "6:46 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.8",
+     "text": "Tests outside the matrix: already fixed by 4.2 before the round, on a kit the round did not use."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.2",
+     "text": "kitmutate names the failing tests outside the matrix, and testkit.SkipInMutationRun keeps them out."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.3",
+     "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T19:47:05Z",
+   "number": 59,
+   "state": "MERGED",
+   "title": "kitlint: a provisional decision read to its end, and counted",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T19:47:05Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "6:47 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.5",
+     "text": "The unattended path covers per-table rules and matrix cells."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.6",
+     "text": "kitlint reads a provisional decision to its end."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T19:47:11Z",
+   "number": 60,
+   "state": "MERGED",
+   "title": "Design docs: a note on file uploads, and a roadmap",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/60",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T19:47:11Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "6:47 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.8",
+     "text": "A design note on file uploads, and a roadmap."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T19:47:17Z",
+   "number": 32,
+   "state": "MERGED",
+   "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
+   "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+   "repo": "vps-app-template",
+   "merged": {
+    "utc": "2026-12-06T19:47:17Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "6:47 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.4",
+     "text": "The README says how to start offline, and init.sh removes the template's remote."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.5",
+     "text": "The unattended path covers per-table rules and matrix cells."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.7",
+     "text": "Visually-hidden text no longer widens a table on a phone."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T20:15:06Z",
+   "number": 57,
+   "state": "MERGED",
+   "title": "Records added for someone else: create: on_behalf:<role>",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T20:15:06Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "7:15 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.7",
+     "text": "Booking on a member's behalf: already fixed by 4.1 before the round, on a kit the round did not use."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.1",
+     "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T20:56:08Z",
+   "number": 34,
+   "state": "MERGED",
+   "title": "Kit v0.13.0 with signed identity in warn; recipes for records added for someone else, a list administrators keep, tests outside the matrix",
+   "url": "https://github.com/uppertoe/vps-app-template/pull/34",
+   "repo": "vps-app-template",
+   "merged": {
+    "utc": "2026-12-06T20:56:08Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "7:56 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.1",
+     "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it."
+    },
+    {
+     "build": "register-round-4",
+     "app": "register",
+     "title": "Register",
+     "round": 4,
+     "finding": "4.3",
+     "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T22:01:08Z",
+   "number": 66,
+   "state": "MERGED",
+   "title": "sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/66",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T22:01:08Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:01 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.1",
+     "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T22:01:24Z",
+   "number": 68,
+   "state": "MERGED",
+   "title": "testkit: tables with no owner column, explained, and an own cell on one refused",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/68",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T22:01:24Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:01 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.3",
+     "text": "testkit explains tables with no owner column."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T22:01:40Z",
+   "number": 67,
+   "state": "MERGED",
+   "title": "wallclock: the app's time zone, local times that refuse a change of the clocks, UTC stamps",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/67",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T22:01:40Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:01 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.2",
+     "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T22:01:56Z",
+   "number": 65,
+   "state": "MERGED",
+   "title": "kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole",
+   "url": "https://github.com/uppertoe/vps-app-kit/pull/65",
+   "repo": "vps-app-kit",
+   "merged": {
+    "utc": "2026-12-06T22:01:56Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:01 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.5",
+     "text": "kitlint judges each SQL statement by its own table and reads comments whole."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-06T22:02:08Z",
+   "number": 38,
+   "state": "MERGED",
+   "title": "init.sh keeps the links to the template",
+   "url": "https://github.com/uppertoe/vps-app-template/pull/38",
+   "repo": "vps-app-template",
+   "merged": {
+    "utc": "2026-12-06T22:02:08Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:02 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.6",
+     "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+    }
+   ]
+  },
+  {
+   "mergedAt": "2026-12-07T01:47:53Z",
+   "number": 35,
+   "state": "MERGED",
+   "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
+   "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+   "repo": "vps-app-template",
+   "merged": {
+    "utc": "2026-12-07T01:47:53Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "12:47 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "findings": [
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.1",
+     "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+    },
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.2",
+     "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+    },
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.4",
+     "text": "A week grid in the template."
+    },
+    {
+     "build": "bookings-round-5",
+     "app": "bookings",
+     "title": "Bookings",
+     "round": 5,
+     "finding": "5.6",
+     "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+    }
+   ]
+  }
+ ]
+}

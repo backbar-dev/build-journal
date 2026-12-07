@@ -6,7 +6,7 @@ PYTHON ?= python3
 # A build for the checks, kept out of the repository. Hugo empties it first.
 CHECK_DIR ?= $(or $(TMPDIR),/tmp)/site-check-$(notdir $(CURDIR))
 
-.PHONY: serve build access check snippet brands hugo-version
+.PHONY: serve build access check snippet brands hugo-version journal
 
 ## serve: preview the site at http://localhost:1313, rebuilt as you edit.
 serve: hugo-version
@@ -47,3 +47,9 @@ hugo-version:
 	older="$$(printf '%s\n%s\n' "$$have" "$$want" | awk -F. '{ printf "%05d%05d%05d %s\n", $$1, $$2, $$3, $$0 }' | sort | head -n1 | cut -d' ' -f2)"; \
 	if [ "$$have" != "$$want" ] && [ "$$older" = "$$have" ]; then echo "Hugo $$have is older than $$want, which the server builds with, and an older Hugo fails on the theme with errors that look like template faults, so do not edit the layouts to fix them. $$hint" >&2; exit 1; fi; \
 	if [ "$$have" != "$$want" ]; then echo "Hugo $$have is installed, but the server builds with $$want. The preview may differ from the live site." >&2; fi
+
+## journal: copy the build journal in from backbar-dev/examples, checked by
+## its own validators. EXAMPLES is a checkout of that repository.
+EXAMPLES ?= ../backbar-examples
+journal:
+	$(PYTHON) scripts/sync-journal.py "$(EXAMPLES)"

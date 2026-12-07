@@ -1,0 +1,28 @@
+{{- /* The timeline: every pull request a build led to, by the day it merged,
+  with the findings that led to it. From data/prs.json. */ -}}
+{{ define "main" }}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main jr">
+    {{ partial "hb/page-head.html" . }}
+    {{- $prs := hugo.Data.prs.prs -}}
+    <p>{{ len $prs }} pull requests to the kit and the app template came from the builds so far. Each entry names the gap that led to it.</p>
+    {{- $day := "" -}}
+    <ol class="jr-timeline">
+    {{- range $prs }}
+      {{- $d := cond (ne .merged nil) .merged.date "Not merged" -}}
+      {{- if ne $d $day }}{{ $day = $d }}<li class="jr-day"><h2>{{ $d }}</h2></li>{{ end }}
+      <li class="jr-event">
+        <p class="jr-event-head">{{ with .merged }}<span class="jr-time">{{ .time }}</span> {{ end }}<a href="{{ .url }}">{{ .repo }} #{{ .number }}</a></p>
+        <p class="jr-event-title">{{ .title | default "The title could not be read." }}</p>
+        <ul class="jr-plain">
+          {{- range .findings }}
+          <li><a href="{{ (site.GetPage (print "/builds/" .build)).RelPermalink }}#finding-{{ .finding }}">{{ .title }}, finding {{ .finding }}</a>: {{ .text }}</li>
+          {{- end }}
+        </ul>
+      </li>
+    {{- end }}
+    </ol>
+  </main>
+</div>
+{{ end }}

@@ -1,0 +1,23 @@
+{{- /* One evidence record as a row: its state, what was checked, when, how,
+  its counts (or "not counted") and its proof. */ -}}
+{{- $e := . -}}
+<li class="jr-ev">
+  <div class="jr-ev-state">{{ partial "jr/mark.html" $e._display.state }}</div>
+  <div class="jr-ev-body">
+    <p class="jr-ev-subject">{{ $e.subject }}</p>
+    {{- with $e.reason }}<p>{{ . }}</p>{{ end }}
+    <p class="jr-ev-meta">
+      {{- with $e._observed }}Observed on {{ .date }} at {{ .time }} {{ .zone }}.{{ else }}Never observed.{{ end }}
+      {{ $e.method }}
+    </p>
+    {{- with $e.counts }}
+    <p class="jr-ev-meta">{{ .pass }} passed, {{ .fail }} failed, {{ .error }} errors, {{ .not_checked }} not checked, {{ .not_applicable }} not applicable and {{ .accepted_exception }} accepted exceptions.</p>
+    {{- end }}
+    {{- with $e.excerpt }}<pre class="jr-excerpt">{{ . }}</pre>{{ end }}
+    <p class="jr-ev-meta">
+    {{- range $e.evidence }}
+      {{- if .url }}<a href="{{ .url }}">{{ .label }}</a>{{ else }}{{ .label }}: <span class="jr-missing">{{ .withheld }}</span>{{ end }}
+    {{- end }}
+    </p>
+  </div>
+</li>

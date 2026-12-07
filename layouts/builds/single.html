@@ -1,0 +1,93 @@
+{{- /* One build, from data/builds/<key>.json, which scripts/sync-journal.py
+  writes from the build journal. */ -}}
+{{ define "main" }}
+{{- $r := index hugo.Data.builds .Params.record -}}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main jr">
+    <nav class="hb-crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">Home</a></nav>
+    <header class="jr-head">
+      <p class="jr-kicker">Round {{ $r.round }}</p>
+      <h1>{{ $r.title }}</h1>
+      <p class="hb-lede">{{ $r.summary }}</p>
+    </header>
+    {{- if eq $r.recording "reconstructed" }}
+    <aside class="jr-notice">
+      <p><strong>This record was written after the build.</strong> It was put together from {{ delimit $r.reconstructed_from ", " ", and " }}.</p>
+    </aside>
+    {{- end }}
+    {{ partial "jr/facts.html" $r }}
+    {{- with $r.versions.note }}<p class="jr-note">{{ . }}</p>{{ end }}
+
+    <h2 id="result">The result</h2>
+    <p>{{ $r.result }}</p>
+    {{- with $r.maintainability }}<p>{{ . }}</p>{{ end }}
+
+    <h2 id="decisions">Decisions the builder made for the author</h2>
+    <p>Each decision is provisional until the author confirms it. A hard-to-undo decision blocks deployment until then.</p>
+    <ol class="jr-rows">
+      {{- range $r.decisions }}
+      <li><span class="jr-label">{{ if .hard }}Hard to undo{{ else }}Provisional{{ end }}</span><span>{{ .text }}</span></li>
+      {{- end }}
+    </ol>
+    {{- with $r.interventions.note }}<p class="jr-note">{{ . }}</p>{{ end }}
+    {{- with $r.interventions.hard_stops }}
+    <h3>Where a person was needed</h3>
+    <ul class="jr-plain">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+    <h3>Every call the builder made</h3>
+    <ul class="jr-plain">{{ range $r.interventions.soft_calls }}<li>{{ . }}</li>{{ end }}</ul>
+
+    <h2 id="first-failures">Checks that failed first</h2>
+    {{- with $r.first_failures_note }}<p class="jr-note">{{ . }}</p>{{ end }}
+    <ul class="jr-rows">
+      {{- range $r.first_failures }}
+      <li><span class="jr-label">{{ if eq .blame "app" }}The app{{ else if eq .blame "test" }}The builder's test{{ else if eq .blame "platform" }}The platform{{ else if eq .blame "brief" }}The brief{{ else }}Not known{{ end }}</span><span><code>{{ .check }}</code>. {{ with .why }}{{ . }}{{ else }}<span class="jr-missing">No reason was recorded.</span>{{ end }}</span></li>
+      {{- end }}
+    </ul>
+
+    <h2 id="mistakes">Mistakes the builder caught</h2>
+    <ul class="jr-rows">
+      {{- range $r.mistakes }}<li><span class="jr-label">{{ .caught_by | default "Not recorded" }}</span><span>{{ .text }}</span></li>{{ end }}
+    </ul>
+
+    <h2 id="improvements">What Backbar changed as a result</h2>
+    <p>Each gap the builder found was triaged as the platform's or the brief's. A platform gap is fixed in the platform, and a fresh agent then builds again.</p>
+    <ul class="jr-fixes">
+      {{- range $r.improvements }}
+      <li id="finding-{{ .finding }}">
+        <p class="jr-fix-head"><span class="jr-label">{{ .finding }} · {{ if eq .belongs "brief" }}The brief{{ else }}The platform{{ end }}</span></p>
+        <p>{{ .text }}</p>
+        <p class="jr-ev-meta">
+        {{- range ._prs }}<a href="{{ .url }}">{{ .repo }} #{{ .number }}</a>{{ with .title }}: {{ . }}{{ end }}{{ with .merged }} (merged {{ .date }}){{ else }} (not merged){{ end }}. {{ end }}
+        {{- range .fixed_by_commits }}Examples commit <code>{{ .commit }}</code>: {{ .title }} <span class="jr-missing">({{ .withheld }})</span>. {{ end }}
+        </p>
+        <p class="jr-ev-meta">Tested again by a fresh build: {{ .retested }}.</p>
+      </li>
+      {{- end }}
+    </ul>
+
+    <h2 id="left-out">What was left out</h2>
+    <ul class="jr-plain">{{ range $r.not_done }}<li>{{ . }}</li>{{ end }}</ul>
+
+    <h2 id="evidence">Evidence</h2>
+    <ul class="jr-evs">{{ range $r.evidence }}{{ partial "jr/evidence.html" . }}{{ end }}</ul>
+
+    <h2 id="links">Source, tests and deployment</h2>
+    <dl class="jr-links">
+      {{- range $k := slice "source" "tests" "access_matrix" "handover_declaration" "deploy_evidence" }}
+      {{- $l := index $r.links $k }}
+      <div><dt>{{ index (dict "source" "Source" "tests" "Tests" "access_matrix" "Access matrix" "handover_declaration" "Handover declaration" "deploy_evidence" "Deploy evidence") $k }}</dt>
+      <dd>{{ with $l.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}<span class="jr-missing">Not available: {{ $l.withheld }}</span>{{ end }}</dd></div>
+      {{- end }}
+    </dl>
+
+    {{- with $r.corrections }}
+    <h2 id="corrections">Corrections</h2>
+    <ul class="jr-rows">
+      {{- range . }}<li><span class="jr-label">{{ .at }}</span><span><code>{{ .field }}</code> was {{ .was }} and is now {{ .now }}. {{ .because }}</span></li>{{ end }}
+    </ul>
+    {{- end }}
+  </main>
+</div>
+{{ end }}

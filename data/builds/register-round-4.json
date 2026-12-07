@@ -1,0 +1,856 @@
+{
+ "schema": "backbar.build/1",
+ "id": "register.round-4",
+ "app": "register",
+ "title": "Register",
+ "summary": "An equipment register that tracks the club's boats and gear, their condition and who has them on loan.",
+ "round": 4,
+ "status": "completed",
+ "recording": "reconstructed",
+ "reconstructed_from": [
+  "the builder's scorecard and report (2026-12-06)",
+  "the session transcript's timestamps",
+  "the app's local commits",
+  "plan.md's scorecard and difficulty log",
+  "the pull requests on GitHub"
+ ],
+ "brief": {
+  "path": "register/",
+  "commit": "a69d227"
+ },
+ "builder": {
+  "kind": "a fresh agent in a clean room",
+  "model": "claude-opus-5-5",
+  "harness": "Claude Code subagent"
+ },
+ "versions": {
+  "kit": "v0.12.0",
+  "template_commit": "c18ef8f",
+  "note": "The template after the round 3 fixes."
+ },
+ "timing": {
+  "started_at": "2026-12-06T12:58:03Z",
+  "ended_at": "2026-12-06T13:18:45Z",
+  "wall_clock_minutes": 21,
+  "source": "the session transcript's first and last entries; the builder's own date -u gave 12:58:05 to 13:17:50 (20 minutes)"
+ },
+ "result": "All done criteria passed: the access matrix test (106 subtests), make ci in full, kitmutate -ops, and 15 member and administrator steps in Chromium.",
+ "interventions": {
+  "hard_stops": [],
+  "soft_calls": [
+   "The data class is personal (HARD), because borrowers' and reporters' names and addresses are kept.",
+   "The network opens no page (HARD).",
+   "Nothing leaves the server (HARD); QR codes are drawn on the server.",
+   "Only the landing and privacy pages are public; administration needs the Administrator role.",
+   "The user role is for members, and the Administrator role for the Equipment Officer and named people.",
+   "The catalogue is read by every member and changed by administrators; loans and damage reports are read by their member and administrators.",
+   "An administrator records a loan against an address typed into the form, against the kit's written rule.",
+   "Every member sees whether an item is on loan and when it is due, but not who has it.",
+   "The brief's matrix rows were split and six rows added, all marked provisional.",
+   "No brand pack, and the brief's palette.",
+   "Administrators change the shared catalogue directly, because there is no workspace overlay yet.",
+   "The privacy page's retention wording."
+  ],
+  "note": "The unattended path worked: the three hard-to-undo decisions were marked provisional: HARD:, which blocks deployment, and the build did not stop."
+ },
+ "decisions": [
+  {
+   "number": 1,
+   "text": "The landing and privacy pages are public; every other page needs the user role, and /admin/ needs the Administrator role.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 2,
+   "text": "The organisation's network opens no page.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 3,
+   "text": "The user role is for every member, and the Administrator role for the Equipment Officer and other named people.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 4,
+   "text": "The catalogue and inspection history are open to members and changed by administrators; loans and damage reports are read by their member and administrators.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 5,
+   "text": "The data class is personal.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 6,
+   "text": "Nothing leaves the server.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 7,
+   "text": "No page opens to a break-glass card.",
+   "hard": false,
+   "status": "provisional"
+  }
+ ],
+ "first_failures": [
+  {
+   "check": "TestAccessMatrix",
+   "why": "Two list pages answered 500, because a shared partial read a field those views lacked.",
+   "blame": "app"
+  },
+  {
+   "check": "TestPagesRender and TestLoanRules",
+   "why": "Mistakes in the builder's own tests: apostrophe escaping and a wrong seed id.",
+   "blame": "test"
+  },
+  {
+   "check": "browser check",
+   "why": "A page scrolled sideways at 390 px, because the template's visually-hidden text inside a table heading escaped the table's overflow.",
+   "blame": "platform"
+  },
+  {
+   "check": "kitlint",
+   "why": "Six warnings for SQL helpers that took no grant or scope.",
+   "blame": "app"
+  },
+  {
+   "check": "kitmutate -ops",
+   "why": "MISSED on three tables, because a store test outside the matrix checked ownership directly, and nothing said such tests must be kept out of the mutation run.",
+   "blame": "platform"
+  }
+ ],
+ "mistakes": [
+  {
+   "text": "Tried to read a file belonging to the agent's harness, outside the brief; the harness's safety check refused it.",
+   "caught_by": "the harness"
+  },
+  {
+   "text": "Read the kit's API through go doc, slightly beyond the README and design docs.",
+   "caught_by": "the builder, in its report"
+  },
+  {
+   "text": "Wrote one run log outside the session's scratch folder.",
+   "caught_by": "the builder, in its report"
+  },
+  {
+   "text": "Took a loan's owner from a form, against AGENTS.md's written rule, and logged it.",
+   "caught_by": "the builder, in its report"
+  }
+ ],
+ "gaps": [
+  {
+   "rank": 1,
+   "text": "There was no recipe for recording a record on someone else's behalf, such as a loan an administrator records for a member.",
+   "belongs": "platform",
+   "finding": "4.1"
+  },
+  {
+   "rank": 2,
+   "text": "Nothing said that tests outside the matrix must not check ownership, or how to keep them out of the mutation run.",
+   "belongs": "platform",
+   "finding": "4.2"
+  },
+  {
+   "rank": 3,
+   "text": "The brief's matrix had no rows for pages the brief requires, and gave one id to two actions.",
+   "belongs": "brief",
+   "finding": "4.9"
+  },
+  {
+   "rank": 4,
+   "text": "There was no recipe for a table everyone reads and only administrators change.",
+   "belongs": "platform",
+   "finding": "4.3"
+  },
+  {
+   "rank": 5,
+   "text": "The brief linked to documents a clean-room builder cannot see.",
+   "belongs": "brief",
+   "finding": "4.10"
+  },
+  {
+   "rank": 6,
+   "text": "There was no upload recipe, so asset photos were left out.",
+   "belongs": "platform",
+   "finding": "4.8"
+  },
+  {
+   "rank": 7,
+   "text": "The README's first step assumed GitHub's Use this template, with no offline start.",
+   "belongs": "platform",
+   "finding": "4.4"
+  },
+  {
+   "rank": 8,
+   "text": "The unattended path did not cover per-table rules and matrix cells.",
+   "belongs": "platform",
+   "finding": "4.5"
+  },
+  {
+   "rank": 9,
+   "text": "kitlint cut provisional lines short, so its warnings read as fragments.",
+   "belongs": "platform",
+   "finding": "4.6"
+  },
+  {
+   "rank": 10,
+   "text": "The visually-hidden style made a table scroll sideways on a phone.",
+   "belongs": "platform",
+   "finding": "4.7"
+  },
+  {
+   "rank": 11,
+   "text": "The club's burgee and Label pack were not published, and the brief did not say what to use.",
+   "belongs": "brief",
+   "finding": "4.11"
+  }
+ ],
+ "not_done": [
+  "Workspaces (tenancy), which the kit had not released.",
+  "Photos of assets, because there was no upload recipe.",
+  "The club's burgee, which was not supplied.",
+  "A rate limit on damage reports.",
+  "The performance run, because k6 was not installed.",
+  "An accessibility audit beyond the browser check.",
+  "A member picker for loans."
+ ],
+ "maintainability": "A second developer could maintain it, with one warning about the loan recorded on a member's behalf.",
+ "links": {
+  "source": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "tests": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "access_matrix": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "handover_declaration": {
+   "withheld": "No declaration was produced: the declaration of hard-to-undo decisions (kit #76) and make handover (template #44) were not yet merged."
+  },
+  "deploy_evidence": {
+   "withheld": "Not deployed. Three provisional HARD decisions (network, data class and outbound) block deployment until the owner confirms them."
+  }
+ },
+ "improvements": [
+  {
+   "finding": "4.1",
+   "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
+     "title": "Records added for someone else: create: on_behalf:<role>"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
+     "title": "Kit v0.13.0 with recipes for records added for someone else"
+    }
+   ],
+   "retested": "not yet; round 5 began 12 minutes before the template adopted the fix, so Bookings met the same gap",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T20:15:06Z",
+     "number": 57,
+     "state": "MERGED",
+     "title": "Records added for someone else: create: on_behalf:<role>",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T20:15:06Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "7:15 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    },
+    {
+     "mergedAt": "2026-12-06T20:56:08Z",
+     "number": 34,
+     "state": "MERGED",
+     "title": "Kit v0.13.0 with signed identity in warn; recipes for records added for someone else, a list administrators keep, tests outside the matrix",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T20:56:08Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "7:56 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.2",
+   "text": "kitmutate names the failing tests outside the matrix, and testkit.SkipInMutationRun keeps them out.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers"
+    }
+   ],
+   "retested": "not yet; round 5 met the same gap on the older kit",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:46:59Z",
+     "number": 58,
+     "state": "MERGED",
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T19:46:59Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:46 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.3",
+   "text": "A recipe for a list administrators keep, and kitlint's public-read helpers.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
+     "title": "Kit v0.13.0 with recipes"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:46:59Z",
+     "number": 58,
+     "state": "MERGED",
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T19:46:59Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:46 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    },
+    {
+     "mergedAt": "2026-12-06T20:56:08Z",
+     "number": 34,
+     "state": "MERGED",
+     "title": "Kit v0.13.0 with signed identity in warn; recipes for records added for someone else, a list administrators keep, tests outside the matrix",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T20:56:08Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "7:56 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.4",
+   "text": "The README says how to start offline, and init.sh removes the template's remote.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+     "title": "Clean-room round 4: starting offline, a wide table, the unattended path"
+    }
+   ],
+   "retested": "round 5: init.sh --offline --yes worked first time",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:47:17Z",
+     "number": 32,
+     "state": "MERGED",
+     "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T19:47:17Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:47 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.5",
+   "text": "The unattended path covers per-table rules and matrix cells.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+     "title": "Clean-room round 4"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
+     "title": "kitlint: a provisional decision read to its end, and counted"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:47:17Z",
+     "number": 32,
+     "state": "MERGED",
+     "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T19:47:17Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:47 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    },
+    {
+     "mergedAt": "2026-12-06T19:47:05Z",
+     "number": 59,
+     "state": "MERGED",
+     "title": "kitlint: a provisional decision read to its end, and counted",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T19:47:05Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:47 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.6",
+   "text": "kitlint reads a provisional decision to its end.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
+     "title": "kitlint: a provisional decision read to its end, and counted"
+    }
+   ],
+   "retested": "not yet; round 5 found the same truncation in YAML on the older kit (5.5)",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:47:05Z",
+     "number": 59,
+     "state": "MERGED",
+     "title": "kitlint: a provisional decision read to its end, and counted",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T19:47:05Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:47 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.7",
+   "text": "Visually-hidden text no longer widens a table on a phone.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+     "title": "Clean-room round 4"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:47:17Z",
+     "number": 32,
+     "state": "MERGED",
+     "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T19:47:17Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:47 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.8",
+   "text": "A design note on file uploads, and a roadmap.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/60",
+     "title": "Design docs: a note on file uploads, and a roadmap"
+    }
+   ],
+   "retested": "not yet; uploads are still not built",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:47:11Z",
+     "number": 60,
+     "state": "MERGED",
+     "title": "Design docs: a note on file uploads, and a roadmap",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/60",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T19:47:11Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:47 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "4.9",
+   "text": "The brief's matrix covers every page it requires.",
+   "belongs": "brief",
+   "fixed_by_commits": [
+    {
+     "commit": "dc92c05",
+     "title": "Briefs after round 4",
+     "withheld": "backbar-dev/examples is private until launch"
+    }
+   ],
+   "fixed_by": [],
+   "retested": "not yet",
+   "_prs": []
+  },
+  {
+   "finding": "4.10",
+   "text": "Background documents are marked as such, and what builders need moved into shared/.",
+   "belongs": "brief",
+   "fixed_by_commits": [
+    {
+     "commit": "dc92c05",
+     "title": "Briefs after round 4",
+     "withheld": "backbar-dev/examples is private until launch"
+    }
+   ],
+   "fixed_by": [],
+   "retested": "not yet; round 5 found one more such link (5.10)",
+   "_prs": []
+  },
+  {
+   "finding": "4.11",
+   "text": "A text wordmark until the club's pack is published.",
+   "belongs": "brief",
+   "fixed_by_commits": [
+    {
+     "commit": "dc92c05",
+     "title": "Briefs after round 4",
+     "withheld": "backbar-dev/examples is private until launch"
+    }
+   ],
+   "fixed_by": [],
+   "retested": "round 5 used the text wordmark",
+   "_prs": []
+  }
+ ],
+ "evidence": [
+  {
+   "schema": "backbar.evidence/1",
+   "id": "register.round-4.final-ci",
+   "subject": "The last full make ci run of the Register build.",
+   "source": {
+    "kind": "build-journal",
+    "name": "make ci",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T13:17:47Z",
+   "scope": {
+    "kind": "app",
+    "name": "register",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "register",
+    "version": null,
+    "commit": "3fba98a"
+   },
+   "outcome": "pass",
+   "method": "The builder ran make ci with Docker running, with nothing skipped: lint, race tests, generated files, gitleaks, the image build, the locked-down probe, kitgate and kitmutate -ops.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "_display": {
+    "id": "register.round-4.final-ci",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 62036,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T13:17:47Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "12:17 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "register.round-4.access-matrix",
+   "subject": "The access matrix test for Register.",
+   "source": {
+    "kind": "build-journal",
+    "name": "TestAccessMatrix",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T13:17:50Z",
+   "scope": {
+    "kind": "app",
+    "name": "register",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "register",
+    "version": null,
+    "commit": "3fba98a"
+   },
+   "outcome": "pass",
+   "method": "TestAccessMatrix sends every request in the matrix as every kind of reader and checks each answer.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "counts": {
+    "pass": 106,
+    "fail": 0,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "_display": {
+    "id": "register.round-4.access-matrix",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 62033,
+    "counts": {
+     "pass": 106,
+     "fail": 0,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T13:17:50Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "12:17 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "register.round-4.browser-flows",
+   "subject": "Fifteen member and administrator steps, and 34 page views with no sideways scroll.",
+   "source": {
+    "kind": "build-journal",
+    "name": "Playwright",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T13:13:02Z",
+   "scope": {
+    "kind": "app",
+    "name": "register",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "register",
+    "version": null,
+    "commit": "3fba98a"
+   },
+   "outcome": "pass",
+   "method": "The builder drove the acceptance steps and the template's browser check in Chromium with Playwright.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "_display": {
+    "id": "register.round-4.browser-flows",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 62321,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T13:13:02Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "12:13 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "register.round-4.perf",
+   "subject": "The performance run (make perf).",
+   "source": {
+    "kind": "build-journal",
+    "name": "make perf",
+    "version": "v0.12.0"
+   },
+   "observed_at": null,
+   "scope": {
+    "kind": "app",
+    "name": "register",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "register",
+    "version": null,
+    "commit": "3fba98a"
+   },
+   "outcome": "not_checked",
+   "method": "The template's make perf runs k6 scenarios against the app.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "reason": "k6 was not installed on the build computer.",
+   "_display": {
+    "id": "register.round-4.perf",
+    "state": "not checked",
+    "good": null,
+    "stale": false,
+    "historical": true,
+    "age_seconds": null,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": null
+  }
+ ],
+ "corrections": [
+  {
+   "at": "2026-12-07",
+   "field": "timing.wall_clock_minutes",
+   "was": 20,
+   "now": 21,
+   "because": "The transcript runs from 12:58:03 to 13:18:45 UTC. The builder's own timer stopped 55 seconds before its report was sent."
+  }
+ ],
+ "_started": {
+  "utc": "2026-12-06T12:58:03Z",
+  "date": "6 December 2026",
+  "short": "6 Dec",
+  "time": "11:58 pm",
+  "zone": "AEDT",
+  "iso_date": "2026-12-06"
+ },
+ "_ended": {
+  "utc": "2026-12-06T13:18:45Z",
+  "date": "7 December 2026",
+  "short": "7 Dec",
+  "time": "12:18 am",
+  "zone": "AEDT",
+  "iso_date": "2026-12-07"
+ },
+ "_key": "register-round-4"
+}

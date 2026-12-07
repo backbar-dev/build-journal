@@ -1,0 +1,20 @@
+{{- /* A state as a shape and a word, never colour alone and never a pill.
+  Takes the state words from evidence/validate.py's display(). */ -}}
+{{- $s := . -}}
+{{- $cls := "neutral" -}}{{- $word := $s -}}
+{{- if eq $s "pass" }}{{ $cls = "good" }}{{ $word = "Passed" }}
+{{- else if eq $s "refused as intended" }}{{ $cls = "good" }}{{ $word = "Refused, as intended" }}
+{{- else if eq $s "fail" }}{{ $cls = "bad" }}{{ $word = "Failed" }}
+{{- else if eq $s "not refused" }}{{ $cls = "bad" }}{{ $word = "Not refused" }}
+{{- else if eq $s "stale" }}{{ $cls = "stale" }}{{ $word = "Out of date" }}
+{{- else if eq $s "unknown" }}{{ $cls = "neutral" }}{{ $word = "No result" }}
+{{- else if eq $s "not checked" }}{{ $cls = "neutral" }}{{ $word = "Not checked" }}
+{{- end -}}
+<span class="jr-mark jr-mark--{{ $cls }}">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+  {{- if eq $cls "good" }}<circle cx="8" cy="8" r="7"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" class="jr-ink"/>
+  {{- else if eq $cls "bad" }}<path d="M8 1.2l7 13.3H1z"/><path d="M8 6v4M8 12.1v.1" class="jr-ink"/>
+  {{- else if eq $cls "stale" }}<circle cx="8" cy="8" r="6.4" class="jr-line"/><path d="M8 4.4V8l2.4 1.6" class="jr-line"/>
+  {{- else }}<circle cx="8" cy="8" r="6.4" class="jr-line jr-dash"/>
+  {{- end }}
+  </svg>{{ $word }}</span>

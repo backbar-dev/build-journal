@@ -1,0 +1,965 @@
+{
+ "schema": "backbar.build/1",
+ "id": "bookings.round-5",
+ "app": "bookings",
+ "title": "Bookings",
+ "summary": "Members book the club's boats and rooms without double-booking them.",
+ "round": 5,
+ "status": "completed",
+ "recording": "reconstructed",
+ "reconstructed_from": [
+  "the builder's scorecard and report (2026-12-07)",
+  "the session transcript's timestamps",
+  "the app's local commits",
+  "plan.md's scorecard and difficulty log",
+  "the pull requests on GitHub"
+ ],
+ "brief": {
+  "path": "bookings/",
+  "commit": "0ac690e"
+ },
+ "builder": {
+  "kind": "a fresh agent in a clean room",
+  "model": "claude-opus-5-5",
+  "harness": "Claude Code subagent"
+ },
+ "versions": {
+  "kit": "v0.12.0",
+  "template_commit": "b09f417",
+  "note": "The build began at 20:44 UTC, 12 minutes before the template adopted kit v0.13.0 (20:56 UTC), so two gaps it met were already fixed."
+ },
+ "timing": {
+  "started_at": "2026-12-06T20:44:34Z",
+  "ended_at": "2026-12-06T21:08:45Z",
+  "wall_clock_minutes": 24,
+  "source": "the session transcript's first and last entries, which agree with the builder's own date -u (20:44:37 to 21:08:13)"
+ },
+ "result": "All done criteria passed, and the booking conflict check held under 40 simultaneous requests across two copies of the app: exactly one booking was saved.",
+ "interventions": {
+  "hard_stops": [],
+  "soft_calls": [
+   "Pages: the landing and privacy pages are public, and administration needs the Administrator role.",
+   "The network opens no page (HARD).",
+   "Roles: the user role for members, and the Administrator role for named booking officers.",
+   "Records: bookings are kept by their member and administrators; boats, rooms, rules and closures are read by all and changed by administrators.",
+   "The data class is personal (HARD).",
+   "Nothing leaves the server (HARD).",
+   "No break-glass card pages.",
+   "Five administration rows were added to the matrix that the brief lacked.",
+   "Booking on a member's behalf was left out, because the kit had no recipe.",
+   "The Another tenant column was left out, because tenancy was not released.",
+   "Bookings are kept indefinitely until workspaces exist.",
+   "The club's time zone is Australia/Melbourne, and boats are booked by four-hour half-days from opening time.",
+   "A text wordmark, the brief's palette and the template's favicon."
+  ],
+  "note": "The three hard-to-undo decisions were marked provisional: HARD:, which blocks deployment, and the build did not stop."
+ },
+ "decisions": [
+  {
+   "number": 1,
+   "text": "The landing and privacy pages are public; every other page needs a member, and /admin needs the Administrator role.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 2,
+   "text": "The organisation's network opens no page.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 3,
+   "text": "The user role is for members, and the Administrator role for named booking officers.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 4,
+   "text": "A booking is read and cancelled by its member and administrators; other members see only its times.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 5,
+   "text": "The data class is personal.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 6,
+   "text": "Nothing leaves the server.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 7,
+   "text": "No page opens to a break-glass card.",
+   "hard": false,
+   "status": "provisional"
+  }
+ ],
+ "first_failures": [
+  {
+   "check": "TestReserveAcrossDaylightSaving",
+   "why": "The test's expected UTC time was wrong; the code was right.",
+   "blame": "test"
+  },
+  {
+   "check": "TestSimultaneousOverlappingBookings",
+   "why": "The test asked for a booking longer than the eight-hour limit.",
+   "blame": "test"
+  },
+  {
+   "check": "kitmutate -ops",
+   "why": "Nine MISSED verdicts, because a store test outside the matrix failed once the checks were switched off; the build tag that fixes it was undocumented in the kit it used.",
+   "blame": "platform"
+  },
+  {
+   "check": "kitlint",
+   "why": "A warning that a helper reached a declared table without a scope.",
+   "blame": "app"
+  },
+  {
+   "check": "browser acceptance walk",
+   "why": "A dialog inside a paragraph broke the page, and a time field's step took its base from the prefilled value, so the browser silently refused to submit.",
+   "blame": "app"
+  }
+ ],
+ "mistakes": [
+  {
+   "text": "A store function read a declared table with a raw condition instead of a scope.",
+   "caught_by": "kitlint"
+  }
+ ],
+ "gaps": [
+  {
+   "rank": 1,
+   "text": "kitmutate needs every test outside the matrix to pass with the checks off, and nothing documented the build tag for it.",
+   "belongs": "platform",
+   "finding": "5.8"
+  },
+  {
+   "rank": 2,
+   "text": "The brief asks for booking on a member's behalf, but the kit had no recipe.",
+   "belongs": "platform",
+   "finding": "5.7"
+  },
+  {
+   "rank": 3,
+   "text": "Nothing said how to make a booking safe against simultaneous requests.",
+   "belongs": "platform",
+   "finding": "5.1"
+  },
+  {
+   "rank": 4,
+   "text": "testkit's docs did not cover tables without an owner column.",
+   "belongs": "platform",
+   "finding": "5.3"
+  },
+  {
+   "rank": 5,
+   "text": "Dates, times and daylight saving had one line of guidance.",
+   "belongs": "platform",
+   "finding": "5.2"
+  },
+  {
+   "rank": 6,
+   "text": "There was no calendar or grid element in the interface.",
+   "belongs": "platform",
+   "finding": "5.4"
+  },
+  {
+   "rank": 7,
+   "text": "kitlint cut a multi-line provisional comment in YAML short.",
+   "belongs": "platform",
+   "finding": "5.5"
+  },
+  {
+   "rank": 8,
+   "text": "kitlint's raw-SQL warning fired for one helper and not for the same pattern elsewhere.",
+   "belongs": "platform",
+   "finding": "5.5"
+  },
+  {
+   "rank": 9,
+   "text": "The brief did not say whether hours and rules were per resource, gave no session times, and lacked the administrator's list pages.",
+   "belongs": "brief",
+   "finding": "5.9"
+  },
+  {
+   "rank": 10,
+   "text": "The brief only implied that occupied slots show times alone.",
+   "belongs": "brief",
+   "finding": "5.9"
+  },
+  {
+   "rank": 11,
+   "text": "The brief left the role badge open, and pointed at a design note builders are told not to read.",
+   "belongs": "brief",
+   "finding": "5.10"
+  },
+  {
+   "rank": 12,
+   "text": "Leftovers from the template's notes starter remained.",
+   "belongs": "platform",
+   "finding": "5.6"
+  }
+ ],
+ "not_done": [
+  "Booking on a member's behalf, which the kit it used could not express.",
+  "Workspaces (tenancy) and occupied slots from other workspaces.",
+  "The performance run, because k6 was not installed.",
+  "Partial page updates with htmx; the forms are plain and progressive.",
+  "Per-resource opening hours; the hours are club-wide."
+ ],
+ "maintainability": "A second developer could maintain it. The weak spot is the dense function that lays out the week grid.",
+ "links": {
+  "source": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "tests": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "access_matrix": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "handover_declaration": {
+   "withheld": "No declaration was produced: the declaration of hard-to-undo decisions (kit #76) and make handover (template #44) were not yet merged."
+  },
+  "deploy_evidence": {
+   "withheld": "Not deployed. Three provisional HARD decisions (network, data class and outbound) block deployment until the owner confirms them."
+  }
+ },
+ "improvements": [
+  {
+   "finding": "5.1",
+   "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/66",
+     "title": "sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T22:01:08Z",
+     "number": 66,
+     "state": "MERGED",
+     "title": "sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/66",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T22:01:08Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "9:01 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    },
+    {
+     "mergedAt": "2026-12-07T01:47:53Z",
+     "number": 35,
+     "state": "MERGED",
+     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-07T01:47:53Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "12:47 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.2",
+   "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/67",
+     "title": "wallclock: the app's time zone, local times that refuse a change of the clocks, UTC stamps"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "title": "Clean-room round 5"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T22:01:40Z",
+     "number": 67,
+     "state": "MERGED",
+     "title": "wallclock: the app's time zone, local times that refuse a change of the clocks, UTC stamps",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/67",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T22:01:40Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "9:01 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    },
+    {
+     "mergedAt": "2026-12-07T01:47:53Z",
+     "number": 35,
+     "state": "MERGED",
+     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-07T01:47:53Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "12:47 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.3",
+   "text": "testkit explains tables with no owner column.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/68",
+     "title": "testkit: tables with no owner column, explained, and an own cell on one refused"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T22:01:24Z",
+     "number": 68,
+     "state": "MERGED",
+     "title": "testkit: tables with no owner column, explained, and an own cell on one refused",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/68",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T22:01:24Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "9:01 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.4",
+   "text": "A week grid in the template.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "title": "Clean-room round 5"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-07T01:47:53Z",
+     "number": 35,
+     "state": "MERGED",
+     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-07T01:47:53Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "12:47 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.5",
+   "text": "kitlint judges each SQL statement by its own table and reads comments whole.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/65",
+     "title": "kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T22:01:56Z",
+     "number": 65,
+     "state": "MERGED",
+     "title": "kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/65",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T22:01:56Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "9:01 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.6",
+   "text": "init.sh removes the template's docs, and the removal guide covers the elements page.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "title": "Clean-room round 5"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/38",
+     "title": "init.sh keeps the links to the template"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-07T01:47:53Z",
+     "number": 35,
+     "state": "MERGED",
+     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-07T01:47:53Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "12:47 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    },
+    {
+     "mergedAt": "2026-12-06T22:02:08Z",
+     "number": 38,
+     "state": "MERGED",
+     "title": "init.sh keeps the links to the template",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/38",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T22:02:08Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "9:02 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.7",
+   "text": "Booking on a member's behalf: already fixed by 4.1 before the round, on a kit the round did not use.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
+     "title": "Records added for someone else: create: on_behalf:<role>"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T20:15:06Z",
+     "number": 57,
+     "state": "MERGED",
+     "title": "Records added for someone else: create: on_behalf:<role>",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T20:15:06Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "7:15 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.8",
+   "text": "Tests outside the matrix: already fixed by 4.2 before the round, on a kit the round did not use.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T19:46:59Z",
+     "number": 58,
+     "state": "MERGED",
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T19:46:59Z",
+      "date": "7 December 2026",
+      "short": "7 Dec",
+      "time": "6:46 am",
+      "zone": "AEDT",
+      "iso_date": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "5.9",
+   "text": "The brief gives the sessions, the hours, the list pages and the occupied-slot rule.",
+   "belongs": "brief",
+   "fixed_by_commits": [
+    {
+     "commit": "ac7e9ea",
+     "title": "Briefs after round 5",
+     "withheld": "backbar-dev/examples is private until launch"
+    },
+    {
+     "commit": "1531297",
+     "title": "The owner confirms the sessions, room hours and booking limits",
+     "withheld": "backbar-dev/examples is private until launch"
+    }
+   ],
+   "fixed_by": [],
+   "retested": "not yet",
+   "_prs": []
+  },
+  {
+   "finding": "5.10",
+   "text": "The last link to a background design note was removed from the brief.",
+   "belongs": "brief",
+   "fixed_by_commits": [
+    {
+     "commit": "ac7e9ea",
+     "title": "Briefs after round 5",
+     "withheld": "backbar-dev/examples is private until launch"
+    }
+   ],
+   "fixed_by": [],
+   "retested": "not yet",
+   "_prs": []
+  }
+ ],
+ "evidence": [
+  {
+   "schema": "backbar.evidence/1",
+   "id": "bookings.round-5.final-ci",
+   "subject": "The last full make ci run of the Bookings build.",
+   "source": {
+    "kind": "build-journal",
+    "name": "make ci",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T21:08:02Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "bookings",
+    "version": null,
+    "commit": "4d88524"
+   },
+   "outcome": "pass",
+   "method": "The builder ran make ci with Docker running: lint, race tests, generated files, gitleaks, the image build, the locked-down probe, kitgate and kitmutate -ops.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "_display": {
+    "id": "bookings.round-5.final-ci",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 33816,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T21:08:02Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:08 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "bookings.round-5.access-matrix",
+   "subject": "The access matrix test for Bookings.",
+   "source": {
+    "kind": "build-journal",
+    "name": "TestAccessMatrix",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T21:08:02Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "bookings",
+    "version": null,
+    "commit": "4d88524"
+   },
+   "outcome": "pass",
+   "method": "TestAccessMatrix sends every request in the matrix as every kind of reader and checks each answer.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "counts": {
+    "pass": 113,
+    "fail": 0,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "_display": {
+    "id": "bookings.round-5.access-matrix",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 33816,
+    "counts": {
+     "pass": 113,
+     "fail": 0,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T21:08:02Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:08 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "bookings.round-5.concurrency",
+   "subject": "Forty simultaneous overlapping bookings across two copies of the app sharing one database.",
+   "source": {
+    "kind": "build-journal",
+    "name": "TestSimultaneousOverlappingBookings",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T21:08:11Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "bookings",
+    "version": null,
+    "commit": "4d88524"
+   },
+   "outcome": "pass",
+   "method": "Two tests send 40 overlapping requests at once, one through two store instances and one through two app servers; exactly one booking must be saved.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "excerpt": "ok  internal/store; ok  internal/web (after the protections were restored)",
+   "_display": {
+    "id": "bookings.round-5.concurrency",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 33807,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T21:08:11Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:08 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "bookings.round-5.concurrency-mutation",
+   "subject": "The concurrency tests with the conflict protections removed.",
+   "source": {
+    "kind": "build-journal",
+    "name": "TestSimultaneousOverlappingBookings",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T21:08:11Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "bookings",
+    "version": null,
+    "commit": "4d88524"
+   },
+   "outcome": "fail",
+   "method": "The builder removed the in-transaction conflict check and dropped the overlap trigger, ran both concurrency tests, then restored the file and ran them again.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "expected": "fail",
+   "counts": {
+    "pass": 0,
+    "fail": 2,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "excerpt": "--- FAIL: TestConcurrentOverlappingReservations: 40 bookings committed, 0 conflicts\n--- FAIL: TestSimultaneousOverlappingBookings: 40 bookings saved and 0 refused, want 1 and 39",
+   "_display": {
+    "id": "bookings.round-5.concurrency-mutation",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 33807,
+    "counts": {
+     "pass": 0,
+     "fail": 2,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T21:08:11Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:08 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "bookings.round-5.daylight-saving",
+   "subject": "Bookings across the days the clocks change in Melbourne.",
+   "source": {
+    "kind": "build-journal",
+    "name": "TestReserveAcrossDaylightSaving",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-06T21:08:02Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "bookings",
+    "version": null,
+    "commit": "4d88524"
+   },
+   "outcome": "pass",
+   "method": "Store and page tests refuse the skipped and repeated hours, handle 23- and 25-hour days, and check the calendar file's UTC times.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "_display": {
+    "id": "bookings.round-5.daylight-saving",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 33816,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T21:08:02Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:08 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "bookings.round-5.perf",
+   "subject": "The performance run (make perf).",
+   "source": {
+    "kind": "build-journal",
+    "name": "make perf",
+    "version": "v0.12.0"
+   },
+   "observed_at": null,
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "bookings",
+    "version": null,
+    "commit": "4d88524"
+   },
+   "outcome": "not_checked",
+   "method": "The template's make perf runs k6 scenarios against the app.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "reason": "k6 was not installed on the build computer.",
+   "_display": {
+    "id": "bookings.round-5.perf",
+    "state": "not checked",
+    "good": null,
+    "stale": false,
+    "historical": true,
+    "age_seconds": null,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": null
+  }
+ ],
+ "corrections": [],
+ "_started": {
+  "utc": "2026-12-06T20:44:34Z",
+  "date": "7 December 2026",
+  "short": "7 Dec",
+  "time": "7:44 am",
+  "zone": "AEDT",
+  "iso_date": "2026-12-07"
+ },
+ "_ended": {
+  "utc": "2026-12-06T21:08:45Z",
+  "date": "7 December 2026",
+  "short": "7 Dec",
+  "time": "8:08 am",
+  "zone": "AEDT",
+  "iso_date": "2026-12-07"
+ },
+ "_key": "bookings-round-5"
+}

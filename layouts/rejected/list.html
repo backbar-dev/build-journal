@@ -1,0 +1,15 @@
+{{- /* The rejected-builds catalogue, from data/rejected.json. */ -}}
+{{ define "main" }}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main jr">
+    {{ partial "hb/page-head.html" . }}
+    {{- with hugo.Data.rejected }}
+    <p>Each build below carries one deliberate defect. The record shows whether the platform's own check refused it, from a real run.</p>
+    <ul class="jr-evs">{{ range .records }}{{ partial "jr/evidence.html" . }}{{ end }}</ul>
+    {{- else }}
+    <p class="jr-missing">The catalogue has not been published yet.</p>
+    {{- end }}
+  </main>
+</div>
+{{ end }}

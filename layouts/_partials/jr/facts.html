@@ -1,0 +1,15 @@
+{{- /* The same cells for every build, in the same order. A fact the record
+  does not hold is shown as not recorded, never left out. */ -}}
+{{- $r := . -}}
+{{- $na := "Not recorded" -}}
+<dl class="jr-facts">
+  <div><dt>{{ partial "jr/icon.html" "time" }}Time taken</dt><dd>{{ with $r.timing.wall_clock_minutes }}{{ . }} minutes{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "start" }}Started</dt><dd>{{ with $r._started }}{{ .date }}, {{ .time }} {{ .zone }}{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "model" }}Model</dt><dd>{{ with $r.builder.model }}<code>{{ . }}</code>{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "kit" }}Kit</dt><dd>{{ with $r.versions.kit }}<code>{{ . }}</code>{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "template" }}Template</dt><dd>{{ with $r.versions.template_commit }}<code>{{ . }}</code>{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "stop" }}Places a person was needed</dt><dd>{{ len $r.interventions.hard_stops }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "call" }}Decisions made provisionally</dt><dd>{{ len $r.interventions.soft_calls }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "fail" }}Checks that failed first</dt><dd>{{ len $r.first_failures }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "deploy" }}Deployed</dt><dd>{{ with $r.links.deploy_evidence.url }}<a href="{{ . }}">Deploy evidence</a>{{ else }}<span class="jr-missing">Not deployed</span>{{ end }}</dd></div>
+</dl>

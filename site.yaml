@@ -49,7 +49,19 @@ access: public
 #              nothing else
 # A section may also say offline: false to keep its pages off devices.
 # AGENTS.md lists the questions to answer before adding a section.
-sections: []
+sections:
+  - path: builds
+    access: public
+    reason: How each demonstration app was built, published so that anyone can judge how the platform performs in an agent's hands.
+  - path: learnt
+    access: public
+    reason: The platform changes each build led to, linked to their public pull requests.
+  - path: rejected
+    access: public
+    reason: Builds with deliberate defects and the platform checks that refused them, from real runs.
+  - path: method
+    access: public
+    reason: How the records on this site are kept and checked.
 
 # The pages a card's QR code can open, each with the label the gateway
 # shows. Each is in an emergency section, or in a protected section for a

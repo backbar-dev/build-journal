@@ -6,5 +6,30 @@
   "offline": true,
   "offline_days": 30,
   "recently_viewed": true,
-  "sections": []
+  "sections": [
+    {
+      "path": "builds",
+      "access": "public",
+      "offline": true,
+      "colour": 0
+    },
+    {
+      "path": "learnt",
+      "access": "public",
+      "offline": true,
+      "colour": 1
+    },
+    {
+      "path": "rejected",
+      "access": "public",
+      "offline": true,
+      "colour": 2
+    },
+    {
+      "path": "method",
+      "access": "public",
+      "offline": true,
+      "colour": 3
+    }
+  ]
 }

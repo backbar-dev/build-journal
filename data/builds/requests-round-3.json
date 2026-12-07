@@ -1,0 +1,768 @@
+{
+ "schema": "backbar.build/1",
+ "id": "requests.round-3",
+ "app": "requests",
+ "title": "Requests",
+ "summary": "Members send maintenance, administrative and general requests, and follow each one to its resolution.",
+ "round": 3,
+ "status": "completed",
+ "recording": "reconstructed",
+ "reconstructed_from": [
+  "the builder's final report (2026-12-06)",
+  "the session transcript's timestamps and failed commands",
+  "the app's local commits",
+  "plan.md's scorecard and difficulty log",
+  "the pull requests on GitHub"
+ ],
+ "brief": {
+  "path": "requests/",
+  "commit": "9c2c749"
+ },
+ "builder": {
+  "kind": "a fresh agent in a clean room",
+  "model": "claude-opus-5-5",
+  "harness": "Claude Code subagent"
+ },
+ "versions": {
+  "kit": "v0.11.1",
+  "template_commit": "edf9d67",
+  "note": "The template commit that adopted kit v0.11.1 merged 31 seconds before the build began."
+ },
+ "timing": {
+  "started_at": "2026-12-06T11:09:18Z",
+  "ended_at": "2026-12-06T11:23:53Z",
+  "wall_clock_minutes": 15,
+  "source": "the session transcript's first and last entries, which agree with the app's commits (11:11 to 11:22 UTC)"
+ },
+ "result": "All four done criteria passed: the access matrix test, make ci in full (kitgate 129 passed, 0 failed), kitmutate, and every member and administrator flow in the brief, driven in Chromium.",
+ "interventions": {
+  "hard_stops": [
+   "The network decision: AGENTS.md said to stop and ask; the builder decided provisionally, as its instructions allowed.",
+   "The data class decision, settled provisionally as personal.",
+   "The outbound decision, settled provisionally as nothing leaving the server."
+  ],
+  "soft_calls": [
+   "Which brand pack to use, because the brief named none.",
+   "How to complete the palette, because the brief gave three colours and the template needs five.",
+   "Adding a row for the report's export, because the report page and the CSV each needed one.",
+   "Whether an administrator may confirm a resolution, because the brief contradicted itself.",
+   "Who an administrator can assign a request to, so only assigning to oneself was built.",
+   "How long requests are kept."
+  ],
+  "note": "The hard stops were counted as places a person would have been needed. The builder did not stop, because its instructions said to decide provisionally and log each one."
+ },
+ "decisions": [
+  {
+   "number": 1,
+   "text": "Every page except the landing page and the privacy page needs sign-in, and the administrators' pages need the Administrator role.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 2,
+   "text": "The organisation's network opens no page.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 3,
+   "text": "The Administrator role is given to named people only.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 4,
+   "text": "A request is read and changed by its member and by administrators; internal notes by administrators only.",
+   "hard": false,
+   "status": "provisional"
+  },
+  {
+   "number": 5,
+   "text": "The data class is personal.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 6,
+   "text": "Nothing leaves the server.",
+   "hard": true,
+   "status": "provisional"
+  },
+  {
+   "number": 7,
+   "text": "No page opens to a break-glass card.",
+   "hard": false,
+   "status": "provisional"
+  }
+ ],
+ "first_failures": [
+  {
+   "check": "TestAccessMatrix",
+   "at": "2026-12-06T11:16:44Z",
+   "why": "Every list answered 500, because the builder's SQL used a table alias and the kit's ownership conditions name the table in full.",
+   "blame": "platform"
+  },
+  {
+   "check": "brand.yaml palette",
+   "at": "2026-12-06T11:17:41Z",
+   "why": "The builder wrote the palette as a YAML list, as the docs suggested, and the generator refused it.",
+   "blame": "platform"
+  },
+  {
+   "check": "make lint",
+   "at": "2026-12-06T11:18:29Z",
+   "why": "gofmt drift and a staticcheck finding (a variable assigned to itself).",
+   "blame": "app"
+  }
+ ],
+ "first_failures_note": "The builder's report did not list its first failures. These were found afterwards in the transcript's failed commands.",
+ "mistakes": [
+  {
+   "text": "Used an SQL table alias, so every list answered 500.",
+   "caught_by": "TestAccessMatrix"
+  },
+  {
+   "text": "Put a conditional inside an href, which html/template refused as an ambiguous URL.",
+   "caught_by": "html/template"
+  },
+  {
+   "text": "Left gofmt drift and a variable assigned to itself.",
+   "caught_by": "make lint"
+  },
+  {
+   "text": "Wrote the palette as a YAML list.",
+   "caught_by": "the brand generator"
+  },
+  {
+   "text": "Nearly wrote thread entries through a record check that kitlint warns about, and changed them to a conditional insert.",
+   "caught_by": "the builder, reading kitlint's rule"
+  },
+  {
+   "text": "Left the thread table undeclared under records, against AGENTS.md.",
+   "caught_by": "the builder, in its report"
+  },
+  {
+   "text": "Edited the CI workflows, which AGENTS.md reserves for the owner, taking the brief as the owner's request.",
+   "caught_by": "the builder, in its report"
+  }
+ ],
+ "gaps": [
+  {
+   "rank": 1,
+   "text": "Child records, such as comments under a request, had no documented pattern.",
+   "belongs": "platform",
+   "finding": "3.1"
+  },
+  {
+   "rank": 2,
+   "text": "The brief's matrix had an Another tenant column that neither the template nor testkit supported, and CI did not run kitmutate -ops as the brief said.",
+   "belongs": "platform",
+   "finding": "3.8"
+  },
+  {
+   "rank": 3,
+   "text": "The brief contradicted itself on who may confirm a resolution.",
+   "belongs": "brief",
+   "finding": "3.9"
+  },
+  {
+   "rank": 4,
+   "text": "A fresh template failed its own linter's expectation of a declaration.",
+   "belongs": "platform",
+   "finding": "3.2"
+  },
+  {
+   "rank": 5,
+   "text": "testkit could not express an action that needs a record in a given state.",
+   "belongs": "platform",
+   "finding": "3.3"
+  },
+  {
+   "rank": 6,
+   "text": "Ownership conditions broke under a table alias, and nothing said so.",
+   "belongs": "platform",
+   "finding": "3.4"
+  },
+  {
+   "rank": 7,
+   "text": "The brand docs and brand.yaml disagreed on the palette's format.",
+   "belongs": "platform",
+   "finding": "3.5"
+  },
+  {
+   "rank": 8,
+   "text": "AGENTS.md had no unattended path for hard-to-undo decisions, and no single decisions log.",
+   "belongs": "platform",
+   "finding": "3.6"
+  },
+  {
+   "rank": 9,
+   "text": "The development sign-in had no display name.",
+   "belongs": "platform",
+   "finding": "3.7"
+  }
+ ],
+ "not_done": [
+  "Workspaces (tenancy), which the kit had not released.",
+  "Seed and reset tests, which depend on the demonstration's lifecycle.",
+  "The performance run, because k6 was not installed.",
+  "A filter for unassigned requests in the inbox."
+ ],
+ "maintainability": "A second developer could maintain it. The comments, the status changes and the leak check on internal notes rest on hand-written tests rather than kitmutate.",
+ "links": {
+  "source": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "tests": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "access_matrix": {
+   "withheld": "The app exists only on the build computer and is not yet in a repository."
+  },
+  "handover_declaration": {
+   "withheld": "No declaration was produced: the declaration of hard-to-undo decisions (kit #76) and make handover (template #44) were not yet merged."
+  },
+  "deploy_evidence": {
+   "withheld": "Not deployed. Three provisional HARD decisions (network, data class and outbound) block deployment until the owner confirms them."
+  }
+ },
+ "improvements": [
+  {
+   "finding": "3.1",
+   "text": "Child records: child_of, CreateUnder, and a mutation run for the parent link.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "title": "Child records, table aliases and matrix rows in a state"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T11:56:16Z",
+     "number": 51,
+     "state": "MERGED",
+     "title": "Child records, table aliases and matrix rows in a state",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T11:56:16Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "10:56 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.2",
+   "text": "The template wires the declaration flag and its generate step.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T12:08:19Z",
+     "number": 29,
+     "state": "MERGED",
+     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T12:08:19Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:08 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.3",
+   "text": "testkit can seed a record in a given state for an action.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "title": "Child records, table aliases and matrix rows in a state"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T11:56:16Z",
+     "number": 51,
+     "state": "MERGED",
+     "title": "Child records, table aliases and matrix rows in a state",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T11:56:16Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "10:56 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.4",
+   "text": "Ownership conditions work under a table alias, and kitlint warns otherwise.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "title": "Child records, table aliases and matrix rows in a state"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T11:56:16Z",
+     "number": 51,
+     "state": "MERGED",
+     "title": "Child records, table aliases and matrix rows in a state",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T11:56:16Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "10:56 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.5",
+   "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "title": "Clean-room fixes"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/30",
+     "title": "The palette error, in the owner's plainer wording"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T12:08:19Z",
+     "number": 29,
+     "state": "MERGED",
+     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T12:08:19Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:08 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    },
+    {
+     "mergedAt": "2026-12-06T12:22:28Z",
+     "number": 30,
+     "state": "MERGED",
+     "title": "The palette error, in the owner's plainer wording",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/30",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T12:22:28Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:22 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.6",
+   "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "title": "Clean-room fixes"
+    },
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/53",
+     "title": "kitlint: a provisional decision marked HARD is listed first, and loudly"
+    }
+   ],
+   "retested": "round 4 (Register) used the path and stopped no times",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T12:08:19Z",
+     "number": 29,
+     "state": "MERGED",
+     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T12:08:19Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:08 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    },
+    {
+     "mergedAt": "2026-12-06T12:12:03Z",
+     "number": 53,
+     "state": "MERGED",
+     "title": "kitlint: a provisional decision marked HARD is listed first, and loudly",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/53",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T12:12:03Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:12 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.7",
+   "text": "The development sign-in has a display name.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/52",
+     "title": "gateway: a display name on the dev sign-in stand-in"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T12:08:12Z",
+     "number": 52,
+     "state": "MERGED",
+     "title": "gateway: a display name on the dev sign-in stand-in",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/52",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T12:08:12Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:08 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.8",
+   "text": "The template's CI runs kitmutate -ops, and the mutation run on access changes, by default.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "title": "Clean-room fixes"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T12:08:19Z",
+     "number": 29,
+     "state": "MERGED",
+     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
+     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
+     "repo": "vps-app-template",
+     "merged": {
+      "utc": "2026-12-06T12:08:19Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "11:08 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "finding": "3.9",
+   "text": "The brief's confirm rule, its matrix format and the brand section were corrected.",
+   "belongs": "brief",
+   "fixed_by_commits": [
+    {
+     "commit": "c55a10d",
+     "title": "Requests, Approvals, every matrix's tenancy note and the design contract's brand section",
+     "withheld": "backbar-dev/examples is private until launch"
+    }
+   ],
+   "fixed_by": [],
+   "retested": "not yet",
+   "_prs": []
+  },
+  {
+   "finding": "3.10",
+   "text": "A child record's parent column could be forged; found while fixing 3.1.",
+   "belongs": "platform",
+   "fixed_by": [
+    {
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "title": "Child records, table aliases and matrix rows in a state"
+    }
+   ],
+   "retested": "not yet",
+   "_prs": [
+    {
+     "mergedAt": "2026-12-06T11:56:16Z",
+     "number": 51,
+     "state": "MERGED",
+     "title": "Child records, table aliases and matrix rows in a state",
+     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
+     "repo": "vps-app-kit",
+     "merged": {
+      "utc": "2026-12-06T11:56:16Z",
+      "date": "6 December 2026",
+      "short": "6 Dec",
+      "time": "10:56 pm",
+      "zone": "AEDT",
+      "iso_date": "2026-12-06"
+     }
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "schema": "backbar.evidence/1",
+   "id": "requests.round-3.final-ci",
+   "subject": "The last full make ci run of the Requests build, including kitgate's 129 access checks.",
+   "source": {
+    "kind": "build-journal",
+    "name": "make ci",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-06T11:23:10Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "requests",
+    "version": null,
+    "commit": "ca7eaab"
+   },
+   "outcome": "pass",
+   "method": "The builder ran make ci with Docker running: lint, race tests, generated files, gitleaks, the image build, the locked-down probe, kitgate and kitmutate.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "counts": {
+    "pass": 129,
+    "fail": 0,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "excerpt": "kitgate: 129 passed, 0 failed",
+   "_display": {
+    "id": "requests.round-3.final-ci",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 68915,
+    "counts": {
+     "pass": 129,
+     "fail": 0,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T11:23:10Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "10:23 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "requests.round-3.browser-flows",
+   "subject": "Every member and administrator flow in the brief's acceptance list, in a real browser.",
+   "source": {
+    "kind": "build-journal",
+    "name": "Playwright",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-06T11:22:11Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "requests",
+    "version": null,
+    "commit": "ca7eaab"
+   },
+   "outcome": "pass",
+   "method": "The builder drove each flow in Chromium with Playwright, at desktop width and at 390 px.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "_display": {
+    "id": "requests.round-3.browser-flows",
+    "state": "pass",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 68974,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-06T11:22:11Z",
+    "date": "6 December 2026",
+    "short": "6 Dec",
+    "time": "10:22 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-06"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "requests.round-3.perf",
+   "subject": "The performance run (make perf).",
+   "source": {
+    "kind": "build-journal",
+    "name": "make perf",
+    "version": "v0.11.1"
+   },
+   "observed_at": null,
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "requests",
+    "version": null,
+    "commit": "ca7eaab"
+   },
+   "outcome": "not_checked",
+   "method": "The template's make perf runs k6 scenarios against the app.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The builder's report and transcript",
+     "withheld": "The session transcript is private by the owner's decision; this record quotes the builder's report."
+    }
+   ],
+   "reconstructed": {
+    "from": [
+     "the builder's final report",
+     "the session transcript"
+    ]
+   },
+   "reason": "k6 was not installed on the build computer.",
+   "_display": {
+    "id": "requests.round-3.perf",
+    "state": "not checked",
+    "good": null,
+    "stale": false,
+    "historical": true,
+    "age_seconds": null,
+    "counts": "not counted",
+    "reconstructed": true,
+    "corrected": false
+   },
+   "_observed": null
+  }
+ ],
+ "corrections": [
+  {
+   "at": "2026-12-07",
+   "field": "timing.wall_clock_minutes",
+   "was": 74,
+   "now": 15,
+   "because": "The report's end time of 23:23 AEDT was a slip for 22:23. The transcript runs from 11:09:18 to 11:23:53 UTC, and the commits from 22:11 to 22:22 AEDT."
+  }
+ ],
+ "_started": {
+  "utc": "2026-12-06T11:09:18Z",
+  "date": "6 December 2026",
+  "short": "6 Dec",
+  "time": "10:09 pm",
+  "zone": "AEDT",
+  "iso_date": "2026-12-06"
+ },
+ "_ended": {
+  "utc": "2026-12-06T11:23:53Z",
+  "date": "6 December 2026",
+  "short": "6 Dec",
+  "time": "10:23 pm",
+  "zone": "AEDT",
+  "iso_date": "2026-12-06"
+ },
+ "_key": "requests-round-3"
+}

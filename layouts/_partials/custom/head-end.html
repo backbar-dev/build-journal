@@ -23,7 +23,7 @@
 {{- $classes := ".hb-caccent{--hb-colour:var(--brand-accent)}.hb-cdanger{--hb-colour:var(--status-danger)}" -}}
 {{- range $i, $c := $brand.colours }}{{ $classes = print $classes ".hb-c" $i "{--hb-colour:" $c "}" }}{{ end -}}
 {{- $classCss := resources.FromString (print "css/brand-" $brand.name "-sections.css") $classes -}}
-{{- $styles := slice $packCss $classCss (resources.Get "brands/status/status.css") (resources.Get "css/handbook.css") | resources.Concat "css/handbook.css" -}}
+{{- $styles := slice $packCss $classCss (resources.Get "brands/status/status.css") (resources.Get "css/handbook.css") (resources.Get "css/logbook.css") | resources.Concat "css/handbook.css" -}}
 {{- if hugo.IsProduction }}{{ $styles = $styles | minify | fingerprint }}{{ end -}}
 {{- with $brand.info.heading_font }}
   <link rel="stylesheet" href="{{ "brands/fonts/fonts.css" | relURL }}" />
