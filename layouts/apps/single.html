@@ -57,6 +57,8 @@
     <ol class="jr-rows">
       {{- range $r.decisions }}
       <li><span class="jr-label">{{ if .hard }}Hard to undo{{ else }}Provisional{{ end }}</span><span>{{ .text }}</span></li>
+      {{- else }}
+      <li><span class="jr-label">None</span><span>{{ partial "jr/notyet.html" "No decision has been recorded for this build." }}</span></li>
       {{- end }}
     </ol>
 

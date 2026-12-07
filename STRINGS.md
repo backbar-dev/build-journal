@@ -134,6 +134,9 @@ evidence) comes from the build records in backbar-dev/examples
 - Each of these builds of the app carried one deliberate defect. The record shows whether the platform's own check refused it, from a real run.
 - With none: Not yet available. No deliberate defect has been planted in this app yet.
 - Link: Make your own app from the template and a brief
+- When the brief is missing: Not yet available. The brief has not been copied into the build journal.
+- When the catalogue is missing: Not yet available. The rejected-builds catalogue has not been copied into the build journal.
+- When no decision is recorded: None. Not yet available. No decision has been recorded for this build.
 
 ## Make your own (new, for the owner's approval)
 
@@ -147,3 +150,4 @@ evidence) comes from the build records in backbar-dev/examples
 - 4. Read the decisions the agent marked as provisional, and confirm or change each one before the app is deployed.
 - The briefs (each app's brief as written in backbar-dev/examples, with Copy the brief)
 - Link under each: How the club's bookings app was built
+- When no brief exists: Not yet available. No brief has been copied into the build journal yet.

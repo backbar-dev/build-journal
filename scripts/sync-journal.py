@@ -122,7 +122,8 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
         with open(os.path.join(ROOT, "data", "apps", app + ".json"), "w", encoding="utf-8") as f:
             json.dump(d, f, indent=1, ensure_ascii=False)
         with open(os.path.join(ROOT, "content", "apps", app + ".md"), "w", encoding="utf-8") as f:
-            f.write(f'---\ntitle: "{d["title"]}"\ndescription: "{d["summary"]}"\napp: "{app}"\ntoc: false\n---\n')
+            f.write(f'---\ntitle: {json.dumps(d["title"])}\ndescription: {json.dumps(d["summary"])}\n'
+                    f'app: {json.dumps(app)}\ntoc: false\n---\n')
         if brief:
             briefs.append({"app": app, "title": d["title"], "brief": brief})
     with open(os.path.join(ROOT, "data", "briefs.json"), "w", encoding="utf-8") as f:
@@ -174,8 +175,9 @@ def main(argv):
             json.dump(rec, f, indent=1, ensure_ascii=False)
         page = os.path.join(ROOT, "content", "builds", key + ".md")
         with open(page, "w", encoding="utf-8") as f:
-            f.write(f'---\ntitle: "{rec.get("title", rec["app"])}"\ndescription: "{rec.get("summary", "")}"\n'
-                    f'record: "{key}"\nweight: {rec["round"]}\ntoc: false\n---\n')
+            f.write(f'---\ntitle: {json.dumps(rec.get("title", rec["app"]))}\n'
+                    f'description: {json.dumps(rec.get("summary", ""))}\n'
+                    f'record: {json.dumps(key)}\nweight: {rec["round"]}\ntoc: false\n---\n')
         builds.append(key)
 
     prs = sorted(used_prs.values(), key=lambda p: (p.get("mergedAt") or "9999", p["url"]))
