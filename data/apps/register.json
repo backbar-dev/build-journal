@@ -30,7 +30,7 @@
      "sha256": "83d3b1e31635eb31a9edbc5b072a2ec3f77d6063e1cd9d571f32c50bcc7037c8"
     }
    ],
-   "method": "journal.py cost counted the usage the API returned for each response in the session transcript, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
+   "method": "journal.py cost counted the usage the API returned for each response in the session's transcripts, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
   },
   "tokens": {
    "input": 148,
@@ -52,7 +52,7 @@
    }
   },
   "cost": {
-   "amount": 5.85,
+   "amount": 5.8466,
    "currency": "USD",
    "basis": "the published API list price; the build may have run under a plan billed differently, so this is the list-price equivalent, not an invoice",
    "rates": [

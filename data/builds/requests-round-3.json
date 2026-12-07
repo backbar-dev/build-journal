@@ -909,7 +909,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 79982,
+    "age_seconds": 80214,
     "counts": {
      "pass": 129,
      "fail": 0,
@@ -974,7 +974,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 80041,
+    "age_seconds": 80273,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -1060,7 +1060,7 @@
      "sha256": "d76d6b07771a6d738688ba0a9bd9f37f94d35612e157659c240161eafc473426"
     }
    ],
-   "method": "journal.py cost counted the usage the API returned for each response in the session transcript, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
+   "method": "journal.py cost counted the usage the API returned for each response in the session's transcripts, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
   },
   "tokens": {
    "input": 130,
@@ -1082,7 +1082,7 @@
    }
   },
   "cost": {
-   "amount": 4.92,
+   "amount": 4.9215,
    "currency": "USD",
    "basis": "the published API list price; the build may have run under a plan billed differently, so this is the list-price equivalent, not an invoice",
    "rates": [

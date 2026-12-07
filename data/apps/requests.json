@@ -30,7 +30,7 @@
      "sha256": "d76d6b07771a6d738688ba0a9bd9f37f94d35612e157659c240161eafc473426"
     }
    ],
-   "method": "journal.py cost counted the usage the API returned for each response in the session transcript, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
+   "method": "journal.py cost counted the usage the API returned for each response in the session's transcripts, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
   },
   "tokens": {
    "input": 130,
@@ -52,7 +52,7 @@
    }
   },
   "cost": {
-   "amount": 4.92,
+   "amount": 4.9215,
    "currency": "USD",
    "basis": "the published API list price; the build may have run under a plan billed differently, so this is the list-price equivalent, not an invoice",
    "rates": [
@@ -119,7 +119,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11325,
+    "age_seconds": 11557,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -182,7 +182,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 11256,
+    "age_seconds": 11488,
     "counts": {
      "pass": 128,
      "fail": 0,
@@ -244,7 +244,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11319,
+    "age_seconds": 11551,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -299,7 +299,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11136,
+    "age_seconds": 11368,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -354,7 +354,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 11109,
+    "age_seconds": 11341,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -409,7 +409,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11109,
+    "age_seconds": 11341,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -512,7 +512,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11085,
+    "age_seconds": 11317,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -567,7 +567,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11134,
+    "age_seconds": 11366,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -630,7 +630,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11123,
+    "age_seconds": 11355,
     "counts": {
      "pass": 12,
      "fail": 4,
@@ -692,7 +692,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11074,
+    "age_seconds": 11306,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -747,7 +747,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11073,
+    "age_seconds": 11305,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -802,7 +802,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 11059,
+    "age_seconds": 11291,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -866,7 +866,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 4834,
+    "age_seconds": 5066,
     "counts": {
      "pass": 139,
      "fail": 1,
@@ -929,7 +929,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 4879,
+    "age_seconds": 5111,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
