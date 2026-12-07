@@ -3,6 +3,32 @@
  "public": false,
  "commits": [
   {
+   "sha": "2021f18e589f6d0207443dd018526df11857465e",
+   "short": "2021f18",
+   "at": {
+    "utc": "2026-12-07T10:39:54Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:39 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "subject": "Member wording for the access labels"
+  },
+  {
+   "sha": "62748b702df1c22293793c42f42b27a7c552871c",
+   "short": "62748b7",
+   "at": {
+    "utc": "2026-12-07T10:33:44Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "9:33 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "subject": "Footer: How this was built points at the site's page in the build journal"
+  },
+  {
    "sha": "d166e2339b8f6ecc272706e1132e0fe11446dc31",
    "short": "d166e23",
    "at": {

@@ -71,7 +71,7 @@
      "source": {
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "read_on": "2026-12-07",
-      "how": "Read from the Claude API reference bundled with Claude Code 2.1.332, whose model table was cached on 2026-11-03 and cites this pricing page: input $4 and output $20 per million tokens, cache reads $0.20, and cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied."
+      "how": "Anthropic Claude API reference, cached 2026-11-03, checked 2026-12-07: the model table bundled with Claude Code gives input $4 and output $20 per million tokens and cache reads $0.20, and its prompt-caching guide gives cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied. The live pricing page at the url above is still to be checked before publication."
      }
     }
    ]
@@ -119,7 +119,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11959,
+    "age_seconds": 15072,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -174,7 +174,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11919,
+    "age_seconds": 15032,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false

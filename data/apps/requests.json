@@ -71,7 +71,7 @@
      "source": {
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "read_on": "2026-12-07",
-      "how": "Read from the Claude API reference bundled with Claude Code 2.1.332, whose model table was cached on 2026-11-03 and cites this pricing page: input $4 and output $20 per million tokens, cache reads $0.20, and cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied."
+      "how": "Anthropic Claude API reference, cached 2026-11-03, checked 2026-12-07: the model table bundled with Claude Code gives input $4 and output $20 per million tokens and cache reads $0.20, and its prompt-caching guide gives cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied. The live pricing page at the url above is still to be checked before publication."
      }
     }
    ]
@@ -119,7 +119,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 12072,
+    "age_seconds": 15185,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -182,7 +182,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 12003,
+    "age_seconds": 15116,
     "counts": {
      "pass": 128,
      "fail": 0,
@@ -244,7 +244,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 12066,
+    "age_seconds": 15179,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -299,7 +299,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11883,
+    "age_seconds": 14996,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -354,7 +354,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 11856,
+    "age_seconds": 14969,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -409,7 +409,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11856,
+    "age_seconds": 14969,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -512,7 +512,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11832,
+    "age_seconds": 14945,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -567,7 +567,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11881,
+    "age_seconds": 14994,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -630,7 +630,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11870,
+    "age_seconds": 14983,
     "counts": {
      "pass": 12,
      "fail": 4,
@@ -692,7 +692,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11821,
+    "age_seconds": 14934,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -747,7 +747,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 11820,
+    "age_seconds": 14933,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -802,7 +802,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 11807,
+    "age_seconds": 14919,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -866,7 +866,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 5582,
+    "age_seconds": 8694,
     "counts": {
      "pass": 139,
      "fail": 1,
@@ -929,7 +929,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 5627,
+    "age_seconds": 8739,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
