@@ -1,0 +1,45 @@
+{
+ "repo": "backbar-dev/southbay-site",
+ "public": false,
+ "commits": [
+  {
+   "sha": "d166e2339b8f6ecc272706e1132e0fe11446dc31",
+   "short": "d166e23",
+   "at": {
+    "utc": "2026-12-07T09:54:36Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:54 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "subject": "The club's website: the season, the fleet, the noticeboard, the server strip and the members' handbook"
+  },
+  {
+   "sha": "bcca7c39edfbd9010409fa31adb5163b20dca3fc",
+   "short": "bcca7c3",
+   "at": {
+    "utc": "2026-12-07T09:19:32Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:19 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "subject": "Set up with init.sh: South Bay Sailing Club, public, no editor"
+  },
+  {
+   "sha": "777b62448e03658bb78fdf0bf426cf43d95ab431",
+   "short": "777b624",
+   "at": {
+    "utc": "2026-12-07T09:19:22Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "8:19 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   },
+   "subject": "Start from vps-static-site-template f4e87da"
+  }
+ ]
+}

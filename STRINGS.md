@@ -151,3 +151,14 @@ evidence) comes from the build records in backbar-dev/examples
 - The briefs (each app's brief as written in backbar-dev/examples, with Copy the brief)
 - Link under each: How the club's bookings app was built
 - When no brief exists: Not yet available. No brief has been copied into the build journal yet.
+
+## The club's website (new, for the owner's approval)
+
+- Title: The club's website
+- Description: The club's public website and members' handbook, a static site built from Block, and every edit made to it.
+- Facts: Built from: Block, the static site template. Edits: 3, the first on 7 December 2026 (or "Not yet available"). Source: The site's repository (or "Not yet available"). Editing by visitors: Not offered.
+- How the site is edited
+- The club's website is written as pages in its repository and built by the server on every change. Visitors to the demonstration cannot edit it, so this page lists every edit the site has had instead.
+- The edit history (each row: the date, the commit's subject with "[skip ci]" and the pull request number removed, then "Commit d166e23", a link once the repository is public)
+- While the repository is private: Not yet available. The links to each commit are published when the site's repository is made public.
+- Without a history: Not yet available. The site's edit history has not been copied into the build journal.

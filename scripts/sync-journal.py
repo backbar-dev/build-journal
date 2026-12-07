@@ -14,8 +14,11 @@ each record's display state, each fix's pull request), and writes:
                                      its rounds and its rejected builds
   content/apps/<app>.md              one page per app
   data/briefs.json                   every app's brief, for "Make your own"
+  data/site_history.json             the club's website's edit history, from a
+                                     checkout of backbar-dev/southbay-site
 
-  scripts/sync-journal.py [EXAMPLES_DIR]     (default ../backbar-examples)
+  scripts/sync-journal.py [EXAMPLES_DIR] [SITE_DIR]
+                          (defaults ../backbar-examples and ../southbay-site)
 
 Pull request details come from GitHub through `gh`, and are cached in
 data/prs.json so that a later run without the network keeps them.
@@ -131,6 +134,46 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
     return sorted(by_app)
 
 
+SITE_REPO = "backbar-dev/southbay-site"
+
+
+def write_site_history(site: str, validate) -> None:
+    """The club's website's real edit history: each commit on its main branch,
+    with its date, its subject and, once the repository is public, a link.
+    Authors' names and addresses are never read."""
+    out = {"repo": SITE_REPO, "public": None, "commits": None}
+    try:
+        subprocess.run(["git", "-C", site, "fetch", "-q", "origin"], capture_output=True, timeout=120)
+        log = subprocess.run(["git", "-C", site, "log", "origin/main", "--format=%H%x09%cI%x09%s"],
+                             capture_output=True, text=True, check=True, timeout=60).stdout
+    except (subprocess.SubprocessError, FileNotFoundError, OSError) as e:
+        print(f"warning: no history read from {site} ({e}); the page says it is not yet available", file=sys.stderr)
+        log = None
+    if log is not None:
+        commits = []
+        for ln in log.splitlines():
+            sha, when, subject = ln.split("\t", 2)
+            subject = re.sub(r"\s*\[skip ci\]", "", subject).strip()
+            subject = re.sub(r"\s*\(#\d+\)$", "", subject).strip()
+            commits.append({"sha": sha, "short": sha[:7], "at": local(
+                dt.datetime.fromisoformat(when).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")),
+                "subject": subject})
+        out["commits"] = commits
+    try:
+        vis = subprocess.run(["gh", "repo", "view", SITE_REPO, "--json", "visibility", "-q", ".visibility"],
+                             capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+        out["public"] = vis == "PUBLIC"
+    except (subprocess.SubprocessError, FileNotFoundError):
+        out["public"] = False
+    probs = validate.leak_problems(out, validate.load_denylist())
+    if probs:
+        for p in probs:
+            print(f"site history: {p}", file=sys.stderr)
+        out["commits"] = None
+    with open(os.path.join(ROOT, "data", "site_history.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+
+
 def main(argv):
     ex = os.path.abspath(argv[0] if argv else os.path.join(ROOT, "..", "backbar-examples"))
     validate = load(os.path.join(ex, "evidence", "validate.py"), "validate")
@@ -199,6 +242,8 @@ def main(argv):
             json.dump({"records": recs}, f, indent=1, ensure_ascii=False)
 
     apps = write_apps(ex, builds)
+    site = os.path.abspath(argv[1] if len(argv) > 1 else os.path.join(ROOT, "..", "southbay-site"))
+    write_site_history(site, validate)
     print(f"{len(builds)} builds, {len(apps)} apps and {len(prs)} pull requests written.")
     return 1 if bad else 0
 
