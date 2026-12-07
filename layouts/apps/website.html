@@ -30,14 +30,14 @@
       <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}. The commit is {{ if $h.public }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}"><code>{{ .short }}</code></a>{{ else }}<code>{{ .short }}</code>{{ end }}.</span></li>
       {{- end }}
     </ol>
-    {{- with $h.withheld }}
-    <p>{{ partial "jr/notyet.html" (printf "%d %s not listed, because %s did not pass the privacy check." . (cond (eq . 1) "edit is" "edits are") (cond (eq . 1) "its message" "their messages")) }}</p>
-    {{- end }}
     {{- if not $h.public }}
     <p>{{ partial "jr/notyet.html" "The links to each commit are published when the site's repository is made public." }}</p>
     {{- end }}
-    {{- else }}
+    {{- else }}{{ if not $h.withheld }}
     <p>{{ partial "jr/notyet.html" "The site's edit history has not been copied into the build journal." }}</p>
+    {{- end }}{{ end }}
+    {{- with $h.withheld }}{{ $n := int . }}
+    <p>{{ partial "jr/notyet.html" (printf "%d %s not listed, because %s did not pass the privacy check." $n (cond (eq $n 1) "edit is" "edits are") (cond (eq $n 1) "its message" "their messages")) }}</p>
     {{- end }}
   </main>
 </div>

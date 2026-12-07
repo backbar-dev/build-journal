@@ -142,6 +142,16 @@ def main(argv) -> int:
         check(f"{tag}: the withheld row is shown as not yet available, not as never copied",
               "has not been copied" not in plain(m), plain(m)[-140:])
         check(f"{tag}: make journal reports the refusal in its exit status", r.returncode != 0, "exit 0")
+        check(f"{tag}: the withheld count reads as a number",
+              "1 edit is not listed" in plain(m) and "%!" not in m, re.sub(r".*(Not yet available\. \S+ edit)", r"\1", plain(m))[:80])
+
+    # 3b. Every commit withheld: the page says so, not that nothing was copied.
+    allbad = fake_site(tmp, "allbad", ["Thanks to jo.bloggs@mail.example.com", "Tessa Hostile wrote it"])
+    r, d = sync(allbad)
+    m = plain(page_text(build("allbad")))
+    check("allbad: make journal exits non-zero", r.returncode != 0, "exit 0")
+    check("allbad: the page says 2 edits are withheld, not that the history was never copied",
+          "2 edits are not listed" in m and "has not been copied" not in m, m[-140:])
 
     # 4. A missing checkout after a good sync.
     sync(good)
