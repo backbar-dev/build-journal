@@ -15,21 +15,24 @@
 
     <dl class="jr-facts jr-facts--app">
       <div><dt>{{ partial "jr/icon.html" "template" }}Built from</dt><dd><a href="https://github.com/uppertoe/vps-static-site-template">Block, the static site template</a></dd></div>
-      <div><dt>{{ partial "jr/icon.html" "call" }}Edits</dt><dd>{{ with $h.commits }}{{ len . }}, the first on {{ (index (last 1 .) 0).at.date }}{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "call" }}Edits</dt><dd>{{ with $h.commits }}{{ len . }} {{ if eq (len .) 1 }}edit{{ else }}edits{{ end }} since {{ (index (last 1 .) 0).at.date }}{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "brief" }}Source</dt><dd>{{ if $h.public }}<a href="https://github.com/{{ $h.repo }}">The site's repository</a>{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "stop" }}Editing by visitors</dt><dd>Not offered</dd></div>
     </dl>
 
     <h2 id="editing">How the site is edited</h2>
-    <p>The club's website is written as pages in its repository and built by the server on every change. Visitors to the demonstration cannot edit it, so this page lists every edit the site has had instead.</p>
+    <p>Visitors to the demonstration cannot edit the club's website. This page lists every edit made to it.</p>
 
     <h2 id="history">The edit history</h2>
     {{- with $h.commits }}
     <ol class="jr-rows">
       {{- range . }}
-      <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}. {{ if $h.public }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}">Commit <code>{{ .short }}</code></a>{{ else }}Commit <code>{{ .short }}</code>.{{ end }}</span></li>
+      <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}. The commit is {{ if $h.public }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}"><code>{{ .short }}</code></a>{{ else }}<code>{{ .short }}</code>{{ end }}.</span></li>
       {{- end }}
     </ol>
+    {{- with $h.withheld }}
+    <p>{{ partial "jr/notyet.html" (printf "%d %s not listed, because %s did not pass the privacy check." . (cond (eq . 1) "edit is" "edits are") (cond (eq . 1) "its message" "their messages")) }}</p>
+    {{- end }}
     {{- if not $h.public }}
     <p>{{ partial "jr/notyet.html" "The links to each commit are published when the site's repository is made public." }}</p>
     {{- end }}
