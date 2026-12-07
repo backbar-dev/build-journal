@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Decap CMS app chrome — small overrides for the editor UI itself.
+   (This styles the CMS React app in this document. The PREVIEW pane is styled
+   separately by preview.css, injected via registerPreviewStyle in preview.js.)
+
+   Selectors key off Emotion's component-label class names, which are stable
+   across builds (verified against the rendered DOM): the login button carries
+   `…-LoginButton…` and its GitHub icon `…-LoginButtonIcon…`.
+   ========================================================================== */
+
+/* --- Login screen: drop the GitHub branding -------------------------------
+   Editors sign in through the server's sign-in gateway and the cms-auth broker, not a GitHub account,
+   so "Login with GitHub" + the GitHub mark are misleading. Hide the mark, swap
+   in a neutral login icon, and relabel the button. --login-ico is a Feather
+   "log-in" glyph; painting it with the button's own text colour via a mask
+   keeps it legible whatever theme Decap uses. */
+:root {
+  --login-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'/%3E%3Cpolyline points='10 17 15 12 10 7'/%3E%3Cline x1='15' y1='12' x2='3' y2='12'/%3E%3C/svg%3E");
+}
+
+/* Remove the GitHub icon. */
+[class*="LoginButtonIcon"] { display: none !important; }
+
+/* Relabel the button and prepend a neutral login icon. */
+button[class*="LoginButton"] {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0 !important;            /* collapse the built-in "Login with GitHub" */
+}
+button[class*="LoginButton"]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  background-color: currentColor;     /* match the button's text colour */
+  -webkit-mask: var(--login-ico) center / contain no-repeat;
+          mask: var(--login-ico) center / contain no-repeat;
+}
+button[class*="LoginButton"]::after {
+  content: "Log in to the editorial platform";
+  font-size: 1rem;
+  font-weight: 600;
+}

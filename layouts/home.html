@@ -1,0 +1,43 @@
+{{- /* Project override of Hextra's home.html: the Handbook home page. A hero
+  with the site's name and description on the pack's wash, a card for each
+  section with its colour and access label, the reader's recently viewed
+  pages when there are any, then the home page's own text. A site that is
+  public throughout draws no access labels, so its cards close up. */ -}}
+{{ define "main" }}
+{{- $brand := partialCached "hb/brand.html" "brand" -}}
+<main id="content" class="hb-home-main">
+  <section class="hb-hero">
+    <div class="hb-hero-inner">
+      <div class="hb-hero-rule" aria-hidden="true"></div>
+      <h1>{{ .Title | default site.Title }}</h1>
+      {{- with .Description | default site.Params.description }}<p class="hb-lede">{{ . }}</p>{{ end }}
+      <div class="hb-hero-search">{{ partial "hb/search.html" (dict "id" "hb-q-home") }}</div>
+    </div>
+  </section>
+  <div class="hb-home-body">
+    {{- $labels := partialCached "hb/labels-shown.html" "labels-shown" }}
+    <ul class="hb-section-cards{{ if not $labels }} hb-section-cards--unlabelled{{ if hugo.Data.site.offline }} hb-section-cards--saved-mark{{ end }}{{ end }}">
+      {{- range hugo.Data.site.sections }}
+        {{- $s := . -}}
+        {{- with site.GetPage (print "/" $s.path) }}
+          {{- $colour := print "hb-c" (mod (int $s.colour) (len $brand.colours)) -}}
+          {{- if eq $s.access "emergency" }}{{ $colour = "hb-cdanger" }}{{ end }}
+      <li class="hb-section-card {{ $colour }}" data-section="{{ $s.path }}" data-access="{{ $s.access }}">
+        <a href="{{ .RelPermalink }}">
+          <span class="hb-card-title">{{ .LinkTitle }}</span>
+          {{- with .Description }}<span class="hb-card-text">{{ . }}</span>{{ end }}
+        </a>
+        {{ partial "hb/chip.html" (dict "access" $s.access) }}
+        <span class="hb-saved" hidden></span>
+      </li>
+        {{- end }}
+      {{- end }}
+    </ul>
+    <section class="hb-recent" hidden aria-labelledby="hb-recent-title">
+      <h2 id="hb-recent-title">Recently viewed</h2>
+      <ul></ul>
+    </section>
+    {{- with .Content }}<div class="content hb-home-content">{{ . }}</div>{{ end }}
+  </div>
+</main>
+{{ end }}

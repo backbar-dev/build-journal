@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# make check must pass and print the warning. The case expects a failure
+# with the warning's text, so a pass exits 1 here, and a failure exits 0,
+# which the harness then reports.
+make --no-print-directory check CHECK_DIR="$CHECK_DIR" HUGO="$HUGO" || { echo "make check did not pass"; exit 0; }
+exit 1

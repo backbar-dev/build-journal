@@ -1,0 +1,93 @@
+# site.yaml: what this site is, where it is served, and who may read each
+# part of it.
+#
+# The server owner applies this file: `make snippet` prints the routes they
+# add to the server, and `make access` writes the settings that keep
+# protected pages out of the public parts of the site. Change access only
+# here, then run `make access` and commit both files. AGENTS.md explains how
+# to decide each section's access.
+
+# The server's name for the site: lower-case letters, digits and hyphens.
+slug: example-site
+
+# The site is served at https://<host>.<domain>/.
+host: example
+domain: example.org
+
+# The site's name as readers see it, in the header and the browser tab.
+title: Example site
+
+# The organisation's brand pack: its colours, heading font, header pattern
+# and logo. name is the pack, and module is the Go module that holds it.
+# vps-site-brands holds the neutral pack and a fictional example; an
+# organisation's own pack comes from its own module, such as
+# github.com/your-org/site-brand. Run make access and make brands after a
+# change.
+brand:
+  name: neutral
+  module: github.com/uppertoe/vps-site-brands
+
+# The GitHub repository that holds this site, as owner/name.
+repo: example-org/example-site
+branch: main
+
+# Who may read the site as a whole.
+#   public     anyone, apart from the sections below marked protected or
+#              emergency
+#   protected  only the site's User role, apart from emergency sections
+# The gateway gives the User role to people and to the organisation's network.
+access: public
+
+# Every folder directly under content/ is listed here once, with its access
+# and one sentence saying who reads it and why it has that access. The home
+# page and any page directly in content/ follow the site's access above, and
+# every page and folder inside a section follows the section's access.
+#   public     anyone; not allowed on a protected site
+#   protected  only the site's User role, which the gateway may also give
+#              to the organisation's network, so a computer on that network
+#              that nobody has signed in to can open it
+#   signed_in  only a person who has signed in with the site's User role;
+#              the organisation's network does not open it, and neither
+#              does a card
+#   emergency  the User role and Emergency access cards, which open
+#              nothing else
+# A section may also say `offline: false` to keep its pages off devices
+# even when the site saves pages for offline use.
+sections:
+  - path: guidelines
+    access: public
+    reason: Published guidance that the organisation shares with the public and with colleagues at other organisations.
+  - path: staff
+    access: protected
+    reason: Internal procedures and contact numbers that only department staff need.
+
+# The pages a card's QR code can open, each with the label the gateway
+# shows. Each is in an emergency section, or in a protected section for a
+# User card; an emergency section needs one. For example:
+#   card_pages:
+#     - path: /handbook/
+#       label: Emergency handbook
+
+# Saving pages for offline use. When true, a device keeps a copy of each
+# page it has opened, so the page still opens without a connection. A page
+# that needs sign-in is kept only for a person who signed in or the
+# organisation's network, never for an Emergency access card, and is shown for
+# offline_days after it was saved.
+offline: true
+offline_days: 30
+
+# A "Recently viewed" list on the home page and in the phone menu, kept on
+# the device for a person who has signed in. It is never kept for the
+# organisation's network or a card.
+recently_viewed: true
+
+# The content editor at /admin, which lets people edit pages in the browser
+# without a GitHub account. Editors need the site's role in the gateway's CMS
+# app; on a site with protected sections, they also need the site's User role.
+cms: true
+
+# Set to true if any page could identify a patient, even without a name: a
+# case description, a photograph or a rare combination of details. CI then
+# refuses to build the site until the server owner has decided how it can go
+# ahead.
+patient_information: false

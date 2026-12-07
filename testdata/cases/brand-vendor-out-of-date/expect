@@ -1,0 +1,1 @@
+go.mod requires github.com/uppertoe/vps-site-brands v9.9.9, but _vendor/ holds v0.2.0

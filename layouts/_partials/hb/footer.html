@@ -1,0 +1,7 @@
+{{- /* The footer band, in the pack's footer colour. */ -}}
+{{- $brand := partialCached "hb/brand.html" "brand" -}}
+<footer class="hb-footer">
+  <div class="hb-footer-inner">
+    <p>{{ site.Title }}{{ with $brand.info.organisation }} · {{ . }}{{ end }}</p>
+  </div>
+</footer>

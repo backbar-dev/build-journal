@@ -1,0 +1,92 @@
+# The content editor's settings (Decap CMS). The block below comes from
+# site.yaml; the collections after it describe the folders under content/.
+# Every section in site.yaml needs a collection here; copy one and change its
+# name, label and folder.
+# >>> generated from site.yaml by `make access`; do not edit by hand
+# Editors sign in through the server's sign-in gateway. The cms-auth broker
+# commits each change to GitHub in the editor's name, so editors need no
+# GitHub account, and admits only people who hold this site's role in the
+# CMS app on the gateway.
+backend:
+  name: github
+  repo: example-org/example-site
+  branch: main
+  base_url: https://cms-auth.example.org
+  api_root: https://cms-auth.example.org/api
+  auth_methods: [oauth]
+site_url: https://example.example.org
+display_url: https://example.example.org
+# <<< end of generated block
+
+publish_mode: simple
+
+# Local editing without signing in: run `npx decap-server` beside `make serve`
+# and open http://localhost:1313/admin/. The editor then reads and writes this
+# folder instead of GitHub. Ignored when the editor is served from the site.
+local_backend: true
+
+app_title: 'Content editor'
+logo_url: /images/logo.svg
+
+# Images live beside the page that shows them (Hugo page bundles), so the
+# build can resize them.
+media_folder: ''
+public_folder: ''
+
+content_fields: &content_fields
+  - { label: 'Title', name: 'title', widget: 'string' }
+  - { label: 'Short title (menu and sidebar)', name: 'linkTitle', widget: 'string', required: false }
+  - { label: 'Order (lower numbers are listed first)', name: 'weight', widget: 'number', required: false, value_type: 'int' }
+  - { label: 'Page content', name: 'body', widget: 'markdown' }
+
+collections:
+  # >>> example: scripts/init.sh removes the example sections' collections
+  - name: guidelines
+    label: 'Guidelines'
+    label_singular: 'Guideline'
+    description: 'Public. Anyone can read these pages.'
+    folder: content/guidelines
+    create: true
+    preview_path: 'guidelines/{{dirname}}'
+    nested: { depth: 3 }
+    media_folder: ''
+    public_folder: ''
+    fields: *content_fields
+    meta: { path: { widget: string, label: Path, index_file: index } }
+
+  - name: staff
+    label: 'Staff resources'
+    label_singular: 'Staff page'
+    description: 'Protected. Only department staff who have signed in can read these pages.'
+    folder: content/staff
+    create: true
+    preview_path: 'staff/{{dirname}}'
+    nested: { depth: 3 }
+    media_folder: ''
+    public_folder: ''
+    fields: *content_fields
+    meta: { path: { widget: string, label: Path, index_file: index } }
+
+  # <<< example
+
+  - name: landings
+    label: 'Section landing pages'
+    description: 'The first page of each section, and the home page.'
+    files:
+      - name: home
+        label: 'Home page'
+        file: content/_index.md
+        fields:
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'hextra-home' }
+          - { label: 'Page content', name: 'body', widget: 'markdown' }
+      # >>> example
+      - name: guidelines-home
+        label: 'Guidelines: landing page'
+        file: content/guidelines/_index.md
+        fields: *content_fields
+      - name: staff-home
+        label: 'Staff resources: landing page'
+        file: content/staff/_index.md
+        fields: *content_fields
+      # <<< example

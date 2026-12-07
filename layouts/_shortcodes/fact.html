@@ -1,0 +1,9 @@
+{{- /* One fact inside {{< facts >}}: icon (a name from the theme's icon set,
+  such as clock, phone, calendar or information-circle), label, and the
+  fact itself as the inner text. */ -}}
+{{- $icon := index hugo.Data.icons (.Get "icon" | default "information-circle") -}}
+<div class="hb-fact">
+  <span class="hb-fact-icon" aria-hidden="true">{{ with $icon }}{{ . | safeHTML }}{{ end }}</span>
+  <dt>{{ .Get "label" }}</dt>
+  <dd>{{ .Inner | .Page.RenderString }}</dd>
+</div>

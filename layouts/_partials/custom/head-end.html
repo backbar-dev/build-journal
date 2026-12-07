@@ -1,0 +1,32 @@
+{{- /* Project override of Hextra's empty head-end hook: the brand pack's
+  style sheet, the fixed status colours and the Handbook layout, as one
+  fingerprinted file, and the pack's fonts when it names any. */ -}}
+{{- $brand := partialCached "hb/brand.html" "brand" -}}
+{{- $packCss := resources.Get (print $brand.base "brand.css") -}}
+{{- /* The pack imports the kit's fonts relative to itself; the kit's fonts are linked below instead. */ -}}
+{{- $css := $packCss.Content | replaceRE `@import[^;]*;` "" -}}
+{{- /* A pack's own fonts sit in its fonts/ folder. Each is published from this
+  site at a fingerprinted address under /brands/, with its licence beside it,
+  and the pack's url("fonts/…") is pointed there, so no font loads from
+  another site. */ -}}
+{{- range resources.Match (print $brand.base "fonts/*") -}}
+  {{- $file := path.Base .Name -}}
+  {{- if strings.HasSuffix $file ".woff2" -}}
+    {{- $font := . | fingerprint -}}
+    {{- $css = $css | replaceRE (printf `url\(\s*["']?fonts/%s["']?\s*\)` (replace $file "." `\.`)) (printf `url("%s")` $font.RelPermalink) -}}
+  {{- else -}}
+    {{- $licence := .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $packCss = $css | resources.FromString (print "css/brand-" $brand.name ".css") -}}
+{{- /* One class per section colour in the pack, so that no element needs a style attribute. */ -}}
+{{- $classes := ".hb-caccent{--hb-colour:var(--brand-accent)}.hb-cdanger{--hb-colour:var(--status-danger)}" -}}
+{{- range $i, $c := $brand.colours }}{{ $classes = print $classes ".hb-c" $i "{--hb-colour:" $c "}" }}{{ end -}}
+{{- $classCss := resources.FromString (print "css/brand-" $brand.name "-sections.css") $classes -}}
+{{- $styles := slice $packCss $classCss (resources.Get "brands/status/status.css") (resources.Get "css/handbook.css") | resources.Concat "css/handbook.css" -}}
+{{- if hugo.IsProduction }}{{ $styles = $styles | minify | fingerprint }}{{ end -}}
+{{- with $brand.info.heading_font }}
+  <link rel="stylesheet" href="{{ "brands/fonts/fonts.css" | relURL }}" />
+{{- end }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ with $styles.Data.Integrity }} integrity="{{ . }}"{{ end }} />
+  <meta name="theme-color" content="{{ index (findRESubmatch `--brand-band:\s*(#[0-9a-fA-F]{6})` $packCss.Content 1) 0 1 }}" />
