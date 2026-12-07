@@ -4,7 +4,7 @@
 # search index, the sitemap, the feeds and the site-wide page lists, and
 # asks search engines not to index it. The server's Caddy rules decide who
 # may read it.
-baseURL = "https://built.example.invalid/"
+baseURL = "https://journal.backbar.run/"
 title = "How it was built"
 # <<< end of generated block
 
