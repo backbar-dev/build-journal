@@ -11,8 +11,8 @@
 slug: build-journal
 
 # The site is served at https://<host>.<domain>/.
-host: built
-domain: example.invalid
+host: journal
+domain: backbar.run
 
 # The site's name as readers see it, in the header and the browser tab.
 title: "How it was built"

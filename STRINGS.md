@@ -1,6 +1,8 @@
-# Wording for the owner's approval
+# Wording approved by the owner
 
-The site is not published until the owner approves this wording. The text of
+The owner has approved all of this wording; the last three sections were
+approved on 8 December 2026, and a change to any of it goes back to the
+owner. The text of
 each build (its summary, result, decisions, failures, mistakes, fixes and
 evidence) comes from the build records in backbar-dev/examples
 (`sessions/<app>/round-<n>.json`) and is reviewed there.
@@ -87,7 +89,7 @@ evidence) comes from the build records in backbar-dev/examples
 - Description: Where each figure comes from, and the rules that keep the records honest.
 - The page's text is in `content/method/_index.md`.
 
-## The apps (new, for the owner's approval)
+## The apps (approved by the owner, 8 December 2026)
 
 - Section title: The apps
 - Description: How each of the club's apps was built: its brief, its time, its decisions, its first failures and what the platform refused.
@@ -138,7 +140,7 @@ evidence) comes from the build records in backbar-dev/examples
 - When the catalogue is missing: Not yet available. The rejected-builds catalogue has not been copied into the build journal.
 - When no decision is recorded: None. Not yet available. No decision has been recorded for this build.
 
-## Make your own (new, for the owner's approval)
+## Make your own (approved by the owner, 8 December 2026)
 
 - Title: Make your own
 - Description: Take the app template and a brief to your own coding agent.
@@ -152,7 +154,7 @@ evidence) comes from the build records in backbar-dev/examples
 - Link under each: How the club's bookings app was built
 - When no brief exists: Not yet available. No brief has been copied into the build journal yet.
 
-## The club's website (new, for the owner's approval)
+## The club's website (approved by the owner, 8 December 2026)
 
 - Title: The club's website
 - Description: The club's public website and members' handbook, a static site built from Block, and every edit made to it.
