@@ -114,3 +114,23 @@
 .jr-event-title { font-family: var(--jr-serif); font-size: var(--text-lg); }
 
 .jr code { overflow-wrap: anywhere; }
+
+/* An app's page: the brief, the steps of "Make your own", and the copy
+   button, which has real corners and wraps like any other button. */
+.jr-brief { margin: var(--space-3) 0 var(--space-5); }
+.jr-brief-text { overflow-wrap: anywhere; font-size: var(--text-body);
+  line-height: 1.55; margin: 0; padding: var(--space-4); background: var(--brand-surface); border: 1px solid var(--brand-rule);
+  border-left: 3px solid var(--brand-ink); max-width: var(--measure); }
+.jr-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-3) 0 0; }
+.jr-copy { min-height: 44px; padding: 0.7em 1.15em; line-height: 1.25; font: inherit; font-weight: 600; color: var(--brand-surface);
+  background: var(--brand-accent); border: 1px solid var(--brand-accent); border-radius: 4px; cursor: pointer; }
+.jr-copy:focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+.jr-copied { color: var(--brand-muted); }
+.jr-steps { max-width: var(--measure); padding-left: 1.4em; }
+.jr-steps li { margin-bottom: var(--space-3); }
+.jr-facts--app { margin-top: var(--space-5); }
+.jr-brief-text > :first-child { margin-top: 0; }
+.jr-brief-text > :last-child { margin-bottom: 0; }
+.hb .jr .jr-steps { list-style: decimal; }
+.hb .jr .jr-brief-text ul { list-style: disc; padding-left: 1.3em; margin: var(--space-2) 0 0; }
+.hb .jr .jr-brief-text li { margin-bottom: var(--space-1); }

@@ -86,3 +86,64 @@ evidence) comes from the build records in backbar-dev/examples
 - Title: How these records are kept
 - Description: Where each figure comes from, and the rules that keep the records honest.
 - The page's text is in `content/method/_index.md`.
+
+## The apps (new, for the owner's approval)
+
+- Section title: The apps
+- Description: How each of the club's apps was built: its brief, its time, its decisions, its first failures and what the platform refused.
+- On the list of apps, after each app's summary: Built in 24 minutes, in round 5.
+- Each app's page: the app's title and summary come from its build record.
+
+### The facts on every app, in this order
+
+| Label | Value, or what is shown when it is missing |
+|---|---|
+| Development time | 24 minutes, in round 5, or "Not recorded" |
+| AI expenditure | US$7.67 at the list price, or "Not yet available" |
+| Human decisions | 7, all provisional |
+| Checks that failed first | a number |
+| Source | The app's repository, or "Not yet available" |
+| Handover declaration | "Not yet available" |
+| Development conversation | "Not yet available" |
+| Deployed | Deploy evidence, or "Not deployed" |
+
+### The sections of an app's page
+
+- The brief
+- The builder was given this brief, the app template and nothing else.
+- Button: Copy the brief
+- After copying: The brief has been copied.
+- If the browser refuses: Your browser did not allow the copy. Select the brief and copy it instead.
+- Development time
+- Round 5: 24 minutes, started 7 December 2026 at 7:44 am AEDT. The full record of round 5
+- AI expenditure
+- The builder's session used 136,870 output tokens and 17,982,061 input tokens, 17,704,667 of them read from the prompt cache, over 88 responses. At the published list price for `claude-opus-5-5` on the day, that comes to US$7.67.
+- The tokens were counted from the session's transcript. The figure is the list-price equivalent, not an invoice, because the build may have run under a plan billed differently. The price was read from [Anthropic's pricing page] on 7 December 2026.
+- When missing: Not yet available. The tokens have not been counted from the session's transcript yet. (Or the record's own reason.)
+- Human decisions
+- The builder made these decisions for the app's author. Each one is provisional until the author confirms it, and a hard-to-undo decision blocks deployment until then.
+- Labels: Provisional; Hard to undo
+- Checks that failed first (labels as on a build's page); with none: None. No check failed during the build.
+- Source, handover and conversation
+- Source: Not yet available. The source is published when the app's repository is made public.
+- Tests: Not yet available. The tests are published with the source.
+- Handover declaration: Not yet available. The declaration is written by make handover, which waits for the app template's pull request #44 to merge.
+- Development conversation: Not yet available. The builder's written report exists, and sanitised excerpts of the conversation have not been published.
+- No AI at runtime: Not yet available. The claim rests on the app's declaration and the server's egress enforcement, which are not yet published for this app.
+- What the platform refused
+- Each of these builds of the app carried one deliberate defect. The record shows whether the platform's own check refused it, from a real run.
+- With none: Not yet available. No deliberate defect has been planted in this app yet.
+- Link: Make your own app from the template and a brief
+
+## Make your own (new, for the owner's approval)
+
+- Title: Make your own
+- Description: Take the app template and a brief to your own coding agent.
+- Lede: Every app on this site began as a brief given to a fresh coding agent with the app template. You can do the same with your own agent.
+- The steps
+- 1. Create a repository from [the app template on GitHub], with its **Use this template** button.
+- 2. Open the repository with your coding agent, and give it one of the briefs below or a brief of your own. The template's `AGENTS.md` tells the agent how to build the app and which decisions to leave to you.
+- 3. When the agent has finished, run `make ci`. The template's checks test who may do what, and refuse an app that breaks the platform's rules.
+- 4. Read the decisions the agent marked as provisional, and confirm or change each one before the app is deployed.
+- The briefs (each app's brief as written in backbar-dev/examples, with Copy the brief)
+- Link under each: How the club's bookings app was built

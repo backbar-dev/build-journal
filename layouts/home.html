@@ -22,7 +22,7 @@
       {{- end }}
     </ol>
     <ul class="jr-next">
-      {{- range slice "/learnt" "/rejected" "/method" }}{{ with site.GetPage . }}
+      {{- range slice "/apps" "/make" "/learnt" "/rejected" "/method" }}{{ with site.GetPage . }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ .Description }}</span></li>
       {{- end }}{{ end }}
     </ul>

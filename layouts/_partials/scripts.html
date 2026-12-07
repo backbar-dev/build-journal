@@ -25,3 +25,9 @@
 {{- $hb := resources.Get "js/handbook.js" -}}
 {{- if hugo.IsProduction }}{{ $hb = $hb | minify | fingerprint }}{{ end }}
 <script defer src="{{ $hb.RelPermalink }}"{{ with $hb.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- /* The build journal: "Copy the brief". */ -}}
+{{- with resources.Get "js/copy.js" -}}
+  {{- $copy := . -}}
+  {{- if hugo.IsProduction }}{{ $copy = $copy | minify | fingerprint }}{{ end }}
+<script defer src="{{ $copy.RelPermalink }}"{{ with $copy.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{- end -}}

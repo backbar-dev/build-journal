@@ -1,0 +1,95 @@
+{{- /* One app, from data/apps/<app>.json, which scripts/sync-journal.py writes
+  from the build records. Every item the owner's "How this was built" asks
+  for has a place on the page, in the same order for every app; an item that
+  does not exist yet is shown as not yet available, with the reason. */ -}}
+{{ define "main" }}
+{{- $a := index hugo.Data.apps .Params.app -}}
+{{- $r := index hugo.Data.builds $a.latest -}}
+{{- $x := $a.expenditure -}}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main jr">
+    <nav class="hb-crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">Home</a></nav>
+    <header class="jr-head">
+      <h1>{{ $a.title }}</h1>
+      <p class="hb-lede">{{ $a.summary }}</p>
+    </header>
+
+    <dl class="jr-facts jr-facts--app">
+      <div><dt>{{ partial "jr/icon.html" "time" }}Development time</dt><dd>{{ with $r.timing.wall_clock_minutes }}{{ . }} minutes, in round {{ $r.round }}{{ else }}<span class="jr-missing">Not recorded</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "model" }}AI expenditure</dt><dd>{{ if and $x (eq $x.outcome "measured") }}US${{ printf "%.2f" $x.cost.amount }} at the list price{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "call" }}Human decisions</dt><dd>{{ len $r.decisions }}, all provisional</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "fail" }}Checks that failed first</dt><dd>{{ len $r.first_failures }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "brief" }}Source</dt><dd>{{ with $r.links.source.url }}<a href="{{ . }}">The app's repository</a>{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "template" }}Handover declaration</dt><dd><span class="jr-missing">Not yet available</span></dd></div>
+      <div><dt>{{ partial "jr/icon.html" "start" }}Development conversation</dt><dd><span class="jr-missing">Not yet available</span></dd></div>
+      <div><dt>{{ partial "jr/icon.html" "deploy" }}Deployed</dt><dd>{{ with $r.links.deploy_evidence.url }}<a href="{{ . }}">Deploy evidence</a>{{ else }}<span class="jr-missing">Not deployed</span>{{ end }}</dd></div>
+    </dl>
+
+    <h2 id="brief">The brief</h2>
+    <p>The builder was given this brief, the app template and nothing else.</p>
+    {{- with $a.brief }}
+    {{ partial "jr/brief.html" (dict "id" (print "brief-" $a.app) "text" .) }}
+    {{- else }}
+    <p>{{ partial "jr/notyet.html" "The brief has not been copied into the build journal." }}</p>
+    {{- end }}
+
+    <h2 id="time">Development time</h2>
+    <ul class="jr-rows">
+      {{- range $a.rounds }}{{ $n := .round }}
+      <li><span class="jr-label">Round {{ .round }}</span><span>{{ with .minutes }}{{ . }} minutes{{ else }}<span class="jr-missing">Not recorded</span>{{ end }}{{ with .started }}, started {{ .date }} at {{ .time }} {{ .zone }}{{ end }}. {{ with site.GetPage (print "/builds/" .key) }}<a href="{{ .RelPermalink }}">The full record of round {{ $n }}</a>{{ end }}</span></li>
+      {{- end }}
+    </ul>
+
+    <h2 id="expenditure">AI expenditure</h2>
+    {{- if and $x (eq $x.outcome "measured") }}
+    {{- $t := $x.tokens }}{{ $rate := index $x.cost.rates 0 }}
+    <p>The builder's session used {{ lang.FormatNumber 0 $t.output }} output tokens and {{ lang.FormatNumber 0 (add $t.input $t.cache_write_5m $t.cache_write_1h $t.cache_read) }} input tokens, {{ lang.FormatNumber 0 $t.cache_read }} of them read from the prompt cache, over {{ $t.messages }} responses. At the published list price for <code>{{ $rate.model }}</code> on the day, that comes to US${{ printf "%.2f" $x.cost.amount }}.</p>
+    <p class="jr-note">The tokens were counted from the session's transcript. The figure is the list-price equivalent, not an invoice, because the build may have run under a plan billed differently. The price was read from <a href="{{ $rate.source.url }}">Anthropic's pricing page</a> on {{ time.Format "2 January 2006" $rate.source.read_on }}.</p>
+    {{- else if $x }}
+    <p>{{ partial "jr/notyet.html" $x.reason }}</p>
+    {{- else }}
+    <p>{{ partial "jr/notyet.html" "The tokens have not been counted from the session's transcript yet." }}</p>
+    {{- end }}
+
+    <h2 id="decisions">Human decisions</h2>
+    <p>The builder made these decisions for the app's author. Each one is provisional until the author confirms it, and a hard-to-undo decision blocks deployment until then.</p>
+    <ol class="jr-rows">
+      {{- range $r.decisions }}
+      <li><span class="jr-label">{{ if .hard }}Hard to undo{{ else }}Provisional{{ end }}</span><span>{{ .text }}</span></li>
+      {{- end }}
+    </ol>
+
+    <h2 id="first-failures">Checks that failed first</h2>
+    <ul class="jr-rows">
+      {{- range $r.first_failures }}
+      <li><span class="jr-label">{{ if eq .blame "app" }}The app{{ else if eq .blame "test" }}The builder's test{{ else if eq .blame "platform" }}The platform{{ else if eq .blame "brief" }}The brief{{ else }}Not known{{ end }}</span><span><code>{{ .check }}</code>. {{ with .why }}{{ . }}{{ else }}<span class="jr-missing">No reason was recorded.</span>{{ end }}</span></li>
+      {{- else }}
+      <li><span class="jr-label">None</span><span>No check failed during the build.</span></li>
+      {{- end }}
+    </ul>
+
+    <h2 id="source">Source, handover and conversation</h2>
+    <dl class="jr-links">
+      <div><dt>Source</dt><dd>{{ with $r.links.source.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The source is published when the app's repository is made public." }}{{ end }}</dd></div>
+      <div><dt>Tests</dt><dd>{{ with $r.links.tests.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The tests are published with the source." }}{{ end }}</dd></div>
+      <div><dt>Handover declaration</dt><dd>{{ with $r.links.handover_declaration.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The declaration is written by make handover, which waits for the app template's pull request #44 to merge." }}{{ end }}</dd></div>
+      <div><dt>Development conversation</dt><dd>{{ partial "jr/notyet.html" "The builder's written report exists, and sanitised excerpts of the conversation have not been published." }}</dd></div>
+      <div><dt>No AI at runtime</dt><dd>{{ partial "jr/notyet.html" "The claim rests on the app's declaration and the server's egress enforcement, which are not yet published for this app." }}</dd></div>
+    </dl>
+
+    <h2 id="rejected">What the platform refused</h2>
+    {{- if eq $a.rejected nil }}
+    <p>{{ partial "jr/notyet.html" "The rejected-builds catalogue has not been copied into the build journal." }}</p>
+    {{- else }}
+    {{- with $a.rejected }}
+    <p>Each of these builds of the app carried one deliberate defect. The record shows whether the platform's own check refused it, from a real run.</p>
+    <ul class="jr-evs">{{ range . }}{{ partial "jr/evidence.html" . }}{{ end }}</ul>
+    {{- else }}
+    <p>{{ partial "jr/notyet.html" "No deliberate defect has been planted in this app yet." }}</p>
+    {{- end }}
+    {{- end }}
+    <p><a href="{{ "make/" | relURL }}">Make your own app from the template and a brief</a></p>
+  </main>
+</div>
+{{ end }}

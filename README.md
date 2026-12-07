@@ -22,9 +22,12 @@ The pages under Builds, What Backbar learnt and Rejected builds are drawn
 from the build records in backbar-dev/examples. To refresh them, check out
 that repository beside this one and run `make journal`, which copies the
 records in, refuses any record its validators refuse, and reads each pull
-request's title and merge date with `gh`. Commit the files it writes under
-`data/` and `content/builds/`, because the server builds from this
-repository alone.
+request's title and merge date with `gh`. It also writes one page per app under `content/apps/` (the
+brief, the time, the AI expenditure, the decisions, the first failures and
+the rejected builds, with every missing item shown as not yet available) and
+`data/briefs.json` for "Make your own". Commit the files it writes under
+`data/`, `content/builds/` and `content/apps/`, because the server builds
+from this repository alone.
 
 To preview the site, run `make serve`, or `make serve HUGO=/path/to/hugo`
 when the Hugo on the path is not the version in `.hugo-version` (0.168.0).

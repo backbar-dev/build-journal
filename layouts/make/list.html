@@ -1,0 +1,29 @@
+{{- /* Make your own: the app template, the steps, and every brief with a
+  button that copies it. */ -}}
+{{ define "main" }}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main jr">
+    <nav class="hb-crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">Home</a></nav>
+    <header class="jr-head">
+      <h1>{{ .Title }}</h1>
+      <p class="hb-lede">Every app on this site began as a brief given to a fresh coding agent with the app template. You can do the same with your own agent.</p>
+    </header>
+    <h2 id="steps">The steps</h2>
+    <ol class="jr-steps">
+      <li>Create a repository from <a href="https://github.com/uppertoe/vps-app-template">the app template on GitHub</a>, with its <strong>Use this template</strong> button.</li>
+      <li>Open the repository with your coding agent, and give it one of the briefs below or a brief of your own. The template's <code>AGENTS.md</code> tells the agent how to build the app and which decisions to leave to you.</li>
+      <li>When the agent has finished, run <code>make ci</code>. The template's checks test who may do what, and refuse an app that breaks the platform's rules.</li>
+      <li>Read the decisions the agent marked as provisional, and confirm or change each one before the app is deployed.</li>
+    </ol>
+    <h2 id="briefs">The briefs</h2>
+    {{- range hugo.Data.briefs.briefs }}
+    <h3 id="brief-{{ .app }}">{{ .title }}</h3>
+    {{ partial "jr/brief.html" (dict "id" (print "make-" .app) "text" .brief) }}
+    {{- with site.GetPage (print "/apps/" .app) }}<p><a href="{{ .RelPermalink }}">How the club's {{ lower .Title }} app was built</a></p>{{ end }}
+    {{- else }}
+    <p>{{ partial "jr/notyet.html" "No brief has been copied into the build journal yet." }}</p>
+    {{- end }}
+  </main>
+</div>
+{{ end }}

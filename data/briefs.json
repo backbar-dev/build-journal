@@ -1,0 +1,19 @@
+{
+ "briefs": [
+  {
+   "app": "bookings",
+   "title": "Bookings",
+   "brief": "**Purpose:** reserve boats, rooms or shared resources without conflicts.\n\n- Member: browse resources and daily/weekly availability; create/cancel own reservations; upcoming bookings; calendar download. Other members' bookings appear as occupied slots without private details.\n- Admin: manage resources, opening hours, booking rules and closures; create/cancel any reservation; utilisation report.\n- Entities: resources, reservations, availability rules, closures."
+  },
+  {
+   "app": "register",
+   "title": "Register",
+   "brief": "**Purpose:** track equipment, condition and loans.\n\n- Member: search catalogue; inspect availability and details; report damage; view own loans.\n- Admin: register/retire assets; manage categories and locations; inspections, loans, overdue returns and maintenance history; print labels.\n- Entities: assets, categories, locations, loans, inspections, faults."
+  },
+  {
+   "app": "requests",
+   "title": "Requests",
+   "brief": "**Purpose:** handle maintenance, administrative and general enquiries.\n\n- Member: submit and track own requests; add comments; confirm resolution.\n- Admin: organisational inbox; assign, prioritise and categorise; internal notes; unresolved requests report.\n- Entities: requests, comments, assignments, status changes."
+  }
+ ]
+}

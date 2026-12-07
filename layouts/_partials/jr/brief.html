@@ -1,0 +1,10 @@
+{{- /* A brief, shown as its author formatted it, with a button that copies
+  it exactly as written (its Markdown, which a coding agent reads well). The
+  button is hidden until assets/js/copy.js shows it, so a reader without
+  JavaScript sees no button that does nothing and selects the text instead.
+  Takes a dict: id, text. */ -}}
+<div class="jr-brief">
+  <div class="jr-brief-text">{{ .text | markdownify }}</div>
+  <pre id="{{ .id }}" hidden>{{ .text }}</pre>
+  <p class="jr-copy-row"><button class="jr-copy" type="button" data-copy="{{ .id }}" hidden>Copy the brief</button><span class="jr-copied" role="status" aria-live="polite"></span></p>
+</div>
