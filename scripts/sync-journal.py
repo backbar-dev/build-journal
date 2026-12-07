@@ -14,8 +14,11 @@ each record's display state, each fix's pull request), and writes:
                                      its rounds and its rejected builds
   content/apps/<app>.md              one page per app
   data/briefs.json                   every app's brief, for "Make your own"
+  data/site_history.json             the club's website's edit history, from a
+                                     checkout of backbar-dev/southbay-site
 
-  scripts/sync-journal.py [EXAMPLES_DIR]     (default ../backbar-examples)
+  scripts/sync-journal.py [EXAMPLES_DIR] [SITE_DIR]
+                          (defaults ../backbar-examples and ../southbay-site)
 
 Pull request details come from GitHub through `gh`, and are cached in
 data/prs.json so that a later run without the network keeps them.
@@ -131,6 +134,69 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
     return sorted(by_app)
 
 
+SITE_REPO = "backbar-dev/southbay-site"
+
+
+def write_site_history(site: str, validate) -> int:
+    """The club's website's real edit history: each commit on its main branch,
+    with its date, its subject and, once the repository is public, a link.
+    Authors' names and addresses are never read. A commit whose subject fails
+    the leak check is left out and counted as withheld, and the run reports
+    it. When the checkout cannot be read, the history already copied is kept.
+    Returns the number of problems."""
+    path = os.path.join(ROOT, "data", "site_history.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            before = json.load(f)
+    except (OSError, ValueError):
+        before = {}
+    out = {"repo": SITE_REPO, "public": None, "commits": None, "withheld": 0}
+    log = None
+    if os.path.isdir(os.path.join(site, ".git")) or os.path.isfile(os.path.join(site, ".git")):
+        f = subprocess.run(["git", "-C", site, "fetch", "-q", "origin"], capture_output=True, text=True, timeout=120)
+        if f.returncode != 0:
+            print(f"warning: could not fetch {site}; the history already copied is kept", file=sys.stderr)
+        else:
+            try:
+                log = subprocess.run(["git", "-C", site, "log", "origin/main", "--format=%H%x09%cI%x09%s"],
+                                     capture_output=True, text=True, check=True, timeout=60).stdout
+            except (subprocess.SubprocessError, OSError) as e:
+                print(f"warning: could not read the history in {site} ({e}); the history already copied is kept",
+                      file=sys.stderr)
+    else:
+        print(f"warning: no checkout of {SITE_REPO} at {site}; the history already copied is kept", file=sys.stderr)
+    problems = 0
+    if log is None:
+        out["commits"] = before.get("commits")
+        out["withheld"] = before.get("withheld", 0)
+    else:
+        deny = validate.load_denylist()
+        commits = []
+        for ln in log.splitlines():
+            sha, when, subject = ln.split("\t", 2)
+            subject = re.sub(r"\s*\[skip ci\]", "", subject).strip()
+            subject = re.sub(r"\s*\(#\d+\)$", "", subject).strip().rstrip(".").strip()
+            found = validate.leak_problems({"subject": subject}, deny)
+            if found:
+                problems += 1
+                out["withheld"] += 1
+                print(f"site history: commit {sha[:7]} is withheld: {'; '.join(found)}", file=sys.stderr)
+                continue
+            commits.append({"sha": sha, "short": sha[:7], "at": local(
+                dt.datetime.fromisoformat(when).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")),
+                "subject": subject})
+        out["commits"] = commits
+    try:
+        vis = subprocess.run(["gh", "repo", "view", SITE_REPO, "--json", "visibility", "-q", ".visibility"],
+                             capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+        out["public"] = vis == "PUBLIC"
+    except (subprocess.SubprocessError, FileNotFoundError):
+        out["public"] = False
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+    return problems
+
+
 def main(argv):
     ex = os.path.abspath(argv[0] if argv else os.path.join(ROOT, "..", "backbar-examples"))
     validate = load(os.path.join(ex, "evidence", "validate.py"), "validate")
@@ -199,6 +265,8 @@ def main(argv):
             json.dump({"records": recs}, f, indent=1, ensure_ascii=False)
 
     apps = write_apps(ex, builds)
+    site = os.path.abspath(argv[1] if len(argv) > 1 else os.path.join(ROOT, "..", "southbay-site"))
+    bad += write_site_history(site, validate)
     print(f"{len(builds)} builds, {len(apps)} apps and {len(prs)} pull requests written.")
     return 1 if bad else 0
 

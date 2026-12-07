@@ -1,0 +1,44 @@
+{{- /* The club's website: a static site, so it has no build round. Its page
+  shows what it is built from and its real edit history, from
+  data/site_history.json, which scripts/sync-journal.py writes from the
+  site's repository. A missing item is shown as not yet available. */ -}}
+{{ define "main" }}
+{{- $h := hugo.Data.site_history -}}
+<div class="hb-shell">
+  {{ partial "hb/side.html" . }}
+  <main id="content" class="hb-main jr">
+    <nav class="hb-crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">Home</a></nav>
+    <header class="jr-head">
+      <h1>{{ .Title }}</h1>
+      <p class="hb-lede">{{ .Description }}</p>
+    </header>
+
+    <dl class="jr-facts jr-facts--app">
+      <div><dt>{{ partial "jr/icon.html" "template" }}Built from</dt><dd><a href="https://github.com/uppertoe/vps-static-site-template">Block, the static site template</a></dd></div>
+      <div><dt>{{ partial "jr/icon.html" "call" }}Edits</dt><dd>{{ with $h.commits }}{{ len . }} {{ if eq (len .) 1 }}edit{{ else }}edits{{ end }} since {{ (index (last 1 .) 0).at.date }}{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "brief" }}Source</dt><dd>{{ if $h.public }}<a href="https://github.com/{{ $h.repo }}">The site's repository</a>{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "stop" }}Editing by visitors</dt><dd>Not offered</dd></div>
+    </dl>
+
+    <h2 id="editing">How the site is edited</h2>
+    <p>Visitors to the demonstration cannot edit the club's website. This page lists every edit made to it.</p>
+
+    <h2 id="history">The edit history</h2>
+    {{- with $h.commits }}
+    <ol class="jr-rows">
+      {{- range . }}
+      <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}. The commit is {{ if $h.public }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}"><code>{{ .short }}</code></a>{{ else }}<code>{{ .short }}</code>{{ end }}.</span></li>
+      {{- end }}
+    </ol>
+    {{- if not $h.public }}
+    <p>{{ partial "jr/notyet.html" "The links to each commit are published when the site's repository is made public." }}</p>
+    {{- end }}
+    {{- else }}{{ if not $h.withheld }}
+    <p>{{ partial "jr/notyet.html" "The site's edit history has not been copied into the build journal." }}</p>
+    {{- end }}{{ end }}
+    {{- with $h.withheld }}{{ $n := int . }}
+    <p>{{ partial "jr/notyet.html" (printf "%d %s not listed, because %s did not pass the privacy check." $n (cond (eq $n 1) "edit is" "edits are") (cond (eq $n 1) "its message" "their messages")) }}</p>
+    {{- end }}
+  </main>
+</div>
+{{ end }}
