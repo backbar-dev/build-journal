@@ -169,4 +169,5 @@ evidence) comes from the build records in backbar-dev/examples
 ### The club's website: the two-part history (provisional, awaiting the owner)
 
 - The publish commit's row: The site's repository was published. The commit is 0cfc51a.
+- A row from before the publish: the date and the subject only, such as "Member wording for the access labels.", with no commit named.
 - Under the history, when it holds edits from before the publish: Edits made before the site's repository was published are listed without links, because that part of its history is kept private.

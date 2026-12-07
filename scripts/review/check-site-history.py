@@ -38,8 +38,12 @@ def run(*cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
-def fake_site(tmp: str, name: str, subjects: list[str]) -> str:
-    d, bare = os.path.join(tmp, name), os.path.join(tmp, name + ".git")
+def fake_site(tmp: str, name: str, subjects: list[str], repo: str = "southbay-site-history") -> str:
+    # The sync reads only a checkout of backbar-dev/southbay-site-history, so
+    # the fake's origin ends with that name.
+    d = os.path.join(tmp, name)
+    bare = os.path.join(tmp, name + "-remote", "backbar-dev", repo + ".git")
+    os.makedirs(os.path.dirname(bare), exist_ok=True)
     run("git", "init", "-q", "--bare", bare)
     run("git", "init", "-q", "-b", "main", d)
     run("git", "-C", d, "remote", "add", "origin", bare)
@@ -108,8 +112,9 @@ def main(argv) -> int:
           AUTHOR[0] not in raw and AUTHOR[1] not in raw and "corp.example" not in raw)
     check("good: [skip ci] and (#n) removed",
           d["commits"] and d["commits"][0]["subject"] == "Fix the fleet page")
-    check("good: each commit has a date and a SHA",
-          all(c["at"] and c["at"]["date"] and re.fullmatch(r"[0-9a-f]{40}", c["sha"]) for c in d["commits"] or [{}]))
+    check("good: each edit before the publish has a date and a subject, and no commit named",
+          all(c["at"] and c["at"]["date"] and c["subject"] and "sha" not in c and "short" not in c
+              for c in d["commits"] or [{}]))
     check("good: no network for gh means private (no links)", d["public"] is False)
     out = build("good")
     m = page_text(out)
@@ -165,6 +170,16 @@ def main(argv) -> int:
     check("missing: the page still renders and says so", "Not yet available" in m)
     check("missing: a run without the checkout keeps the history already copied",
           d["commits"] == before["commits"], "the committed history was overwritten with null")
+
+    # 5. A checkout of the public repository, at the default folder name, is
+    # refused, and the private part already copied is kept.
+    sync(good)
+    before = json.load(open(hist, encoding="utf-8"))
+    public_clone = fake_site(tmp, "public-clone", ["The site's repository"], repo="southbay-site")
+    r, d = sync(public_clone)
+    check("public clone: sync warns that it is not the history checkout", "is not a checkout" in r.stderr, r.stderr[-200:])
+    check("public clone: the private part already copied is kept",
+          d["commits"] == before["commits"], "the private edits were replaced")
 
     print(f"{FAILS} failed. Scratch: {tmp}")
     return FAILS

@@ -27,7 +27,7 @@ brief, the time, the AI expenditure, the decisions, the first failures and
 the rejected builds, with every missing item shown as not yet available) and
 `data/briefs.json` for "Make your own". With a checkout of
 backbar-dev/southbay-site-history beside this one (`SITE=`, default
-`../southbay-site`), it also writes `data/site_history.json`, the club's
+`../southbay-site-history`; a checkout of any other repository is refused), it also writes `data/site_history.json`, the club's
 website's edit history for `/apps/website/`: the edits before the site's
 repository was published, from that private checkout, with dates and
 subjects only; and the edits from the publish on, read from the public

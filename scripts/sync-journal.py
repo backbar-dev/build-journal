@@ -21,7 +21,7 @@ each record's display state, each fix's pull request), and writes:
                                      backbar-dev/southbay-site
 
   scripts/sync-journal.py [EXAMPLES_DIR] [SITE_DIR]
-                          (defaults ../backbar-examples and ../southbay-site)
+                          (defaults ../backbar-examples and ../southbay-site-history)
 
 Pull request details come from GitHub through `gh`, and are cached in
 data/prs.json so that a later run without the network keeps them.
@@ -138,6 +138,7 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
 
 
 SITE_REPO = "backbar-dev/southbay-site"
+HISTORY_REPO = "backbar-dev/southbay-site-history"
 
 
 PUBLISHED = "The site's repository was published"
@@ -150,6 +151,11 @@ def _private_history(site: str) -> list[dict] | None:
     if not (os.path.isdir(os.path.join(site, ".git")) or os.path.isfile(os.path.join(site, ".git"))):
         print(f"warning: no checkout of the site's private history at {site}; the edits already copied are kept",
               file=sys.stderr)
+        return None
+    url = subprocess.run(["git", "-C", site, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+    if not re.search(r"[/:]" + re.escape(HISTORY_REPO) + r"(\.git)?/?$", url):
+        print(f"warning: {site} is not a checkout of {HISTORY_REPO} (its origin is {url or 'not set'}); "
+              "the edits already copied are kept", file=sys.stderr)
         return None
     f = subprocess.run(["git", "-C", site, "fetch", "-q", "origin"], capture_output=True, text=True, timeout=120)
     if f.returncode != 0:
@@ -234,6 +240,12 @@ def write_site_history(site: str, validate) -> int:
                 .strftime("%Y-%m-%dT%H:%M:%SZ")),
                 "subject": subject, "private": part == "private", "published": part == "public" and r["root"]})
         parts[part] = kept
+    public_shas = {c["sha"] for c in parts["public"] if c.get("sha")}
+    parts["private"] = [c for c in parts["private"] if c.get("sha") not in public_shas]
+    for c in parts["private"]:
+        # Dates and subjects only: the private part's commits are not named.
+        c.pop("sha", None)
+        c.pop("short", None)
     commits = sorted(parts["public"] + parts["private"], key=lambda c: c["at"]["utc"], reverse=True)
     try:
         vis = subprocess.run(["gh", "repo", "view", SITE_REPO, "--json", "visibility", "-q", ".visibility"],
@@ -317,7 +329,7 @@ def main(argv):
             json.dump({"records": recs}, f, indent=1, ensure_ascii=False)
 
     apps = write_apps(ex, builds)
-    site = os.path.abspath(argv[1] if len(argv) > 1 else os.path.join(ROOT, "..", "southbay-site"))
+    site = os.path.abspath(argv[1] if len(argv) > 1 else os.path.join(ROOT, "..", "southbay-site-history"))
     bad += write_site_history(site, validate)
     print(f"{len(builds)} builds, {len(apps)} apps and {len(prs)} pull requests written.")
     return 1 if bad else 0

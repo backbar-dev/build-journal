@@ -27,7 +27,7 @@
     {{- with $h.commits }}
     <ol class="jr-rows">
       {{- range . }}
-      <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}. The commit is {{ if and $h.public (not .private) }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}"><code>{{ .short }}</code></a>{{ else }}<code>{{ .short }}</code>{{ end }}.</span></li>
+      <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}.{{ if not .private }} The commit is {{ if $h.public }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}"><code>{{ .short }}</code></a>{{ else }}<code>{{ .short }}</code>{{ end }}.{{ end }}</span></li>
       {{- end }}
     </ol>
     {{- if where $h.commits "private" true }}
