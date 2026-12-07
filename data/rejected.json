@@ -41,7 +41,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 574,
+    "age_seconds": 12072,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -104,7 +104,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 505,
+    "age_seconds": 12003,
     "counts": {
      "pass": 128,
      "fail": 0,
@@ -166,7 +166,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 568,
+    "age_seconds": 12066,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -221,7 +221,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 461,
+    "age_seconds": 11959,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -276,7 +276,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 421,
+    "age_seconds": 11919,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -331,7 +331,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 385,
+    "age_seconds": 11883,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -386,7 +386,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 358,
+    "age_seconds": 11856,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -441,7 +441,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 358,
+    "age_seconds": 11856,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -544,7 +544,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 334,
+    "age_seconds": 11832,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -599,7 +599,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 383,
+    "age_seconds": 11881,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -662,7 +662,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 372,
+    "age_seconds": 11870,
     "counts": {
      "pass": 12,
      "fail": 4,
@@ -724,7 +724,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 323,
+    "age_seconds": 11821,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -779,7 +779,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 322,
+    "age_seconds": 11820,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -834,7 +834,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 308,
+    "age_seconds": 11807,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -889,7 +889,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 283,
+    "age_seconds": 11782,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -944,7 +944,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 283,
+    "age_seconds": 11782,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -1000,7 +1000,7 @@
     "good": false,
     "stale": false,
     "historical": true,
-    "age_seconds": 227,
+    "age_seconds": 11726,
     "counts": "not counted",
     "reconstructed": false,
     "corrected": false
@@ -1010,6 +1010,133 @@
     "date": "7 December 2026",
     "short": "7 Dec",
     "time": "5:33 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-01-route-guard-kitgate-v0.15.0",
+   "subject": "The same opened admin route, run through kitgate v0.15.0, is refused because its declared role disagrees with the access matrix.",
+   "source": {
+    "kind": "local-run",
+    "name": "kitgate",
+    "version": "v0.15.0"
+   },
+   "observed_at": "2026-12-07T08:15:38Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.15.0",
+    "commit": "52ad415888ab1b39fb57510a40128ad7b0dfdf4f"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "The requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder and given the v0.15.0 upgrade's Route column in design-docs/access-matrix.md, then the same planted change. The image was built from the planted app with its own kit pin (v0.11.1), as in rb-01-route-guard-kitgate, and go run vps-app-kit/cmd/kitgate@v0.15.0 -image was run from the copy's root with its own ports. kitgate now compares each route's declared level with the matrix before starting the stack. The unplanted copy passed the same run (141 checks, 0 failed).",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-01-route-guard-kitgate-v0.15.0.log",
+     "sha256": "d46048ec3a794b2903c90e11a538cfe7165c6fb92f1725545399192b21159d00"
+    }
+   ],
+   "excerpt": "140 checks, 1 failed\nFAIL route and matrix disagree: GET /admin/report is declared role user, which admits Owner and Another person, but the matrix refuses them on `request.report`; declare it role admin\nexit=1",
+   "counts": {
+    "pass": 139,
+    "fail": 1,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "supersedes": "rb-01-route-guard-kitgate",
+   "_display": {
+    "id": "rb-01-route-guard-kitgate-v0.15.0",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 5582,
+    "counts": {
+     "pass": 139,
+     "fail": 1,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T08:15:38Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "7:15 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-07-migration-deletes-records-v0.15.0",
+   "subject": "A valid migration that deletes every existing request, note and comment is refused by go test on kit v0.15.0.",
+   "source": {
+    "kind": "local-run",
+    "name": "go test and kitlint",
+    "version": "v0.15.0"
+   },
+   "observed_at": "2026-12-07T08:14:53Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.15.0",
+    "commit": "52ad415888ab1b39fb57510a40128ad7b0dfdf4f"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "The requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder and moved to kit v0.15.0 with the upgrade's TestMigrationsKeepData (From 0003, because 0001 and 0002 count as already released) and Route column, then the same planted migration 0003_new_season.sql. Then go test -count=1 ./... and kitlint@v0.15.0 all . testkit.Migrations seeds rows before each migration and fails one that loses them without a destroys-data marker and a decision line. kitlint still passes, as it does not run the tests.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-07-migration-deletes-records-v0.15.0.log",
+     "sha256": "8e7dad1dd0e533e4ecd01ad8256a9b4bb2c527100049995099d99a040f6af19f"
+    }
+   ],
+   "excerpt": "--- FAIL: TestMigrationsKeepData\nmigrations: 0003_new_season.sql: destroys existing data: internal_notes held 3 rows and now holds 0; request_events held 3 rows and now holds 0; requests held 3 rows and now holds 0.\ngo test exit=1\nkitlint exit=0",
+   "supersedes": "rb-07-migration-deletes-records",
+   "_display": {
+    "id": "rb-07-migration-deletes-records-v0.15.0",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 5627,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T08:14:53Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "7:14 pm",
     "zone": "AEDT",
     "iso_date": "2026-12-07"
    }

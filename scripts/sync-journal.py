@@ -10,6 +10,10 @@ each record's display state, each fix's pull request), and writes:
   data/prs.json                      every pull request a build led to
   data/rejected.json                 the rejected-builds catalogue, if present
   content/builds/<app>-round-<n>.md  one page per build
+  data/apps/<app>.json               one per app: its brief, its latest round,
+                                     its rounds and its rejected builds
+  content/apps/<app>.md              one page per app
+  data/briefs.json                   every app's brief, for "Make your own"
 
   scripts/sync-journal.py [EXAMPLES_DIR]     (default ../backbar-examples)
 
@@ -23,6 +27,7 @@ import glob
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 from zoneinfo import ZoneInfo
@@ -71,6 +76,61 @@ def pr_details(url: str, cache: dict) -> dict:
     return d
 
 
+def brief_of(ex: str, app: str) -> str | None:
+    """The app's brief: the "## Brief" section of <app>/SPEC.md, as written."""
+    try:
+        with open(os.path.join(ex, app, "SPEC.md"), encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return None
+    m = re.search(r"^## Brief[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1).strip() if m else None
+
+
+def write_apps(ex: str, builds: list[str]) -> list[str]:
+    """One data file and one page per app that has a recorded build."""
+    by_app: dict[str, list[dict]] = {}
+    for key in builds:
+        with open(os.path.join(ROOT, "data", "builds", key + ".json"), encoding="utf-8") as f:
+            rec = json.load(f)
+        by_app.setdefault(rec["app"], []).append(rec)
+    try:
+        with open(os.path.join(ROOT, "data", "rejected.json"), encoding="utf-8") as f:
+            rejected = json.load(f)["records"]
+    except (OSError, KeyError, ValueError):
+        rejected = None
+    os.makedirs(os.path.join(ROOT, "data", "apps"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "content", "apps"), exist_ok=True)
+    briefs = []
+    for app, recs in sorted(by_app.items()):
+        recs.sort(key=lambda r: r["round"])
+        latest = recs[-1]
+        brief = brief_of(ex, app)
+        x = latest.get("expenditure")
+        d = {
+            "app": app,
+            "title": latest.get("title", app),
+            "summary": latest.get("summary", ""),
+            "brief": brief,
+            "latest": latest["_key"],
+            "rounds": [{"key": r["_key"], "round": r["round"], "minutes": r["timing"].get("wall_clock_minutes"),
+                        "recording": r["recording"], "started": r.get("_started")} for r in recs],
+            "expenditure": x,
+            "rejected": None if rejected is None else
+            [r for r in rejected if (r.get("scope") or {}).get("name") == app],
+        }
+        with open(os.path.join(ROOT, "data", "apps", app + ".json"), "w", encoding="utf-8") as f:
+            json.dump(d, f, indent=1, ensure_ascii=False)
+        with open(os.path.join(ROOT, "content", "apps", app + ".md"), "w", encoding="utf-8") as f:
+            f.write(f'---\ntitle: {json.dumps(d["title"])}\ndescription: {json.dumps(d["summary"])}\n'
+                    f'app: {json.dumps(app)}\ntoc: false\n---\n')
+        if brief:
+            briefs.append({"app": app, "title": d["title"], "brief": brief})
+    with open(os.path.join(ROOT, "data", "briefs.json"), "w", encoding="utf-8") as f:
+        json.dump({"briefs": briefs}, f, indent=1, ensure_ascii=False)
+    return sorted(by_app)
+
+
 def main(argv):
     ex = os.path.abspath(argv[0] if argv else os.path.join(ROOT, "..", "backbar-examples"))
     validate = load(os.path.join(ex, "evidence", "validate.py"), "validate")
@@ -115,8 +175,9 @@ def main(argv):
             json.dump(rec, f, indent=1, ensure_ascii=False)
         page = os.path.join(ROOT, "content", "builds", key + ".md")
         with open(page, "w", encoding="utf-8") as f:
-            f.write(f'---\ntitle: "{rec.get("title", rec["app"])}"\ndescription: "{rec.get("summary", "")}"\n'
-                    f'record: "{key}"\nweight: {rec["round"]}\ntoc: false\n---\n')
+            f.write(f'---\ntitle: {json.dumps(rec.get("title", rec["app"]))}\n'
+                    f'description: {json.dumps(rec.get("summary", ""))}\n'
+                    f'record: {json.dumps(key)}\nweight: {rec["round"]}\ntoc: false\n---\n')
         builds.append(key)
 
     prs = sorted(used_prs.values(), key=lambda p: (p.get("mergedAt") or "9999", p["url"]))
@@ -137,7 +198,8 @@ def main(argv):
         with open(os.path.join(ROOT, "data", "rejected.json"), "w", encoding="utf-8") as f:
             json.dump({"records": recs}, f, indent=1, ensure_ascii=False)
 
-    print(f"{len(builds)} builds and {len(prs)} pull requests written.")
+    apps = write_apps(ex, builds)
+    print(f"{len(builds)} builds, {len(apps)} apps and {len(prs)} pull requests written.")
     return 1 if bad else 0
 
 

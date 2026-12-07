@@ -14,22 +14,34 @@
       "colour": 0
     },
     {
-      "path": "learnt",
+      "path": "apps",
       "access": "public",
       "offline": true,
       "colour": 1
     },
     {
-      "path": "rejected",
+      "path": "make",
       "access": "public",
       "offline": true,
       "colour": 2
     },
     {
-      "path": "method",
+      "path": "learnt",
       "access": "public",
       "offline": true,
       "colour": 3
+    },
+    {
+      "path": "rejected",
+      "access": "public",
+      "offline": true,
+      "colour": 4
+    },
+    {
+      "path": "method",
+      "access": "public",
+      "offline": true,
+      "colour": 5
     }
   ]
 }

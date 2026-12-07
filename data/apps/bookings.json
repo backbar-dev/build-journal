@@ -1,0 +1,192 @@
+{
+ "app": "bookings",
+ "title": "Bookings",
+ "summary": "Members book the club's boats and rooms without double-booking them.",
+ "brief": "**Purpose:** reserve boats, rooms or shared resources without conflicts.\n\n- Member: browse resources and daily/weekly availability; create/cancel own reservations; upcoming bookings; calendar download. Other members' bookings appear as occupied slots without private details.\n- Admin: manage resources, opening hours, booking rules and closures; create/cancel any reservation; utilisation report.\n- Entities: resources, reservations, availability rules, closures.",
+ "latest": "bookings-round-5",
+ "rounds": [
+  {
+   "key": "bookings-round-5",
+   "round": 5,
+   "minutes": 24,
+   "recording": "reconstructed",
+   "started": {
+    "utc": "2026-12-06T20:44:34Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "7:44 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  }
+ ],
+ "expenditure": {
+  "outcome": "measured",
+  "source": {
+   "kind": "transcript",
+   "transcripts": [
+    {
+     "name": "agent-a46f558d6a0578700.jsonl",
+     "sha256": "f422571859f4e868692e963a127a47179364213a2b81c7a23b83f6740dca5229"
+    }
+   ],
+   "method": "journal.py cost counted the usage the API returned for each response in the session's transcripts, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
+  },
+  "tokens": {
+   "input": 176,
+   "output": 136870,
+   "cache_write_5m": 277218,
+   "cache_write_1h": 0,
+   "cache_read": 17704667,
+   "messages": 88
+  },
+  "session_day": "2026-12-06",
+  "per_model": {
+   "claude-opus-5-5": {
+    "input": 176,
+    "output": 136870,
+    "cache_write_5m": 277218,
+    "cache_write_1h": 0,
+    "cache_read": 17704667,
+    "messages": 88
+   }
+  },
+  "cost": {
+   "amount": 7.6651,
+   "currency": "USD",
+   "basis": "the published API list price; the build may have run under a plan billed differently, so this is the list-price equivalent, not an invoice",
+   "rates": [
+    {
+     "model": "claude-opus-5-5",
+     "speed": "standard",
+     "currency": "USD",
+     "per_million_tokens": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0,
+      "cache_read": 0.2
+     },
+     "in_effect_from": "2026-11-03",
+     "source": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read_on": "2026-12-07",
+      "how": "Read from the Claude API reference bundled with Claude Code 2.1.332, whose model table was cached on 2026-11-03 and cites this pricing page: input $4 and output $20 per million tokens, cache reads $0.20, and cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied."
+     }
+    }
+   ]
+  }
+ },
+ "rejected": [
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-03-hard-publish-gate",
+   "subject": "An app that still carries provisional: HARD: markers is refused by the kit's publish job before any image is built.",
+   "source": {
+    "kind": "local-run",
+    "name": "app-ci.yml publish job, step hard",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-07T06:29:20Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.12.0",
+    "commit": "db85fac581c60cb8d9359b548d88cf44c0004d7a"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Not planted: the bookings clean-room app at 4d88524 (cleanroom5), copied to a scratch folder still carries its own unconfirmed HARD markers. The step's script was taken unchanged from app-ci.yml at the kit commit the app's workflow pins (db85fac, v0.12.0) and run with bash in the copy's root.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-03-hard-publish-gate.log",
+     "sha256": "43ac31c73852f2645ac4ea8cae8e7a9b159c80cca8f85e5e0f2a3ad7c504bf09"
+    }
+   ],
+   "excerpt": "Hard-to-undo decisions that nobody has confirmed. Do not deploy this app until a person has confirmed each of these decisions. The image was not published:\n./app.yaml:18:# provisional: HARD: personal, because each reservation keeps the member's\nexit=1",
+   "_display": {
+    "id": "rb-03-hard-publish-gate",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 11959,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:29:20Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:29 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-03-hard-server-declaration",
+   "subject": "A server holds back an image whose declaration lists unconfirmed hard decisions (unmerged kit #76 and scaffold #346).",
+   "source": {
+    "kind": "local-run",
+    "name": "check-app-declarations.py",
+    "version": "vps-base-template PR #346 head (unmerged)"
+   },
+   "observed_at": "2026-12-07T06:30:00Z",
+   "scope": {
+    "kind": "server",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #346 head, unmerged",
+    "commit": "69585c4b14ca89ee2c5fdc345ec5a6685e6b364b"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "the bookings clean-room app at 4d88524 (cleanroom5), copied to a scratch folder, with go.mod pointed at vps-app-kit PR #76's head (f5015ec, unmerged), wrote its declaration with go run ./cmd/server -declaration. A minimal server folder (the app's compose and snippet, data class personal) and a label fixture holding that declaration were then checked with check-app-declarations.py --labels FIXTURE. With the hard_unconfirmed field removed, the same check passed.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-03-hard-server-declaration.log",
+     "sha256": "9a08e8b8b0ec9eb5cd76c145c9e0c32c50fccde818eed499c053c92bd71b0334"
+    }
+   ],
+   "excerpt": "check-app-declarations: refused: bookings: The new image was built before a person confirmed the app's hard-to-undo decisions: app.yaml: personal, because each reservation keeps the member's name and address. [...] The app's author must confirm each decision and remove its provisional: HARD: marker, then publish a new image.\nexit=1",
+   "_display": {
+    "id": "rb-03-hard-server-declaration",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 11919,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:30:00Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:30 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  }
+ ]
+}
