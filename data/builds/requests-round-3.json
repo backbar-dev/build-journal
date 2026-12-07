@@ -253,7 +253,41 @@
       "time": "10:56 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.1",
+       "text": "Child records: child_of, CreateUnder, and a mutation run for the parent link."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.3",
+       "text": "testkit can seed a record in a given state for an action."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.4",
+       "text": "Ownership conditions work under a table alias, and kitlint warns otherwise."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.10",
+       "text": "A child record's parent column could be forged; found while fixing 3.1."
+      }
+     ]
     }
    ]
   },
@@ -283,7 +317,41 @@
       "time": "11:08 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.2",
+       "text": "The template wires the declaration flag and its generate step."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.5",
+       "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.6",
+       "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.8",
+       "text": "The template's CI runs kitmutate -ops, and the mutation run on access changes, by default."
+      }
+     ]
     }
    ]
   },
@@ -313,7 +381,41 @@
       "time": "10:56 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.1",
+       "text": "Child records: child_of, CreateUnder, and a mutation run for the parent link."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.3",
+       "text": "testkit can seed a record in a given state for an action."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.4",
+       "text": "Ownership conditions work under a table alias, and kitlint warns otherwise."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.10",
+       "text": "A child record's parent column could be forged; found while fixing 3.1."
+      }
+     ]
     }
    ]
   },
@@ -343,7 +445,41 @@
       "time": "10:56 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.1",
+       "text": "Child records: child_of, CreateUnder, and a mutation run for the parent link."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.3",
+       "text": "testkit can seed a record in a given state for an action."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.4",
+       "text": "Ownership conditions work under a table alias, and kitlint warns otherwise."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.10",
+       "text": "A child record's parent column could be forged; found while fixing 3.1."
+      }
+     ]
     }
    ]
   },
@@ -377,7 +513,41 @@
       "time": "11:08 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.2",
+       "text": "The template wires the declaration flag and its generate step."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.5",
+       "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.6",
+       "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.8",
+       "text": "The template's CI runs kitmutate -ops, and the mutation run on access changes, by default."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-06T12:22:28Z",
@@ -393,7 +563,17 @@
       "time": "11:22 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.5",
+       "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+      }
+     ]
     }
    ]
   },
@@ -427,7 +607,41 @@
       "time": "11:08 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.2",
+       "text": "The template wires the declaration flag and its generate step."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.5",
+       "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.6",
+       "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.8",
+       "text": "The template's CI runs kitmutate -ops, and the mutation run on access changes, by default."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-06T12:12:03Z",
@@ -443,7 +657,17 @@
       "time": "11:12 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.6",
+       "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+      }
+     ]
     }
    ]
   },
@@ -473,7 +697,17 @@
       "time": "11:08 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.7",
+       "text": "The development sign-in has a display name."
+      }
+     ]
     }
    ]
   },
@@ -503,7 +737,41 @@
       "time": "11:08 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.2",
+       "text": "The template wires the declaration flag and its generate step."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.5",
+       "text": "brand.yaml accepts the palette in the forms its docs show, with a plainer error."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.6",
+       "text": "An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.8",
+       "text": "The template's CI runs kitmutate -ops, and the mutation run on access changes, by default."
+      }
+     ]
     }
    ]
   },
@@ -548,7 +816,41 @@
       "time": "10:56 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-06"
-     }
+     },
+     "findings": [
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.1",
+       "text": "Child records: child_of, CreateUnder, and a mutation run for the parent link."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.3",
+       "text": "testkit can seed a record in a given state for an action."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.4",
+       "text": "Ownership conditions work under a table alias, and kitlint warns otherwise."
+      },
+      {
+       "build": "requests-round-3",
+       "app": "requests",
+       "title": "Requests",
+       "round": 3,
+       "finding": "3.10",
+       "text": "A child record's parent column could be forged; found while fixing 3.1."
+      }
+     ]
     }
    ]
   }
@@ -607,7 +909,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 68915,
+    "age_seconds": 69231,
     "counts": {
      "pass": 129,
      "fail": 0,
@@ -672,7 +974,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 68974,
+    "age_seconds": 69290,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false

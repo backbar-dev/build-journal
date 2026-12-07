@@ -261,7 +261,17 @@
       "time": "9:01 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.1",
+       "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-07T01:47:53Z",
@@ -277,7 +287,41 @@
       "time": "12:47 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.1",
+       "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.2",
+       "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.4",
+       "text": "A week grid in the template."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.6",
+       "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+      }
+     ]
     }
    ]
   },
@@ -311,7 +355,17 @@
       "time": "9:01 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.2",
+       "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-07T01:47:53Z",
@@ -327,7 +381,41 @@
       "time": "12:47 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.1",
+       "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.2",
+       "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.4",
+       "text": "A week grid in the template."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.6",
+       "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+      }
+     ]
     }
    ]
   },
@@ -357,7 +445,17 @@
       "time": "9:01 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.3",
+       "text": "testkit explains tables with no owner column."
+      }
+     ]
     }
    ]
   },
@@ -387,7 +485,41 @@
       "time": "12:47 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.1",
+       "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.2",
+       "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.4",
+       "text": "A week grid in the template."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.6",
+       "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+      }
+     ]
     }
    ]
   },
@@ -417,7 +549,17 @@
       "time": "9:01 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.5",
+       "text": "kitlint judges each SQL statement by its own table and reads comments whole."
+      }
+     ]
     }
    ]
   },
@@ -451,7 +593,41 @@
       "time": "12:47 pm",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.1",
+       "text": "A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.2",
+       "text": "wallclock: the app's time zone, and local times that refuse a change of the clocks."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.4",
+       "text": "A week grid in the template."
+      },
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.6",
+       "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-06T22:02:08Z",
@@ -467,7 +643,17 @@
       "time": "9:02 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.6",
+       "text": "init.sh removes the template's docs, and the removal guide covers the elements page."
+      }
+     ]
     }
    ]
   },
@@ -497,7 +683,25 @@
       "time": "7:15 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.7",
+       "text": "Booking on a member's behalf: already fixed by 4.1 before the round, on a kit the round did not use."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.1",
+       "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it."
+      }
+     ]
     }
    ]
   },
@@ -527,7 +731,33 @@
       "time": "6:46 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.8",
+       "text": "Tests outside the matrix: already fixed by 4.2 before the round, on a kit the round did not use."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.2",
+       "text": "kitmutate names the failing tests outside the matrix, and testkit.SkipInMutationRun keeps them out."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.3",
+       "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+      }
+     ]
     }
    ]
   },
@@ -612,7 +842,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 33816,
+    "age_seconds": 34139,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -678,7 +908,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 33816,
+    "age_seconds": 34139,
     "counts": {
      "pass": 113,
      "fail": 0,
@@ -744,7 +974,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 33807,
+    "age_seconds": 34130,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -812,7 +1042,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 33807,
+    "age_seconds": 34130,
     "counts": {
      "pass": 0,
      "fail": 2,
@@ -877,7 +1107,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 33816,
+    "age_seconds": 34139,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false

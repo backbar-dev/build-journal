@@ -61,7 +61,7 @@
 /* Rows: a small-capital label in a fixed column, then the sentence. */
 .jr-rows { list-style: none; padding: 0; margin: var(--space-3) 0; }
 .jr-rows > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--brand-rule); }
-@media (max-width: 40rem) { .jr-rows > li { grid-template-columns: 1fr; gap: var(--space-1); } }
+@media (max-width: 40rem) { .jr-rows > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
 .jr-plain { padding-left: 1.2em; }
 .jr-plain li { margin: var(--space-1) 0; }
 
@@ -83,8 +83,8 @@
 
 .jr-evs { list-style: none; padding: 0; }
 .jr-ev { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--brand-rule); }
-@media (max-width: 40rem) { .jr-ev { grid-template-columns: 1fr; gap: var(--space-2); } }
-.jr-ev p { margin: 0 0 var(--space-1); }
+@media (max-width: 40rem) { .jr-ev { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
+.jr-ev p { margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
 .jr-ev-subject { font-weight: 600; }
 .jr-ev-meta { color: var(--brand-muted); font-size: var(--text-sm); }
 .jr-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-xs); background: var(--brand-surface); border-left: 2px solid var(--brand-rule); padding: var(--space-2) var(--space-3); margin: var(--space-2) 0; }

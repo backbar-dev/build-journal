@@ -268,7 +268,25 @@
       "time": "7:15 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.7",
+       "text": "Booking on a member's behalf: already fixed by 4.1 before the round, on a kit the round did not use."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.1",
+       "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-06T20:56:08Z",
@@ -284,7 +302,25 @@
       "time": "7:56 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.1",
+       "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.3",
+       "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+      }
+     ]
     }
    ]
   },
@@ -314,7 +350,33 @@
       "time": "6:46 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.8",
+       "text": "Tests outside the matrix: already fixed by 4.2 before the round, on a kit the round did not use."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.2",
+       "text": "kitmutate names the failing tests outside the matrix, and testkit.SkipInMutationRun keeps them out."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.3",
+       "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+      }
+     ]
     }
    ]
   },
@@ -348,7 +410,33 @@
       "time": "6:46 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "bookings-round-5",
+       "app": "bookings",
+       "title": "Bookings",
+       "round": 5,
+       "finding": "5.8",
+       "text": "Tests outside the matrix: already fixed by 4.2 before the round, on a kit the round did not use."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.2",
+       "text": "kitmutate names the failing tests outside the matrix, and testkit.SkipInMutationRun keeps them out."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.3",
+       "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-06T20:56:08Z",
@@ -364,7 +452,25 @@
       "time": "7:56 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.1",
+       "text": "Records added for someone else: create: on_behalf:<role>, with who recorded it."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.3",
+       "text": "A recipe for a list administrators keep, and kitlint's public-read helpers."
+      }
+     ]
     }
    ]
   },
@@ -394,7 +500,33 @@
       "time": "6:47 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.4",
+       "text": "The README says how to start offline, and init.sh removes the template's remote."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.5",
+       "text": "The unattended path covers per-table rules and matrix cells."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.7",
+       "text": "Visually-hidden text no longer widens a table on a phone."
+      }
+     ]
     }
    ]
   },
@@ -428,7 +560,33 @@
       "time": "6:47 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.4",
+       "text": "The README says how to start offline, and init.sh removes the template's remote."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.5",
+       "text": "The unattended path covers per-table rules and matrix cells."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.7",
+       "text": "Visually-hidden text no longer widens a table on a phone."
+      }
+     ]
     },
     {
      "mergedAt": "2026-12-06T19:47:05Z",
@@ -444,7 +602,25 @@
       "time": "6:47 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.5",
+       "text": "The unattended path covers per-table rules and matrix cells."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.6",
+       "text": "kitlint reads a provisional decision to its end."
+      }
+     ]
     }
    ]
   },
@@ -474,7 +650,25 @@
       "time": "6:47 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.5",
+       "text": "The unattended path covers per-table rules and matrix cells."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.6",
+       "text": "kitlint reads a provisional decision to its end."
+      }
+     ]
     }
    ]
   },
@@ -504,7 +698,33 @@
       "time": "6:47 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.4",
+       "text": "The README says how to start offline, and init.sh removes the template's remote."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.5",
+       "text": "The unattended path covers per-table rules and matrix cells."
+      },
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.7",
+       "text": "Visually-hidden text no longer widens a table on a phone."
+      }
+     ]
     }
    ]
   },
@@ -534,7 +754,17 @@
       "time": "6:47 am",
       "zone": "AEDT",
       "iso_date": "2026-12-07"
-     }
+     },
+     "findings": [
+      {
+       "build": "register-round-4",
+       "app": "register",
+       "title": "Register",
+       "round": 4,
+       "finding": "4.8",
+       "text": "A design note on file uploads, and a roadmap."
+      }
+     ]
     }
    ]
   },
@@ -629,7 +859,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 62036,
+    "age_seconds": 62354,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -695,7 +925,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 62033,
+    "age_seconds": 62351,
     "counts": {
      "pass": 106,
      "fail": 0,
@@ -760,7 +990,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 62321,
+    "age_seconds": 62639,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false

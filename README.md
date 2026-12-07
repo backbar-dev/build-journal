@@ -16,6 +16,21 @@ who may read each part of it.
 `docs/CONTENT.md` explains how pages, sections and images work, and
 `docs/COPY.md` describes the site's writing style.
 
+## The build journal and the preview
+
+The pages under Builds, What Backbar learnt and Rejected builds are drawn
+from the build records in backbar-dev/examples. To refresh them, check out
+that repository beside this one and run `make journal`, which copies the
+records in, refuses any record its validators refuse, and reads each pull
+request's title and merge date with `gh`. Commit the files it writes under
+`data/` and `content/builds/`, because the server builds from this
+repository alone.
+
+To preview the site, run `make serve`, or `make serve HUGO=/path/to/hugo`
+when the Hugo on the path is not the version in `.hugo-version` (0.168.0).
+The site is then at http://localhost:1313/. The site is not published:
+its address and its wording (`STRINGS.md`) wait for the owner's approval.
+
 ## Everyday commands
 
 | Command | What it does |

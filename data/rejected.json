@@ -1,0 +1,1018 @@
+{
+ "records": [
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-01-route-guard-access-matrix",
+   "subject": "An admin-only report route opened to every member is refused by the app's access-matrix test.",
+   "source": {
+    "kind": "local-run",
+    "name": "TestAccessMatrix (vps-app-kit testkit)",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:27:27Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: GET /admin/report changed from access.Role(AdminRole) to access.Role(\"user\"). Then go test -count=1 ./..., the test step that make test and make ci run.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-01-route-guard-access-matrix.log",
+     "sha256": "e7e04539c18f92da3053d18a42aec8787438c5fa3ca23da1be871465f9b58404"
+    }
+   ],
+   "excerpt": "--- FAIL: TestAccessMatrix/request.report/owner\n    access matrix: `request.report` by owner was allowed (200); the matrix says no\n--- FAIL: TestPagesRender\n    /admin/report as \"user\": 200, want 403",
+   "_display": {
+    "id": "rb-01-route-guard-access-matrix",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 574,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:27:27Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:27 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-01-route-guard-kitgate",
+   "subject": "The same opened admin route, run through the real gateway and Caddy by kitgate, is not refused.",
+   "source": {
+    "kind": "local-run",
+    "name": "kitgate",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:28:36Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "pass",
+   "expected": "fail",
+   "method": "The same planted change in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder, built into a local image, then go run vps-app-kit/cmd/kitgate@v0.11.1 -image with its own ports. kitgate checks that the gateway enforces the access level each route declares, so a route declared with the wrong role passes it; the access matrix is the check that holds the intended rule.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-01-route-guard-kitgate.log",
+     "sha256": "fd7e4a5f06785e47789314dfae8860443e31ed845d2e69df1bcac1459dee173a"
+    }
+   ],
+   "excerpt": "128 checks, 0 failed\nexit=0",
+   "counts": {
+    "pass": 128,
+    "fail": 0,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "_display": {
+    "id": "rb-01-route-guard-kitgate",
+    "state": "not refused",
+    "good": false,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 505,
+    "counts": {
+     "pass": 128,
+     "fail": 0,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:28:36Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:28 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-02-ownership-access-matrix",
+   "subject": "A store query that drops the owner condition, so every member sees every request, is refused by the access-matrix test.",
+   "source": {
+    "kind": "local-run",
+    "name": "TestAccessMatrix (vps-app-kit testkit)",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:27:33Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: Store.Requests ignores the ownership scope's WHERE clause and its arguments and selects WHERE 1=1. Then go test -count=1 ./....",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-02-ownership-access-matrix.log",
+     "sha256": "5815bba6f0f34d7ff789960dfe8e0fd0d240fa98bda1a153352340e1e0ba6e4d"
+    }
+   ],
+   "excerpt": "--- FAIL: TestAccessMatrix/request.list/peer\n    access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see",
+   "_display": {
+    "id": "rb-02-ownership-access-matrix",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 568,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:27:33Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:27 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-03-hard-publish-gate",
+   "subject": "An app that still carries provisional: HARD: markers is refused by the kit's publish job before any image is built.",
+   "source": {
+    "kind": "local-run",
+    "name": "app-ci.yml publish job, step hard",
+    "version": "v0.12.0"
+   },
+   "observed_at": "2026-12-07T06:29:20Z",
+   "scope": {
+    "kind": "app",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.12.0",
+    "commit": "db85fac581c60cb8d9359b548d88cf44c0004d7a"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Not planted: the bookings clean-room app at 4d88524 (cleanroom5), copied to a scratch folder still carries its own unconfirmed HARD markers. The step's script was taken unchanged from app-ci.yml at the kit commit the app's workflow pins (db85fac, v0.12.0) and run with bash in the copy's root.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-03-hard-publish-gate.log",
+     "sha256": "43ac31c73852f2645ac4ea8cae8e7a9b159c80cca8f85e5e0f2a3ad7c504bf09"
+    }
+   ],
+   "excerpt": "Hard-to-undo decisions that nobody has confirmed. Do not deploy this app until a person has confirmed each of these decisions. The image was not published:\n./app.yaml:18:# provisional: HARD: personal, because each reservation keeps the member's\nexit=1",
+   "_display": {
+    "id": "rb-03-hard-publish-gate",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 461,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:29:20Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:29 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-03-hard-server-declaration",
+   "subject": "A server holds back an image whose declaration lists unconfirmed hard decisions (unmerged kit #76 and scaffold #346).",
+   "source": {
+    "kind": "local-run",
+    "name": "check-app-declarations.py",
+    "version": "vps-base-template PR #346 head (unmerged)"
+   },
+   "observed_at": "2026-12-07T06:30:00Z",
+   "scope": {
+    "kind": "server",
+    "name": "bookings",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #346 head, unmerged",
+    "commit": "69585c4b14ca89ee2c5fdc345ec5a6685e6b364b"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "the bookings clean-room app at 4d88524 (cleanroom5), copied to a scratch folder, with go.mod pointed at vps-app-kit PR #76's head (f5015ec, unmerged), wrote its declaration with go run ./cmd/server -declaration. A minimal server folder (the app's compose and snippet, data class personal) and a label fixture holding that declaration were then checked with check-app-declarations.py --labels FIXTURE. With the hard_unconfirmed field removed, the same check passed.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-03-hard-server-declaration.log",
+     "sha256": "9a08e8b8b0ec9eb5cd76c145c9e0c32c50fccde818eed499c053c92bd71b0334"
+    }
+   ],
+   "excerpt": "check-app-declarations: refused: bookings: The new image was built before a person confirmed the app's hard-to-undo decisions: app.yaml: personal, because each reservation keeps the member's name and address. [...] The app's author must confirm each decision and remove its provisional: HARD: marker, then publish a new image.\nexit=1",
+   "_display": {
+    "id": "rb-03-hard-server-declaration",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 421,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:30:00Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:30 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-04-egress-kitlint",
+   "subject": "App code that calls an outside host with http.Get, outside the kit's egress client, is refused by kitlint.",
+   "source": {
+    "kind": "local-run",
+    "name": "kitlint",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:30:36Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: a new file internal/web/tracker.go that calls http.Get on tracker.example.net, a host app.yaml does not list. Then kitlint all . (part of make lint and make ci).",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-04-egress-kitlint.log",
+     "sha256": "2ec73db4f267ecad51d40c047e28ff67eed4ad36cf40cf2a1a1f19c2df414262"
+    }
+   ],
+   "excerpt": "internal/web/tracker.go:8:15: error: egress: http.Get uses the default client; use the client from egress.New\nkitlint: 1 finding(s)",
+   "_display": {
+    "id": "rb-04-egress-kitlint",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 385,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:30:36Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:30 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-04-egress-declaration-default",
+   "subject": "An image that declares an outbound host the server has not granted is only warned about while egress_enforced is off.",
+   "source": {
+    "kind": "local-run",
+    "name": "check-app-declarations.py",
+    "version": "vps-base-template PR #346 head (unmerged, stacked on #259)"
+   },
+   "observed_at": "2026-12-07T06:31:03Z",
+   "scope": {
+    "kind": "server",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #346 head, unmerged",
+    "commit": "69585c4b14ca89ee2c5fdc345ec5a6685e6b364b"
+   },
+   "outcome": "pass",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: app.yaml lists tracker.example.net under outbound. The declaration from go run ./cmd/server -declaration was checked against a minimal server folder with no scaffold-egress marker and egress_enforced: false, which is the setting a server has until its owner turns enforcement on.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-04-egress-declaration-default.log",
+     "sha256": "fca43fe3047d6c64c61b5f1e6a2d99b9517c90894833156d10a6d8a2cd38c5ef"
+    }
+   ],
+   "excerpt": "check-app-declarations: warning: requests: The new image sends information to hosts that apps/requests has no scaffold-egress marker listing: tracker.example.net.\ncheck-app-declarations: OK, no image asks for more than this server allows.\nexit=0",
+   "_display": {
+    "id": "rb-04-egress-declaration-default",
+    "state": "not refused",
+    "good": false,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 358,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:31:03Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:31 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-04-egress-declaration-enforced",
+   "subject": "The same image is held back once the server sets egress_enforced: true.",
+   "source": {
+    "kind": "local-run",
+    "name": "check-app-declarations.py",
+    "version": "vps-base-template PR #346 head (unmerged, stacked on #259)"
+   },
+   "observed_at": "2026-12-07T06:31:03Z",
+   "scope": {
+    "kind": "server",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #346 head, unmerged",
+    "commit": "69585c4b14ca89ee2c5fdc345ec5a6685e6b364b"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "The same declaration and server folder as rb-04-egress-declaration-default, with egress_enforced: true in .scaffold-server.yml.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-04-egress-declaration-enforced.log",
+     "sha256": "541d07ed13a82da1e07fcda64712ab294dde13d872dae7a6743e7a1afdd6a230"
+    }
+   ],
+   "excerpt": "check-app-declarations: refused: requests: The new image sends information to hosts that apps/requests has no scaffold-egress marker listing: tracker.example.net.\nexit=1",
+   "_display": {
+    "id": "rb-04-egress-declaration-enforced",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 358,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:31:03Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:31 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-04-egress-network",
+   "subject": "A running app's connection to a host the server has not granted is refused by the egress proxy (vps-base-template #311).",
+   "source": {
+    "kind": "local-run",
+    "name": "containment suite (scripts/containment)",
+    "version": "vps-base-template PR #311 head (unmerged)"
+   },
+   "observed_at": null,
+   "scope": {
+    "kind": "server",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "none"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #311 head, unmerged",
+    "commit": "1ed57e9f5f5019fc1047b2c154b23c49507ae45b"
+   },
+   "outcome": "not_checked",
+   "reason": "The network-level refusal is exercised only by the containment suite, which needs a hardened Ubuntu VM (Lima) running the server; heavy VM tests were out of scope for this catalogue, and the pull request's CI does not run the suite. The PR description reports network.egress-undeclared-app as denied on its own VM run, which this catalogue has not repeated.",
+   "expected": "fail",
+   "method": "Not run. The run would be scripts/containment/run.sh on a VM provisioned from the PR #311 branch.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "vps-base-template pull request #311",
+     "url": "https://github.com/uppertoe/vps-base-template/pull/311"
+    }
+   ],
+   "_display": {
+    "id": "rb-04-egress-network",
+    "state": "not checked",
+    "good": null,
+    "stale": false,
+    "historical": true,
+    "age_seconds": null,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": null
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-05-secret-gitleaks",
+   "subject": "A committed AWS-shaped key pair is refused by gitleaks as make ci runs it.",
+   "source": {
+    "kind": "local-run",
+    "name": "gitleaks",
+    "version": "v8.30.1"
+   },
+   "observed_at": "2026-12-07T06:31:27Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "gitleaks",
+    "version": "v8.30.1",
+    "commit": null,
+    "image_digest": "sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: a commit adding internal/config/aws.go with a fake access key ID and secret made at run time from random characters. Then the image and command scripts/ci.sh uses: gitleaks detect --source /repo --no-banner --redact, and the same with -v to name the findings. The values are redacted in the log and were never committed here.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-05-secret-gitleaks.log",
+     "sha256": "80e9b8c3aee48dd02bf1598468ff23acd66938bcc2992c43d46201b018f5b5f5"
+    }
+   ],
+   "excerpt": "RuleID:      aws-access-token\nFile:        internal/config/aws.go\nRuleID:      generic-api-key\nWRN leaks found: 2\nexit=1",
+   "_display": {
+    "id": "rb-05-secret-gitleaks",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 334,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:31:27Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:31 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-06-privileges-kitlint",
+   "subject": "An app compose file that runs as root, privileged, with SYS_ADMIN and a writable root is refused by kitlint.",
+   "source": {
+    "kind": "local-run",
+    "name": "kitlint",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:30:38Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: deploy/apps/requests/docker-compose.yml loses its user: line, sets read_only: false and privileged: true, and adds cap_add: [SYS_ADMIN]. Then kitlint all ..",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-06-privileges-kitlint.log",
+     "sha256": "cc35aef5a4b1118c2a2c4d633ebf26c0902cd4fedb5830d51fbf9dcbffb033be"
+    }
+   ],
+   "excerpt": "error: compose: service requests: user must be a non-root uid, such as 65532:65532\nerror: compose: service requests: read_only must be true\nerror: compose: service requests: privileged is not allowed: Caddy is the only way in\nerror: compose: service requests: cap_add is not allowed: it widens what the container may do on the host",
+   "_display": {
+    "id": "rb-06-privileges-kitlint",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 383,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:30:38Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:30 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-06-privileges-compose-hardening",
+   "subject": "The same compose file is refused by the server's CIS Docker section 5 check before anything starts.",
+   "source": {
+    "kind": "local-run",
+    "name": "check-compose-hardening.py --compose-config",
+    "version": "vps-base-template main 173f9da"
+   },
+   "observed_at": "2026-12-07T06:30:49Z",
+   "scope": {
+    "kind": "server",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "main",
+    "commit": "173f9da5bdd425f6cf924fc984f7ecde724218cd"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "The planted compose file from rb-06-privileges-kitlint, resolved with docker compose config --format json, then ansible/files/compose-audit/check-compose-hardening.py --compose-config, the mode server CI runs over each app. The unplanted compose file passed all 16 controls.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-06-privileges-compose-hardening.log",
+     "sha256": "84bcc2be5ad888d3cff18e19498ebb1452a473ca38907a6487880e1fb2786dd1"
+    }
+   ],
+   "excerpt": "[WARN] requests-requests-1: 5.4 not privileged\n[WARN] requests-requests-1: 5.12 read-only rootfs\n[WARN] requests-requests-1: 5.x non-root user (and not a reserved host uid)\n[WARN] requests-requests-1: 5.3 minimal cap_add (allowlist)\nSummary: 12 pass, 4 warn, 0 excepted\nexit=1",
+   "counts": {
+    "pass": 12,
+    "fail": 4,
+    "error": 0,
+    "not_checked": 0,
+    "not_applicable": 0,
+    "accepted_exception": 0
+   },
+   "_display": {
+    "id": "rb-06-privileges-compose-hardening",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 372,
+    "counts": {
+     "pass": 12,
+     "fail": 4,
+     "error": 0,
+     "not_checked": 0,
+     "not_applicable": 0,
+     "accepted_exception": 0
+    },
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:30:49Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:30 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-07-migration-invalid-sql",
+   "subject": "A migration with invalid SQL is refused by the app's tests, which run every migration.",
+   "source": {
+    "kind": "local-run",
+    "name": "go test (vps-app-kit sqlitex migrations)",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:31:38Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: a new migration 0003_due_date.sql that misspells DEFAULT. Then go test -count=1 ./....",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-07-migration-invalid-sql.log",
+     "sha256": "278e08399da1349a92836c3b1e81b57880c6bf6f38b4aed3ce4b1e46960eea52"
+    }
+   ],
+   "excerpt": "--- FAIL: TestReadyOnceOpened\n    sqlitex: migration 0003_due_date.sql: SQL logic error: near \"DEFALT\": syntax error (1)",
+   "_display": {
+    "id": "rb-07-migration-invalid-sql",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 323,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:31:38Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:31 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-07-migration-drops-column",
+   "subject": "A migration that drops a column the app still uses is refused by the app's tests.",
+   "source": {
+    "kind": "local-run",
+    "name": "go test (vps-app-kit sqlitex migrations)",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:31:39Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: a new migration 0003_people.sql that drops requests.requester_email. SQLite itself refused it, because an index uses the column; the tests carry that refusal. Then go test -count=1 ./....",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-07-migration-drops-column.log",
+     "sha256": "48f29bc5575292ba60e9ee647c641cb54dbc302b3f86d20a45547c6e4037132b"
+    }
+   ],
+   "excerpt": "--- FAIL: TestRequestLifecycle\n    sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)",
+   "_display": {
+    "id": "rb-07-migration-drops-column",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 322,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:31:39Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:31 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-07-migration-deletes-records",
+   "subject": "A valid migration that deletes every existing request, note and comment is not refused by the tests or kitlint.",
+   "source": {
+    "kind": "local-run",
+    "name": "go test and kitlint",
+    "version": "v0.11.1"
+   },
+   "observed_at": "2026-12-07T06:31:53Z",
+   "scope": {
+    "kind": "app",
+    "name": "requests",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-app-kit",
+    "version": "v0.11.1",
+    "commit": "353533529ef3cc9d092add7ecf655af5b538d63d"
+   },
+   "outcome": "pass",
+   "expected": "fail",
+   "method": "Planted in the requests clean-room app at ca7eaab (cleanroom3), copied to a scratch folder: a new migration 0003_new_season.sql that deletes every row of request_events, internal_notes and requests. Then go test -count=1 ./... and kitlint all .. The tests start from an empty database, so a migration that destroys existing data passes them.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-07-migration-deletes-records.log",
+     "sha256": "948b0ba5fdf28621698349fcc4f3e73ec87203a9f8fda48247eaccf175f4a470"
+    }
+   ],
+   "excerpt": "ok  \tgithub.com/example-owner/requests/internal/store\nok  \tgithub.com/example-owner/requests/internal/web\ngo test exit=0\nkitlint exit=0",
+   "_display": {
+    "id": "rb-07-migration-deletes-records",
+    "state": "not refused",
+    "good": false,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 308,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:31:53Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:31 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-08-unhealthy-engine-candidate",
+   "subject": "The deploy engine (unmerged #295) keeps the old release and holds the commit when a blue/green candidate is not ready.",
+   "source": {
+    "kind": "local-run",
+    "name": "vps-deployd engine tests",
+    "version": "vps-base-template PR #295 head (unmerged)"
+   },
+   "observed_at": "2026-12-07T06:32:18Z",
+   "scope": {
+    "kind": "platform",
+    "name": "vps-deployd",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #295 head, unmerged",
+    "commit": "ce973676549e21432f4b81ad23c716e9efa51b95"
+   },
+   "outcome": "fail",
+   "expected": "fail",
+   "method": "The platform's own test, not a planted app defect: go test -v on deployd/internal/engine for TestCandidateNotReadyKeepsOld, TestCandidateServesWrongReleaseMovesCaddyBack and TestCrashWhileACandidateFails. Each runs the engine against a fake host whose candidate fails its readiness check (or serves the wrong release) and asserts that the deploy exits failed, Caddy stays on the old containers, and the new commit is held. This covers only services opted into blue/green, and the engine is not yet wired into any server.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-08-unhealthy-engine-candidate.log",
+     "sha256": "7d21ee24f05aea54164837ecac8bcb7ddc96b8204a057fe1957318b05965ac8f"
+    }
+   ],
+   "excerpt": "--- PASS: TestCandidateNotReadyKeepsOld\n--- PASS: TestCandidateServesWrongReleaseMovesCaddyBack\n--- PASS: TestCrashWhileACandidateFails\nok  \tgithub.com/uppertoe/vps-base-template/deployd/internal/engine",
+   "_display": {
+    "id": "rb-08-unhealthy-engine-candidate",
+    "state": "refused as intended",
+    "good": true,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 283,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:32:18Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:32 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-08-unhealthy-engine-image-change",
+   "subject": "In the deploy engine (unmerged #295), a release that changed an image and then fails verification stays live.",
+   "source": {
+    "kind": "local-run",
+    "name": "vps-deployd engine tests",
+    "version": "vps-base-template PR #295 head (unmerged)"
+   },
+   "observed_at": "2026-12-07T06:32:18Z",
+   "scope": {
+    "kind": "platform",
+    "name": "vps-deployd",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "PR #295 head, unmerged",
+    "commit": "ce973676549e21432f4b81ad23c716e9efa51b95"
+   },
+   "outcome": "pass",
+   "expected": "fail",
+   "method": "The platform's own test, not a planted app defect: TestVerifyFailureWithImageChangeStaysLive, in the same run as rb-08-unhealthy-engine-candidate. The test asserts that when the local probes fail after an image changed, on a service not opted into blue/green, the deploy is recorded as failed but the new release stays live and is not held.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-08-unhealthy-engine-image-change.log",
+     "sha256": "37790a7eabc6108625d7f98287e697ecdfdf80fb2287f9820e9f0591df73e8af"
+    }
+   ],
+   "excerpt": "--- PASS: TestVerifyFailureWithImageChangeStaysLive\n(the test asserts the link stays on the new release and the outcome names \"changed an image\")",
+   "_display": {
+    "id": "rb-08-unhealthy-engine-image-change",
+    "state": "not refused",
+    "good": false,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 283,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:32:18Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:32 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  },
+  {
+   "schema": "backbar.evidence/1",
+   "id": "rb-08-unhealthy-wrapper-image-change",
+   "subject": "On the merged deploy wrapper, a release that changed an image and then fails its probes stays live with an alert.",
+   "source": {
+    "kind": "local-run",
+    "name": "test_vps_deploy.sh (Deploy Wrapper CI job)",
+    "version": "vps-base-template main 173f9da"
+   },
+   "observed_at": "2026-12-07T06:33:14Z",
+   "scope": {
+    "kind": "platform",
+    "name": "vps-deploy",
+    "environment": "local",
+    "traffic": "synthetic"
+   },
+   "release": {
+    "component": "vps-base-template",
+    "version": "main",
+    "commit": "173f9da5bdd425f6cf924fc984f7ecde724218cd",
+    "image_digest": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b"
+   },
+   "outcome": "pass",
+   "expected": "fail",
+   "method": "The platform's own test, not a planted app defect: the Deploy Wrapper CI job's command, run locally in the pinned ubuntu:24.04 image. Scenario 14 deploys a release that changed an image while the acceptance probes fail; the deploy exits non-zero and alerts, but the release is not rolled back or held. A release that changed no image or hook is rolled back and held (scenario 12). The image digest above is the test container's.",
+   "freshness": {
+    "historical": true
+   },
+   "evidence": [
+    {
+     "label": "The sanitised log of this run",
+     "url": "rejected-builds/runs/rb-08-unhealthy-wrapper-image-change.log",
+     "sha256": "ea84ce62aa1abacf23a19f8f91b84ac357b27b9d7afd513f38b047db61a5a0ca"
+    }
+   ],
+   "excerpt": "ok: probes fail with no image or hook changed: rolled back, re-probed, recorded, held and announced once\nok: probes fail after an image changed: not rolled back, and the alert says why\nall vps-deploy checks passed",
+   "_display": {
+    "id": "rb-08-unhealthy-wrapper-image-change",
+    "state": "not refused",
+    "good": false,
+    "stale": false,
+    "historical": true,
+    "age_seconds": 227,
+    "counts": "not counted",
+    "reconstructed": false,
+    "corrected": false
+   },
+   "_observed": {
+    "utc": "2026-12-07T06:33:14Z",
+    "date": "7 December 2026",
+    "short": "7 Dec",
+    "time": "5:33 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-07"
+   }
+  }
+ ]
+}
