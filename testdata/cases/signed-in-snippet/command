@@ -1,4 +1,0 @@
-#!/usr/bin/env bash
-set -e
-python3 scripts/site.py snippet | grep -qF 'import role_gate_person "example-site" "user"'
-python3 scripts/site.py snippet | grep -qF "@signedin path /rosters /rosters/*"

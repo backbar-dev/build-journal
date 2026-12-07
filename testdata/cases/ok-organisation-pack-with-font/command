@@ -1,9 +1,0 @@
-# make check, then confirm that the built site publishes the pack's font
-# and its licence under /brands/, and that the style sheet points there.
-set -e
-make --no-print-directory check CHECK_DIR="$CHECK_DIR" HUGO="$HUGO"
-font="$(cd "$CHECK_DIR" && ls brands/acme/fonts/test-sans.*.woff2)"
-test -f "$CHECK_DIR/brands/acme/fonts/LICENSE-test-sans.txt"
-grep -q "url(\"/$font\")\|url(/$font)" "$CHECK_DIR"/css/handbook*.css
-if grep -q 'fonts/test-sans.woff2' "$CHECK_DIR"/css/handbook*.css; then echo 'the style sheet still names the font relative to the pack' >&2; exit 1; fi
-echo PASS

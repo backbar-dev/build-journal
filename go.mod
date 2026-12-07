@@ -1,4 +1,4 @@
-module github.com/example-org/example-site
+module github.com/backbar-dev/build-journal
 
 go 1.26.0
 

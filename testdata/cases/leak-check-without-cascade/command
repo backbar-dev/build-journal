@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-# Build and run the leak check alone, without the validation that would
-# otherwise stop first.
-set -e
-"$HUGO" --quiet --environment production --destination "$CHECK_DIR" --cleanDestinationDir
-python3 scripts/site.py leaks "$CHECK_DIR"

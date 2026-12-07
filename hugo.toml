@@ -4,15 +4,8 @@
 # search index, the sitemap, the feeds and the site-wide page lists, and
 # asks search engines not to index it. The server's Caddy rules decide who
 # may read it.
-baseURL = "https://example.example.org/"
-title = "Example site"
-cascade = [
-  { target = { path = "{/staff,/staff/**}" }, build = { list = "local" }, sitemap = { disable = true }, params = { excludeSearch = true, noindex = true } },
-  { target = { path = "/staff" }, params = { sidebar = { exclude = true } } },
-]
-# Tag and category pages list every page that carries the term, local
-# pages included, so a site with protected sections has none.
-disableKinds = ["taxonomy", "term"]
+baseURL = "https://built.example.invalid/"
+title = "How it was built"
 # <<< end of generated block
 
 # =============================================================================
@@ -71,16 +64,6 @@ theme = "hextra"
 #  nothing away, such as "Staff resources".
 # -----------------------------------------------------------------------------
 [menu]
-  # >>> example: scripts/init.sh removes the example sections' entries
-  [[menu.main]]
-    name = "Guidelines"
-    pageRef = "/guidelines"
-    weight = 1
-  [[menu.main]]
-    name = "Staff resources"
-    pageRef = "/staff"
-    weight = 2
-  # <<< example
   [[menu.main]]
     name = "Search"
     weight = 9
@@ -88,7 +71,7 @@ theme = "hextra"
       type = "search"
 
 [params]
-  description = "An example site built from the static site template."
+  description = "How it was built"
   externalLinkDecoration = true
   # Must stay a direct [params] key, above every [params.*] table.
   displayUpdatedDate = true

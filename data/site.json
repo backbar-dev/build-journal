@@ -2,22 +2,9 @@
   "_generated": "from site.yaml by `make access`; do not edit by hand",
   "access": "public",
   "brand": "neutral",
-  "cms": true,
+  "cms": false,
   "offline": true,
   "offline_days": 30,
   "recently_viewed": true,
-  "sections": [
-    {
-      "path": "guidelines",
-      "access": "public",
-      "offline": true,
-      "colour": 0
-    },
-    {
-      "path": "staff",
-      "access": "protected",
-      "offline": true,
-      "colour": 1
-    }
-  ]
+  "sections": []
 }
