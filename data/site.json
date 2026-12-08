@@ -38,10 +38,16 @@
       "colour": 4
     },
     {
-      "path": "method",
+      "path": "investigations",
       "access": "public",
       "offline": true,
       "colour": 5
+    },
+    {
+      "path": "method",
+      "access": "public",
+      "offline": true,
+      "colour": 6
     }
   ]
 }

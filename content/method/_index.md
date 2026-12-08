@@ -1,7 +1,7 @@
 ---
 title: "How these records are kept"
 description: "Where each figure comes from, and the rules that keep the records honest."
-weight: 4
+weight: 5
 ---
 
 A fresh agent builds each app from its brief, the public templates and the kit, and from nothing else. The builder records the build as it goes with the build journal, which stamps every entry with the time and records the result of every check it runs. Builds before the journal existed were written up afterwards from the builder's report, the session transcript, the app's commits and the pull requests, and each such record says so.
