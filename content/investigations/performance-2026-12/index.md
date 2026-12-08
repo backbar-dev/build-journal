@@ -73,7 +73,7 @@ One variant was a clear loss: with the upstream pool limited to 8 idle connectio
 
 ## Figures that should not be quoted
 
-Three earlier figures do not describe a one-processor server, and this site's other pages should not repeat them.
+Three earlier figures do not describe a one-processor server. These figures should not be quoted as server throughput.
 
 - The container benchmark of 125,246 and 92,623 verifications a second, and 50,147 with the gateway limited to one CPU, was taken on a laptop with an eight-CPU virtual machine, with no TLS, no Caddy and no app. It measures Interlock's handler alone on a fast core. The same handler measured 12,213 verifications a second on the shared vCPU, with the load generator on the same core.
 - The figure of 38,000 signed identities a second was calculated from a 26-microsecond benchmark inside a single process, and no request crossed a network. It is not a throughput.
@@ -96,8 +96,8 @@ The maintainers decided to keep each of the following.
 
 The maintainers considered two changes and declined both for now.
 
-- **nginx in place of Caddy.** With the same dummy gateway and echo app, nginx served 1.5 to 2.1 times as many requests as Caddy and used about a third of the proxy CPU (2,032 requests a second with a JSON log, and 2,818 without, against Caddy's 1,315). Replacing Caddy would be a migration of the certificates, the renderer, the guards and the audit tooling, and the result is a figure from a stripped-down arrangement and not from a measured workload. We will reconsider it if a measured estate workload shows that the proxy, and not the apps, limits how quickly people are served. HAProxy would be measured first.
-- **Unix sockets between Caddy and Interlock.** The change gained about 10% (1,479 requests a second against 1,343) in two rounds, which is inside a spread of about 14%. It would replace network isolation on that hop with filesystem permissions, and it would need a new rule in the compose audit and a socket listener in Interlock. We will reconsider it if a measured gain well beyond the spread appears on a realistic workload. It would not extend to the apps.
+- **nginx in place of Caddy.** With the same dummy gateway and echo app, nginx served 1.5 to 2.1 times as many requests as Caddy and used about a third of the proxy CPU (2,032 requests a second with a JSON log, and 2,818 without, against Caddy's 1,315). Replacing Caddy would be a migration of the certificates, the renderer, the guards and the audit tooling, and the result is a figure from a stripped-down arrangement and not from a measured workload. The maintainers will reconsider it if a measured estate workload shows that the proxy, and not the apps, limits how quickly people are served. HAProxy would be measured first.
+- **Unix sockets between Caddy and Interlock.** The change gained about 10% (1,479 requests a second against 1,343) in two rounds, which is inside a spread of about 14%. It would replace network isolation on that hop with filesystem permissions, and it would need a new rule in the compose audit and a socket listener in Interlock. The maintainers will reconsider it if a measured gain well beyond the spread appears on a realistic workload. It would not extend to the apps.
 
 ## What comes next
 

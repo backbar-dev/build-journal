@@ -175,7 +175,7 @@ evidence) comes from the build records in backbar-dev/examples
 
 - Under the history, when it holds edits from before the publish: Edits made before the site's repository was published are listed without links, because that part of its history is kept private.
 
-## Investigations (provisional, awaiting the owner)
+## Investigations (approved by the owner, 8 December 2026)
 
 - Section title: Investigations
 - Description: Measurements of the platform itself, with the method, the corrections and the decisions that followed.
