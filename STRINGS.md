@@ -174,3 +174,10 @@ evidence) comes from the build records in backbar-dev/examples
 ### The club's website: the note under the two-part history (approved by the owner, 8 December 2026)
 
 - Under the history, when it holds edits from before the publish: Edits made before the site's repository was published are listed without links, because that part of its history is kept private.
+
+## Investigations (approved by the owner, 8 December 2026)
+
+- Section title: Investigations
+- Description: Measurements of the platform itself, with the method, the corrections and the decisions that followed.
+- The first entry: Where the time goes on a one-processor server. A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.
+- The entry's text is in `content/investigations/performance-2026-12/index.md`, and the owner approves it there.

@@ -65,6 +65,9 @@ sections:
   - path: rejected
     access: public
     reason: Builds with deliberate defects and the platform checks that refused them, from real runs.
+  - path: investigations
+    access: public
+    reason: Measurements of the platform itself, with the method, the corrections and the decisions that followed.
   - path: method
     access: public
     reason: How the records on this site are kept and checked.
