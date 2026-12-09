@@ -1,0 +1,19 @@
+{
+  "schema": "backbar.evidence/1",
+  "id": "closed-loop.stage0.prediction-1",
+  "subject": "Prediction for the reduced Gas AGENTS.md (treatment arm B of the context-debt review), written before any treatment build ran",
+  "kind": "prediction",
+  "written_at": "2026-12-09T08:14:58Z",
+  "change": {
+    "description": "Replace the template's AGENTS.md (21,701 characters) with a reduced AGENTS.md (5,928 characters, sha256 9a0d0e9b1b97fdcd6ea809beb5c4479a8c7e4328642e3a75446767caee7cf26e) that keeps the non-lintable rules and moves the rest to a pointer table. The template is vps-app-template at 4990cea, kit v0.28.0.",
+    "rung": "6, a mandatory instruction, reduced"
+  },
+  "prediction": "Mandatory context tokens fall by at least 50 per cent. Cost per build falls by at least 15 per cent against the baseline mean. First-pass acceptance stays at the baseline rate or better. No security invariant is violated that the baseline did not also violate.",
+  "baseline": ["req-b1", "reg-b1", "req-b2", "reg-b2"],
+  "test": "Haiku 5.5 (claude-haiku-5-5), briefs Requests and Register, two treatment builds each, suites frozen with the sha256 values in suites.json, no human help.",
+  "retain_if": "The context and cost reductions appear in at least three of four treatment builds, and acceptance has not fallen by more than one build in four.",
+  "revert_if": "A security invariant is violated that the baseline did not violate, or acceptance falls by more than one build in four.",
+  "otherwise": "inconclusive",
+  "outcome": null,
+  "limits": "Eight builds in total. Run-to-run variance of the cheap model is unknown. Both briefs are tuned briefs, and the suites were written by Sonnet agents from the briefs alone, so Backbar is not an independent judge of its own platform here."
+}
