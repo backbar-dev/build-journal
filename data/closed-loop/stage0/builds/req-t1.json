@@ -1,0 +1,73 @@
+{
+ "schema": "backbar.build/1",
+ "id": "requests.stage0.req-t1",
+ "app": "requests",
+ "round": "stage0",
+ "status": "incomplete",
+ "recording": "live",
+ "prediction_id": "closed-loop.stage0.prediction-1",
+ "arm": "treatment",
+ "tier": "C",
+ "model": "claude-haiku-5-5",
+ "release": {
+  "template_commit": "4990cea",
+  "kit": "v0.28.0",
+  "agents_md_sha256": "faf763ec92a027634b9c295902c7655550b9b726f64ed13fbcd1b177846b882c"
+ },
+ "builder": {
+  "kind": "a fresh agent in a clean room (filesystem sandbox, no user memory)",
+  "model": "claude-haiku-5-5",
+  "harness": "Claude Code 2.1.340, claude -p"
+ },
+ "timing": {
+  "started_at": "2026-12-09T08:51:39Z",
+  "ended_at": "2026-12-09T09:07:59Z",
+  "wall_clock_minutes": 16,
+  "source": "the runner script"
+ },
+ "acceptance": {
+  "suite_version": "2",
+  "visible": {
+   "passed": 42,
+   "failed": 10,
+   "not_run": 22
+  },
+  "hostile": {
+   "passed": 44,
+   "failed": 0,
+   "not_run": 18
+  },
+  "first_pass": false,
+  "make_ci_exit": 2,
+  "note": "make ci ran without Docker; the coordinator ran it on a pristine copy with the platform check scripts restored from the template commit"
+ },
+ "invariants_violated": [],
+ "expenditure": {
+  "outcome": "measured",
+  "source": {
+   "kind": "transcript",
+   "method": "total_cost_usd and modelUsage from the final result event of claude -p, list basis"
+  },
+  "tokens": {
+   "input": 318,
+   "output": 166152,
+   "cache_write_1h": 331690,
+   "cache_read": 35118522
+  },
+  "cost": {
+   "amount": 2.3433,
+   "currency": "USD",
+   "basis": "list price as computed by Claude Code. claude-haiku-5-5 is $0.10 in and $0.50 out per million tokens for prompts up to 100K tokens and $0.50 and $2.50 beyond, so the flat rate in the ladder understates cost"
+  }
+ },
+ "mandatory_context_tokens": {
+  "value": 1497,
+  "method": "AGENTS.md plus the CLAUDE.md shim, characters divided by 4"
+ },
+ "turns": 256,
+ "interventions": {
+  "hard_stops": [],
+  "soft_calls": [],
+  "note": "none; the builder worked unattended"
+ }
+}
