@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "cycle": 1,
+  "brief": "Room bookings with an external status page",
+  "state": "preparing",
+  "attempts": [],
+  "models": [],
+  "metrics": {
+    "owner_touches": {
+      "value": null,
+      "state": "unknown",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "owner_minutes": {
+      "value": null,
+      "state": "unknown",
+      "unit": "minutes",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "owner_touches_with_unknown_time": {
+      "value": null,
+      "state": "unknown",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "engineering_leakage": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "business_questions": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "unattended_total_days": {
+      "value": null,
+      "state": "not_started",
+      "unit": "days",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "unattended_longest_days": {
+      "value": null,
+      "state": "not_started",
+      "unit": "days",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "faults_attempted": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "faults_recovered_unassisted": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "alerts_sent": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "handover_questions": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "requests_per_second": {
+      "value": null,
+      "state": "not_started",
+      "unit": "requests/second",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "p95_latency": {
+      "value": null,
+      "state": "not_started",
+      "unit": "milliseconds",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "memory_peak": {
+      "value": null,
+      "state": "not_started",
+      "unit": "MiB",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "actual_cost": {
+      "value": null,
+      "state": "unknown",
+      "unit": "USD",
+      "evidence": [],
+      "note": "Preparation has begun; metered attribution is not available."
+    },
+    "estimated_cost": {
+      "value": null,
+      "state": "unknown",
+      "unit": "USD",
+      "evidence": [],
+      "note": "Preparation has begun; metered attribution is not available."
+    },
+    "complexity_added": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    },
+    "complexity_removed": {
+      "value": null,
+      "state": "not_started",
+      "unit": "count",
+      "evidence": [],
+      "note": "No measured cycle result is available."
+    }
+  },
+  "environments": [],
+  "prerequisites": [
+    {
+      "name": "intake",
+      "state": "pending",
+      "note": "The command must be available through the published builder path.",
+      "evidence": []
+    },
+    {
+      "name": "demo-first rings",
+      "state": "pending",
+      "note": "Enrolment and current operational state must be verified.",
+      "evidence": []
+    },
+    {
+      "name": "gateway",
+      "state": "pending",
+      "note": "The reported 502 has an explanation in the private operational record; a publishable explanation and fresh status receipt are still required.",
+      "evidence": []
+    },
+    {
+      "name": "frozen checks",
+      "state": "pending",
+      "note": "Specification, executable scorer and independent review must be pinned before the builder starts.",
+      "evidence": []
+    },
+    {
+      "name": "budget",
+      "state": "pending",
+      "note": "Resolve actual agent accounting and incremental hosting attribution before paid execution.",
+      "evidence": []
+    },
+    {
+      "name": "wording",
+      "state": "verified",
+      "note": "The owner approved the exact decision wording on 11 December 2026.",
+      "evidence": [
+        "https://github.com/uppertoe/vps-base-template/blob/3a63f830b3d751ccdd7bb3e8cfa27491b5c620ee/design-docs/decisions/premise-cycle.md"
+      ]
+    }
+  ],
+  "acceptance": {
+    "spec_sha256": null,
+    "scorer_revision": null,
+    "review": null,
+    "state": "draft"
+  },
+  "ledger": null,
+  "cost_cap_usd": 6,
+  "cost_complete": false,
+  "findings": []
+}
