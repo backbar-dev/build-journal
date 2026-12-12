@@ -6,21 +6,21 @@
    decided for sites. Every state is a shape and a word as well as a colour. */
 
 :root {
-  --brand-ground: #f7f5ef;      /* paper */
-  --brand-surface: #fffdf7;
-  --brand-ink: #18212c;         /* 14.9:1 on paper */
-  --brand-muted: #4f5966;       /* 6.5:1 on paper */
-  --brand-rule: #c9c4b6;
-  --brand-accent: #1d3f66;      /* harbour navy, 9.9:1 on paper */
+  --brand-ground: #fafbfb;      /* paper */
+  --brand-surface: #ffffff;
+  --brand-ink: #18212c;         /* 15.7:1 on paper */
+  --brand-muted: #4f5966;       /* 6.9:1 on paper */
+  --brand-rule: #d8e0e5;
+  --brand-accent: #1d3f66;      /* harbour navy, 10.4:1 on paper */
   --brand-band: #17283d;
   --brand-band-ink: #ffffff;
   --brand-band-deep: #0f1c2c;
   --brand-footer: #17283d;
-  --brand-highlight: #96731f;   /* brass, 4.0:1 on paper: marks only, never text */
-  --brand-line: linear-gradient(90deg, #f7f5ef, #f7f5ef);
-  --jr-good: #1e6a3b;           /* 6.1:1 on paper */
-  --jr-bad: #a3211b;            /* 6.9:1 on paper */
-  --jr-stale: #7a5a12;          /* 5.8:1 on paper */
+  --brand-highlight: #96731f;   /* brass, 4.2:1 on paper: marks only, never text */
+  --brand-line: linear-gradient(90deg, #fafbfb, #fafbfb);
+  --jr-good: #1e6a3b;           /* 6.4:1 on paper */
+  --jr-bad: #a3211b;            /* 7.3:1 on paper */
+  --jr-stale: #7a5a12;          /* 6.1:1 on paper */
   --jr-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, serif;
   --hb-radius: 0;
 }
