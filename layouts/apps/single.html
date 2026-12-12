@@ -17,7 +17,7 @@
 
     <dl class="jr-facts jr-facts--app">
       <div><dt>{{ partial "jr/icon.html" "time" }}Development time</dt><dd>{{ with $r.timing.wall_clock_minutes }}{{ . }} minutes, in round {{ $r.round }}{{ else }}<span class="jr-missing">Not recorded</span>{{ end }}</dd></div>
-      <div><dt>{{ partial "jr/icon.html" "model" }}AI expenditure</dt><dd>{{ if and $x (eq $x.outcome "measured") }}US${{ printf "%.2f" $x.cost.amount }} at the list price{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "model" }}AI expenditure</dt><dd>{{ if and $x (eq $x.outcome "measured") }}US${{ printf "%.2f" $x.cost.amount }} at the recorded rate{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "call" }}Human decisions</dt><dd>{{ len $r.decisions }}, all provisional</dd></div>
       <div><dt>{{ partial "jr/icon.html" "fail" }}Checks that failed first</dt><dd>{{ len $r.first_failures }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "brief" }}Source</dt><dd>{{ with $r.links.source.url }}<a href="{{ . }}">The app's repository</a>{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
@@ -44,8 +44,8 @@
     <h2 id="expenditure">AI expenditure</h2>
     {{- if and $x (eq $x.outcome "measured") }}
     {{- $t := $x.tokens }}{{ $rate := index $x.cost.rates 0 }}
-    <p>The builder's session used {{ lang.FormatNumber 0 $t.output }} output tokens and {{ lang.FormatNumber 0 (add $t.input $t.cache_write_5m $t.cache_write_1h $t.cache_read) }} input tokens, {{ lang.FormatNumber 0 $t.cache_read }} of them read from the prompt cache, over {{ $t.messages }} responses. At the published list price for <code>{{ $rate.model }}</code> on the day, that comes to US${{ printf "%.2f" $x.cost.amount }}.</p>
-    <p class="jr-note">The tokens were counted from the session's transcript. The figure is the list-price equivalent, not an invoice, because the build may have run under a plan billed differently. The price was read from <a href="{{ $rate.source.url }}">Anthropic's pricing page</a> on {{ time.Format "2 January 2006" $rate.source.read_on }}.</p>
+    <p>The builder's session used {{ lang.FormatNumber 0 $t.output }} output tokens and {{ lang.FormatNumber 0 (add $t.input $t.cache_write_5m $t.cache_write_1h $t.cache_read) }} input tokens, {{ lang.FormatNumber 0 $t.cache_read }} of them read from the prompt cache, over {{ $t.messages }} responses. At the recorded rate for <code>{{ $rate.model }}</code>, that comes to US${{ printf "%.2f" $x.cost.amount }}.</p>
+    <p class="jr-note">The token counts come from the session's transcript. The figure is a list-price equivalent and the actual charge depends on the billing plan. For general pricing information, see <a href="{{ $rate.source.url }}">Anthropic's pricing page</a>.</p>
     {{- else if $x }}
     <p>{{ partial "jr/notyet.html" $x.reason }}</p>
     {{- else }}
@@ -79,6 +79,8 @@
       <div><dt>Development conversation</dt><dd>{{ partial "jr/notyet.html" "The builder's written report exists, and sanitised excerpts of the conversation have not been published." }}</dd></div>
       <div><dt>No AI at runtime</dt><dd>{{ partial "jr/notyet.html" "The claim rests on the app's declaration and the server's egress enforcement, which are not yet published for this app." }}</dd></div>
     </dl>
+
+    {{ .Content }}
 
     <h2 id="rejected">What the platform refused</h2>
     {{- if eq $a.rejected nil }}

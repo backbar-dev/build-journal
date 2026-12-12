@@ -181,3 +181,11 @@ evidence) comes from the build records in backbar-dev/examples
 - Description: Measurements of the platform itself, with the method, the corrections and the decisions that followed.
 - The first entry: Where the time goes on a one-processor server. A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.
 - The entry's text is in `content/investigations/performance-2026-12/index.md`, and the owner approves it there.
+
+## App pages (proposed, pending owner review)
+
+- AI expenditure fact when measured: US$7.67 at the recorded rate.
+- AI expenditure example for Bookings: The builder's session used 136,870 output tokens and 17,982,061 input tokens, 17,704,667 of them read from the prompt cache, over 88 responses. At the recorded rate for `claude-opus-5-5`, that comes to US$7.67.
+- Expenditure note: The token counts come from the session's transcript. The figure is a list-price equivalent and the actual charge depends on the billing plan. For general pricing information, see [Anthropic's pricing page].
+- Bookings heading: Current planner source
+- Bookings text: The read-only planner is a later development preview. The round 5 record covers the historical build. [Read-only Bookings planner source](https://github.com/backbar-dev/bookings/tree/development/availability)
