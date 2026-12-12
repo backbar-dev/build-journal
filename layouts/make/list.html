@@ -4,7 +4,7 @@
 <div class="hb-shell">
   {{ partial "hb/side.html" . }}
   <main id="content" class="hb-main jr">
-    <nav class="hb-crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">Home</a></nav>
+    {{ partial "hb/crumbs.html" . }}
     <header class="jr-head">
       <h1>{{ .Title }}</h1>
       <p class="hb-lede">Every app on this site began as a brief given to a fresh coding agent with the app template. You can do the same with your own agent.</p>

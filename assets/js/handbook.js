@@ -35,6 +35,14 @@
   }
 
   // Header, progress and back to top ------------------------------------------
+  var header = $('.hb-header');
+  if (header && typeof ResizeObserver !== 'undefined') {
+    var measureHeader = function () {
+      root.style.setProperty('--hb-measured-header-h', Math.ceil(header.getBoundingClientRect().height) + 'px');
+    };
+    measureHeader();
+    new ResizeObserver(measureHeader).observe(header);
+  }
   var progress = $('.hb-progress');
   var bar = progress && $('span', progress);
   var top = $('.hb-top');
