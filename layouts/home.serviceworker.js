@@ -34,12 +34,30 @@ function savable(path) {
   return SITE.offline && (!s || s.offline !== false);
 }
 
+// The withdrawn Bookings page offered a download. Match only its published
+// bytes so readers keep newer copies and their other offline pages.
+const bookingPaths = ['/apps/bookings/', '/apps/bookings', '/apps/bookings/index.html'];
+async function withdrawnBooking(url, response) {
+  if (!bookingPaths.includes(new URL(url, self.location.origin).pathname)) return false;
+  const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+  const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  return hex === 'd41d6b2267929434bb6aec46e7d8b404c7826c553a21d3d2788e43c40fb019e9';
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     if (!SITE.offline) {
       await caches.delete(PAGES);
       await caches.delete(ASSETS);
+    } else {
+      const pages = await caches.open(PAGES);
+      for (const path of bookingPaths) {
+        const hit = await pages.match(path);
+        if (hit && await withdrawnBooking(path, hit)) {
+          await pages.delete(path);
+        }
+      }
     }
     await self.clients.claim();
   })());
@@ -65,7 +83,7 @@ async function forgetGated() {
 async function savedCopy(request, gated) {
   const cache = await caches.open(PAGES);
   const hit = await cache.match(request, { ignoreSearch: true });
-  if (!hit) return null;
+  if (!hit || await withdrawnBooking(request.url, hit)) return null;
   const at = Number(hit.headers.get('X-Saved-At')) || 0;
   if (gated && Date.now() - at > SITE.days * DAY) {
     await cache.delete(request, { ignoreSearch: true });
