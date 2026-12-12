@@ -210,3 +210,14 @@ The descriptions refer to the recorded briefs. The original build summaries rema
 - **Bookings** · The brief called for a system that would prevent double bookings when members reserved boats or rooms.
 - **Register** · The brief called for a register of the club's boats and gear, their condition and who had them on loan.
 - **Requests** · The brief called for a system where members could submit maintenance, administrative and general requests and track each one until it was resolved.
+
+## Builds without editorial text (12 December 2026)
+
+- Without a title, use the app name with an initial capital.
+- Round 6 was incomplete.
+- The builder stopped work on round 6 before completion.
+- The record for round 6 has no summary.
+- The builder did not record a result.
+- The builder recorded 45 minutes.
+
+The round and time above are examples. Use the values from the build record.

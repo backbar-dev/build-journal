@@ -38,6 +38,8 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
+from journal_pages import search_setting
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZONE = ZoneInfo("Australia/Melbourne")
 
@@ -51,8 +53,20 @@ DESCRIPTIONS = {
 }
 
 
+def display_title(record: dict) -> str:
+    """A recorded build can omit its editorial title."""
+    app = record["app"]
+    return (record.get("title") or "").strip() or app[:1].upper() + app[1:]
+
+
 def description(record: dict) -> str:
-    return DESCRIPTIONS.get(record.get("id"), record.get("summary", ""))
+    summary = DESCRIPTIONS.get(record.get("id"), (record.get("summary") or "").strip())
+    number = record["round"]
+    if record["status"] == "incomplete":
+        return f"Round {number} was incomplete. {summary}".strip()
+    if record["status"] == "abandoned":
+        return f"The builder stopped work on round {number} before completion. {summary}".strip()
+    return summary or f"The record for round {number} has no summary."
 
 
 def load(path, name):
@@ -128,7 +142,7 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
         x = latest.get("expenditure")
         d = {
             "app": app,
-            "title": latest.get("title", app),
+            "title": display_title(latest),
             "summary": latest.get("summary", ""),
             "brief": brief,
             "latest": latest["_key"],
@@ -140,9 +154,11 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
         }
         with open(os.path.join(ROOT, "data", "apps", app + ".json"), "w", encoding="utf-8") as f:
             json.dump(d, f, indent=1, ensure_ascii=False)
-        with open(os.path.join(ROOT, "content", "apps", app + ".md"), "w", encoding="utf-8") as f:
+        page = os.path.join(ROOT, "content", "apps", app + ".md")
+        setting = search_setting(page)
+        with open(page, "w", encoding="utf-8") as f:
             f.write(f'---\ntitle: {json.dumps(d["title"])}\ndescription: {json.dumps(description(latest))}\n'
-                    f'app: {json.dumps(app)}\ntoc: false\n---\n')
+                    f'app: {json.dumps(app)}\ntoc: false\n{setting}---\n')
         if brief:
             briefs.append({"app": app, "title": d["title"], "brief": brief})
     with open(os.path.join(ROOT, "data", "briefs.json"), "w", encoding="utf-8") as f:
@@ -289,6 +305,7 @@ def main(argv):
     os.makedirs(os.path.join(ROOT, "data", "builds"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "content", "builds"), exist_ok=True)
     used_prs, bad, builds = {}, 0, []
+    records = {}
     for path in sorted(glob.glob(os.path.join(ex, "sessions", "*", "round-*.json"))):
         with open(path, encoding="utf-8") as f:
             rec = json.load(f)
@@ -299,6 +316,25 @@ def main(argv):
                 print(f"{path}: {p}", file=sys.stderr)
             continue
         key = f"{rec['app']}-round-{rec['round']}"
+        if key in records:
+            print(f"Duplicate build record: {key}", file=sys.stderr)
+            bad += 1
+        records[key] = rec
+
+    # A partial checkout must not leave a newer round on the home page
+    # while silently removing it from the app's history. Never delete files.
+    existing = set()
+    for directory, suffix in (("data", ".json"), ("content", ".md")):
+        for filename in glob.glob(os.path.join(ROOT, directory, "builds", "*-round-*" + suffix)):
+            existing.add(os.path.splitext(os.path.basename(filename))[0])
+    missing = existing.difference(records)
+    if missing:
+        print("Build records missing from input: " + ", ".join(sorted(missing)), file=sys.stderr)
+        print("Check the source checkout and review any removals before refreshing.", file=sys.stderr)
+    if missing or bad:
+        return 1
+
+    for key, rec in records.items():
         t = rec["timing"]
         rec["_started"] = local(t.get("started_at"))
         rec["_ended"] = local(t.get("ended_at"))
@@ -311,16 +347,17 @@ def main(argv):
                 d = pr_details(fx["url"], cache)
                 imp["_prs"].append(d)
                 u = used_prs.setdefault(fx["url"], dict(d, findings=[]))
-                u["findings"].append({"build": key, "app": rec["app"], "title": rec.get("title", rec["app"]),
+                u["findings"].append({"build": key, "app": rec["app"], "title": display_title(rec),
                                       "round": rec["round"], "finding": imp["finding"], "text": imp["text"]})
         rec["_key"] = key
         with open(os.path.join(ROOT, "data", "builds", key + ".json"), "w", encoding="utf-8") as f:
             json.dump(rec, f, indent=1, ensure_ascii=False)
         page = os.path.join(ROOT, "content", "builds", key + ".md")
+        setting = search_setting(page)
         with open(page, "w", encoding="utf-8") as f:
-            f.write(f'---\ntitle: {json.dumps(rec.get("title", rec["app"]))}\n'
+            f.write(f'---\ntitle: {json.dumps(display_title(rec))}\n'
                     f'description: {json.dumps(description(rec))}\n'
-                    f'record: {json.dumps(key)}\nweight: {rec["round"]}\ntoc: false\n---\n')
+                    f'record: {json.dumps(key)}\nweight: {rec["round"]}\ntoc: false\n{setting}---\n')
         builds.append(key)
 
     prs = sorted(used_prs.values(), key=lambda p: (p.get("mergedAt") or "9999", p["url"]))

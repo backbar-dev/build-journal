@@ -8,7 +8,7 @@
     {{ partial "hb/crumbs.html" . }}
     <header class="jr-head">
       <p class="jr-kicker">Round {{ $r.round }}</p>
-      <h1>{{ $r.title }}</h1>
+      <h1>{{ .Title }}</h1>
       <p class="hb-lede">{{ .Description }}</p>
     </header>
     {{- if eq $r.recording "reconstructed" }}
@@ -20,7 +20,7 @@
     {{- with $r.versions.note }}<p class="jr-note">{{ . }}</p>{{ end }}
 
     <h2 id="result">The result</h2>
-    <p>{{ $r.result }}</p>
+    <p>{{ $r.result | default "The builder did not record a result." }}</p>
     {{- with $r.maintainability }}<p>{{ . }}</p>{{ end }}
 
     <h2 id="decisions">Decisions the builder made for the author</h2>
