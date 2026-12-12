@@ -193,8 +193,6 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - AI expenditure fact when measured: US$7.67 at the recorded rate.
 - AI expenditure example for Bookings: The builder's session used 136,870 output tokens and 17,982,061 input tokens, 17,704,667 of them read from the prompt cache, over 88 responses. At the recorded rate for `claude-opus-5-5`, that comes to US$7.67.
 - Expenditure note: The token counts come from the session's transcript. The figure is a list-price equivalent and the actual charge depends on the billing plan. For general pricing information, see [Anthropic's pricing page].
-- Bookings heading: Current planner source
-- Bookings text: The read-only planner is a later development preview. The round 5 record covers the historical build. [Read-only Bookings planner source](https://github.com/backbar-dev/bookings/tree/development/availability)
 
 ## Brief controls on Make your own and the app pages (approved under delegated review, 12 December 2026)
 
@@ -204,13 +202,3 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - Download links are “Download the Bookings brief (Markdown)”,
   “Download the Register brief (Markdown)” and
   “Download the Requests brief (Markdown)”.
-
-## Bookings offline example (delegated review, 12 December 2026)
-
-### From inbox to planner
-
-Follow a fictional booking message to the Sunday afternoon slot for Training dinghy 001. The example runs offline. It makes no reservation and sends no mail.
-
-[Download the Bookings source and offline example (ZIP)](https://github.com/backbar-dev/bookings/archive/229bc8e42be7a6dd8a52b432d4e1848f4f978510.zip). Extract the whole folder and open `docs/examples/companion/index.html` in your browser.
-
-Open **Inbox**, choose the booking message and select **View in planner**. Open **Under the bonnet** to check the saved times.

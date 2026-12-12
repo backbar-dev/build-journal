@@ -80,15 +80,6 @@
       <div><dt>No AI at runtime</dt><dd>{{ partial "jr/notyet.html" "The claim rests on the app's declaration and the server's egress enforcement, which are not yet published for this app." }}</dd></div>
     </dl>
 
-    {{- if eq $a.app "bookings" }}
-    <h2 id="current-planner-source">Current planner source</h2>
-    <p>The read-only planner is a later development preview. The round 5 record covers the historical build. <a href="https://github.com/backbar-dev/bookings/tree/development/availability">Read-only Bookings planner source</a></p>
-    <h2 id="offline-example">From inbox to planner</h2>
-    <p>Follow a fictional booking message to the Sunday afternoon slot for Training dinghy 001. The example runs offline. It makes no reservation and sends no mail.</p>
-    <p><a href="https://github.com/backbar-dev/bookings/archive/229bc8e42be7a6dd8a52b432d4e1848f4f978510.zip">Download the Bookings source and offline example (ZIP)</a>. Extract the whole folder and open <code>docs/examples/companion/index.html</code> in your browser.</p>
-    <p>Open <strong>Inbox</strong>, choose the booking message and select <strong>View in planner</strong>. Open <strong>Under the bonnet</strong> to check the saved times.</p>
-    {{- end }}
-
     <h2 id="rejected">What the platform refused</h2>
     {{- if eq $a.rejected nil }}
     <p>{{ partial "jr/notyet.html" "The rejected-builds catalogue has not been copied into the build journal." }}</p>
