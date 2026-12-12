@@ -204,3 +204,13 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - Download links are “Download the Bookings brief (Markdown)”,
   “Download the Register brief (Markdown)” and
   “Download the Requests brief (Markdown)”.
+
+## Bookings offline example (delegated review, 12 December 2026)
+
+### From inbox to planner
+
+Follow a fictional booking message to the Sunday afternoon slot for Training dinghy 001. The example runs offline. It makes no reservation and sends no mail.
+
+[Download the Bookings source and offline example (ZIP)](https://github.com/backbar-dev/bookings/archive/c8b769f737a28dbd4629572b1ab2f3d94b3fd39c.zip). Extract the whole folder and open `docs/examples/companion/index.html` in your browser.
+
+Open **Inbox**, choose the booking message and select **View in planner**. Open **Under the bonnet** to check the saved times.
