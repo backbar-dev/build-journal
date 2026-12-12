@@ -80,7 +80,10 @@
       <div><dt>No AI at runtime</dt><dd>{{ partial "jr/notyet.html" "The claim rests on the app's declaration and the server's egress enforcement, which are not yet published for this app." }}</dd></div>
     </dl>
 
-    {{ .Content }}
+    {{- if eq $a.app "bookings" }}
+    <h2 id="current-planner-source">Current planner source</h2>
+    <p>The read-only planner is a later development preview. The round 5 record covers the historical build. <a href="https://github.com/backbar-dev/bookings/tree/development/availability">Read-only Bookings planner source</a></p>
+    {{- end }}
 
     <h2 id="rejected">What the platform refused</h2>
     {{- if eq $a.rejected nil }}
