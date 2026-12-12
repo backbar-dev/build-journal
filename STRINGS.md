@@ -211,6 +211,6 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 
 Follow a fictional booking message to the Sunday afternoon slot for Training dinghy 001. The example runs offline. It makes no reservation and sends no mail.
 
-[Download the Bookings source and offline example (ZIP)](https://github.com/backbar-dev/bookings/archive/41d02a33bada43fb59a3df9ffa9f98a477d975dc.zip). Extract the whole folder and open `docs/examples/companion/index.html` in your browser.
+[Download the Bookings source and offline example (ZIP)](https://github.com/backbar-dev/bookings/archive/229bc8e42be7a6dd8a52b432d4e1848f4f978510.zip). Extract the whole folder and open `docs/examples/companion/index.html` in your browser.
 
 Open **Inbox**, choose the booking message and select **View in planner**. Open **Under the bonnet** to check the saved times.
