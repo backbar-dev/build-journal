@@ -1,0 +1,57 @@
+{{/* Adapted from Hextra v0.13.0, Copyright (c) 2023 Xin, MIT. See themes/hextra/LICENSE.
+     For a generated page, index its title and description. Label build records
+     with their recorded round so readers can distinguish them from app pages. */}}
+{{- $indexType := site.Params.search.flexsearch.index | default "content" -}}
+
+{{- if not (in (slice "content" "summary" "heading" "title" ) $indexType) -}}
+  {{- errorf "unknown flexsearch index type: %s" $indexType -}}
+{{- end -}}
+
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $pages = where $pages "Params.excludeSearch" "!=" true -}}
+
+{{- $output := dict -}}
+
+{{- range $index, $page := $pages -}}
+  {{- $pageTitle := $page.LinkTitle -}}
+  {{- with $page.File -}}
+    {{- $pageTitle = $pageTitle | default .BaseFileName -}}
+  {{- end -}}
+  {{- $pageLink := $page.RelPermalink -}}
+  {{- if $page.Content -}}
+    {{- $data := partial "utils/fragments" (dict "context" $page "type" $indexType) -}}
+    {{- $output = $output | merge (dict $pageLink (dict "title" $pageTitle "data" $data)) -}}
+  {{- else -}}
+    {{- with $page.Description | plainify | htmlUnescape | strings.TrimSpace -}}
+      {{- if and (eq $page.Section "builds") $page.Params.record -}}
+        {{- $round := 0 -}}
+        {{- with index hugo.Data.builds $page.Params.record -}}
+          {{- $round = .round | default 0 | int -}}
+        {{- end -}}
+        {{- with $round -}}
+          {{- $pageTitle = printf "%s · Build round %d" $pageTitle . -}}
+        {{- else -}}
+          {{- $pageTitle = printf "%s · Build record" $pageTitle -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $output = $output | merge (dict $pageLink (dict "title" $pageTitle "data" (dict "" .))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* Extract glossary data entries */}}
+{{- $glossaryEntries := dict -}}
+{{- $siteData := partial "utils/hugo-compat/site-data.html" . -}}
+{{- with (index $siteData .Site.Language.Lang "termbase") -}}
+  {{- range . -}}
+    {{- $entry := cond (.abbr) (printf "%s %s %s" .abbr .term .definition) (printf "%s %s" .term .definition) -}}
+    {{- $glossaryEntries = $glossaryEntries | merge (dict .term $entry) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with site.GetPage "/glossary" -}}
+  {{- $pageTitle := .LinkTitle | default .Title | default "Glossary" -}}
+  {{- $output = $output | merge (dict .RelPermalink (dict "title" $pageTitle "data" $glossaryEntries)) -}}
+{{- end -}}
+
+{{- $output | jsonify -}}

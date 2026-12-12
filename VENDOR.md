@@ -11,6 +11,11 @@ as described below, then run `make check`.
 | FlexSearch (search) | 0.8.143 | `assets/js/flexsearch.bundle.min.js` | npm `flexsearch@0.8.143`, `dist/flexsearch.bundle.min.js` (SHA-256 `433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c`) | Apache-2.0, `assets/js/flexsearch.LICENSE` |
 | Decap CMS (content editor) | 3.14.1 | `static/admin/decap-cms.js` | npm `decap-cms@3.14.1`, `dist/decap-cms.js` (SHA-256 `cb3946aa8a5f6750aec9b537719123715c4e1cabe45dc6d50a47c2ce24f01f77`) | MIT, `static/admin/decap-cms.LICENSE`; bundled packages in `static/admin/decap-cms.js.LICENSE.txt` |
 
+The Journal adapts Hextra’s `assets/json/search-data.json` at the same path
+in this site. The original licence remains in `themes/hextra/LICENSE`.
+When updating Hextra, compare the two templates and retain the Journal’s
+generated-page entries and the theme’s search exclusions.
+
 The editor's helper scripts in `static/admin/` (`hextra-shortcodes.js`,
 `preview.js`, `preview-template.js`, `preview.css`, `admin.css`) were written
 for the department's handbook site and are not third-party code.
