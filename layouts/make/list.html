@@ -19,7 +19,7 @@
     <h2 id="briefs">The briefs</h2>
     {{- range hugo.Data.briefs.briefs }}
     <h3 id="brief-{{ .app }}">{{ .title }}</h3>
-    {{ partial "jr/brief.html" (dict "id" (print "make-" .app) "text" .brief) }}
+    {{ partial "jr/brief.html" (dict "app" .app "id" (print "make-" .app) "text" .brief) }}
     {{- with site.GetPage (print "/apps/" .app) }}<p><a href="{{ .RelPermalink }}">How the club's {{ lower .Title }} app was built</a></p>{{ end }}
     {{- else }}
     <p>{{ partial "jr/notyet.html" "No brief has been copied into the build journal yet." }}</p>

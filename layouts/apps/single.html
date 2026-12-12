@@ -29,7 +29,7 @@
     <h2 id="brief">The brief</h2>
     <p>The builder was given this brief, the app template and nothing else.</p>
     {{- with $a.brief }}
-    {{ partial "jr/brief.html" (dict "id" (print "brief-" $a.app) "text" .) }}
+    {{ partial "jr/brief.html" (dict "app" $a.app "id" (print "brief-" $a.app) "text" .) }}
     {{- else }}
     <p>{{ partial "jr/notyet.html" "The brief has not been copied into the build journal." }}</p>
     {{- end }}

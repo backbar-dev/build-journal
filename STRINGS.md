@@ -195,3 +195,12 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - Expenditure note: The token counts come from the session's transcript. The figure is a list-price equivalent and the actual charge depends on the billing plan. For general pricing information, see [Anthropic's pricing page].
 - Bookings heading: Current planner source
 - Bookings text: The read-only planner is a later development preview. The round 5 record covers the historical build. [Read-only Bookings planner source](https://github.com/backbar-dev/bookings/tree/development/availability)
+
+## Brief controls on Make your own and the app pages (approved under delegated review, 12 December 2026)
+
+- Copy buttons retain the visible text “Copy the brief”. Their accessible
+  names are “Copy the brief for Bookings”, “Copy the brief for Register”
+  and “Copy the brief for Requests”.
+- Download links are “Download the Bookings brief (Markdown)”,
+  “Download the Register brief (Markdown)” and
+  “Download the Requests brief (Markdown)”.

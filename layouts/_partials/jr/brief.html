@@ -1,11 +1,25 @@
 {{- /* A brief, shown as its author formatted it, with a button that copies
   it exactly as written (its Markdown, which a coding agent reads well). The
-  button is hidden until assets/js/copy.js shows it, so a reader without
-  JavaScript sees no button that does nothing and selects the text instead.
+  button is hidden until assets/js/copy.js shows it. The download is
+  available with or without JavaScript.
   The text is escaped before it is rendered, so HTML in a brief is shown
-  as text and never runs. Takes a dict: id, text. */ -}}
+  as text and never runs. Takes a dict: app, id, text. */ -}}
+{{- $app := index hugo.Data.apps .app -}}
+{{- $entries := where hugo.Data.briefs.briefs "app" .app -}}
+{{- if or (not .text) (ne $app.brief .text) (ne (len $entries) 1) -}}
+  {{- errorf "Brief for %q must have matching app and Make your own records" .app -}}
+{{- else if ne (index $entries 0).brief .text -}}
+  {{- errorf "Brief for %q differs between its app and Make your own records" .app -}}
+{{- else -}}
+{{- $filename := printf "%s-brief.md" .app -}}
+{{- $download := resources.FromString (print "briefs/" $filename) .text -}}
 <div class="jr-brief">
   <div class="jr-brief-text">{{ .text | htmlEscape | markdownify }}</div>
   <pre id="{{ .id }}" hidden>{{ .text }}</pre>
-  <p class="jr-copy-row"><button class="jr-copy" type="button" data-copy="{{ .id }}" hidden>Copy the brief</button><span class="jr-copied" role="status" aria-live="polite"></span></p>
+  <p class="jr-copy-row">
+    <button class="jr-copy" type="button" data-copy="{{ .id }}" aria-label="Copy the brief for {{ $app.title }}" hidden>Copy the brief</button>
+    <a href="{{ $download.RelPermalink }}" download="{{ $filename }}">Download the {{ $app.title }} brief (Markdown)</a>
+    <span class="jr-copied" role="status" aria-live="polite"></span>
+  </p>
 </div>
+{{- end }}
