@@ -176,6 +176,11 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 
 - Under the history, when it holds edits from before the publish: Edits made before the site's repository was published are listed without links, because that part of its history is kept private.
 
+### The club's website: history scope (proposed, pending weekly owner review)
+
+- Description: The club's public website and members' handbook, built from Block, and the edit history recorded in this journal.
+- Editing paragraph: Visitors to the demonstration cannot edit the club's website. This page shows the edits the journal has recorded from before the repository was published and from its main branch since then. Work still on other branches is outside this history.
+
 ## Investigations (approved by the owner, 8 December 2026)
 
 - Section title: Investigations

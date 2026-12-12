@@ -38,8 +38,8 @@ from this repository alone.
 To preview the site, run `make serve`, or `make serve HUGO=/path/to/hugo`
 when the Hugo on the path is not the version in `.hugo-version` (0.168.0).
 The site is then at http://localhost:1313/. The site's address is
-https://journal.backbar.run/, and its wording (`STRINGS.md`) is approved by
-the owner.
+https://journal.backbar.run/. The wording register in `STRINGS.md` records
+the owner's approvals and the proposed changes awaiting review.
 
 ## Everyday commands
 

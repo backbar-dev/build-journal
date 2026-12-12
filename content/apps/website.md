@@ -1,6 +1,6 @@
 ---
 title: "The club's website"
-description: "The club's public website and members' handbook, a static site built from Block, and every edit made to it."
+description: "The club's public website and members' handbook, built from Block, and the edit history recorded in this journal."
 layout: website
 toc: false
 ---
