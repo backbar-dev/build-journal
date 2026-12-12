@@ -1,10 +1,11 @@
 # Wording approved by the owner
 
-The owner has approved all of this wording; the last three sections were
-approved on 8 December 2026, and a change to any of it goes back to the
-owner. The text of
-each build (its summary, result, decisions, failures, mistakes, fixes and
-evidence) comes from the build records in backbar-dev/examples
+Sections marked proposed await the owner's decision. The previously approved
+wording remains the approved baseline until the owner approves a change.
+Sections dated 8 December 2026 record the approvals given that day.
+
+The text of each build (its summary, result, decisions, failures, mistakes,
+fixes and evidence) comes from the build records in backbar-dev/examples
 (`sessions/<app>/round-<n>.json`) and is reviewed there.
 
 ## The home page
