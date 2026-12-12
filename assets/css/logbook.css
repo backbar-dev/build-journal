@@ -184,3 +184,34 @@ html { scroll-padding-top: max(calc(var(--hb-header-h) + 24px), calc(var(--hb-me
 @media (scripting: none) {
   .hb-header { position: static; }
 }
+
+/* Keep comparison tables readable with local scrolling at narrow measures. */
+.hb-main .content .jr-table-scroll { overflow-x: auto; margin-block: var(--space-4); }
+.hb-main .content .jr-data-table { display: table; inline-size: 100%; margin: 0; }
+.hb-main .content .jr-data-table th { min-inline-size: 6em; }
+.hb-main .content .jr-data-table td.jr-align-right { white-space: nowrap; }
+.hb-main .content .jr-data-table:focus-visible { outline-offset: -4px; }
+
+/* Preserve Markdown table alignment without inline declarations. */
+.hb-main .content .jr-align-left { text-align: left; }
+.hb-main .content .jr-align-center { text-align: center; }
+.hb-main .content .jr-align-right { text-align: right; }
+
+.jr-not-found {
+  box-sizing: border-box;
+
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  padding: var(--space-5);
+  text-align: center;
+}
+.jr-not-found h1 {
+  margin: 0;
+  font: 600 var(--text-display)/1.1 var(--jr-serif);
+}
+.jr-not-found p {
+  margin: var(--space-3) 0 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 3px double var(--brand-ink);
+}

@@ -1,0 +1,19 @@
+{{- /* Override Hextra's standalone 404 with the Journal's external stylesheet. */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang | default "en" }}" dir="ltr"
+  data-brand="{{ hugo.Data.site.brand | default "neutral" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 – {{ site.Title }}</title>
+    {{ partial "custom/head-end.html" . }}
+  </head>
+  <body class="hb">
+    <main id="content" class="jr-not-found">
+      <div>
+        <h1>404</h1>
+        <p>This page could not be found.</p>
+      </div>
+    </main>
+  </body>
+</html>
