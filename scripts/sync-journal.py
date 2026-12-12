@@ -42,6 +42,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZONE = ZoneInfo("Australia/Melbourne")
 
 
+# Keep the original build summaries in data/. Only these reviewed rounds
+# have separate descriptions for readers arriving via search.
+DESCRIPTIONS = {
+    "bookings.round-5": "The brief called for a system that would prevent double bookings when members reserved boats or rooms.",
+    "register.round-4": "The brief called for a register of the club's boats and gear, their condition and who had them on loan.",
+    "requests.round-3": "The brief called for a system where members could submit maintenance, administrative and general requests and track each one until it was resolved."
+}
+
+
+def description(record: dict) -> str:
+    return DESCRIPTIONS.get(record.get("id"), record.get("summary", ""))
+
+
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
@@ -128,7 +141,7 @@ def write_apps(ex: str, builds: list[str]) -> list[str]:
         with open(os.path.join(ROOT, "data", "apps", app + ".json"), "w", encoding="utf-8") as f:
             json.dump(d, f, indent=1, ensure_ascii=False)
         with open(os.path.join(ROOT, "content", "apps", app + ".md"), "w", encoding="utf-8") as f:
-            f.write(f'---\ntitle: {json.dumps(d["title"])}\ndescription: {json.dumps(d["summary"])}\n'
+            f.write(f'---\ntitle: {json.dumps(d["title"])}\ndescription: {json.dumps(description(latest))}\n'
                     f'app: {json.dumps(app)}\ntoc: false\n---\n')
         if brief:
             briefs.append({"app": app, "title": d["title"], "brief": brief})
@@ -306,7 +319,7 @@ def main(argv):
         page = os.path.join(ROOT, "content", "builds", key + ".md")
         with open(page, "w", encoding="utf-8") as f:
             f.write(f'---\ntitle: {json.dumps(rec.get("title", rec["app"]))}\n'
-                    f'description: {json.dumps(rec.get("summary", ""))}\n'
+                    f'description: {json.dumps(description(rec))}\n'
                     f'record: {json.dumps(key)}\nweight: {rec["round"]}\ntoc: false\n---\n')
         builds.append(key)
 

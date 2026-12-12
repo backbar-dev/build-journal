@@ -1,6 +1,6 @@
 ---
 title: "Bookings"
-description: "Members book the club's boats and rooms without double-booking them."
+description: "The brief called for a system that would prevent double bookings when members reserved boats or rooms."
 record: "bookings-round-5"
 weight: 5
 toc: false

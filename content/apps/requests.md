@@ -1,6 +1,6 @@
 ---
 title: "Requests"
-description: "Members send maintenance, administrative and general requests, and follow each one to its resolution."
+description: "The brief called for a system where members could submit maintenance, administrative and general requests and track each one until it was resolved."
 app: "requests"
 toc: false
 ---

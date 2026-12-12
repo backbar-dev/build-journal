@@ -16,7 +16,7 @@
       <li class="jr-build">
         <p class="jr-kicker">Round {{ $r.round }}{{ if eq $r.recording "reconstructed" }} · Written after the build{{ end }}</p>
         <h3><a href="{{ .RelPermalink }}">{{ $r.title }}</a></h3>
-        <p>{{ $r.summary }}</p>
+        <p>{{ .Description }}</p>
         {{ partial "jr/facts.html" $r }}
       </li>
       {{- end }}

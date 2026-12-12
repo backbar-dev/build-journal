@@ -10,8 +10,9 @@
     </header>
     <ul class="jr-next">
       {{- range .Pages.ByTitle }}
+      {{- $page := . -}}
       {{- with .Params.app }}{{ $a := index hugo.Data.apps . }}{{ $r := index hugo.Data.builds $a.latest }}
-      <li><a href="{{ $.RelPermalink }}{{ . }}/">{{ $a.title }}</a><span>{{ $a.summary }} {{ with $r.timing.wall_clock_minutes }}Built in {{ . }} minutes, in round {{ $r.round }}.{{ end }}</span></li>
+      <li><a href="{{ $.RelPermalink }}{{ . }}/">{{ $a.title }}</a><span>{{ $page.Description }} {{ with $r.timing.wall_clock_minutes }}Built in {{ . }} minutes, in round {{ $r.round }}.{{ end }}</span></li>
       {{- else }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ .Description }}</span></li>
       {{- end }}

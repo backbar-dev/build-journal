@@ -9,7 +9,7 @@
     <header class="jr-head">
       <p class="jr-kicker">Round {{ $r.round }}</p>
       <h1>{{ $r.title }}</h1>
-      <p class="hb-lede">{{ $r.summary }}</p>
+      <p class="hb-lede">{{ .Description }}</p>
     </header>
     {{- if eq $r.recording "reconstructed" }}
     <aside class="jr-notice">

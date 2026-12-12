@@ -202,3 +202,11 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - Download links are “Download the Bookings brief (Markdown)”,
   “Download the Register brief (Markdown)” and
   “Download the Requests brief (Markdown)”.
+
+## App and build descriptions (12 December 2026)
+
+The descriptions refer to the recorded briefs. The original build summaries remain in the source records.
+
+- **Bookings** · The brief called for a system that would prevent double bookings when members reserved boats or rooms.
+- **Register** · The brief called for a register of the club's boats and gear, their condition and who had them on loan.
+- **Requests** · The brief called for a system where members could submit maintenance, administrative and general requests and track each one until it was resolved.
