@@ -29,6 +29,9 @@
 .hb .hb-main h2 { line-height: 1.25; border-bottom: 0; padding-bottom: 0; margin-top: var(--space-7); padding-top: var(--space-3); border-top: 1px solid var(--brand-ink); font-size: var(--text-xl); }
 .hb .hb-main h3 { font-size: var(--text-lg); }
 
+.hb-top:not(.jr-floating) { position: static; align-self: flex-end; margin: var(--space-4); }
+.hb-footer-inner { padding-inline: min(var(--space-7), 5vw); }
+
 /* The masthead's double rule, under the header band. */
 .hb-header { box-shadow: 0 3px 0 var(--brand-ground), 0 4px 0 var(--brand-ink); }
 
