@@ -6,9 +6,6 @@
 {{- $a := index hugo.Data.apps .Params.app -}}
 {{- $r := index hugo.Data.builds $a.latest -}}
 {{- $x := $a.expenditure -}}
-<div class="hb-shell">
-  {{ partial "hb/side.html" . }}
-  <main id="content" class="hb-main jr">
     {{ partial "hb/crumbs.html" . }}
     <header class="jr-head">
       <h1>{{ $a.title }}</h1>
@@ -92,6 +89,4 @@
     {{- end }}
     {{- end }}
     <p><a href="{{ "make/" | relURL }}">Make your own app from the template and a brief</a></p>
-  </main>
-</div>
 {{ end }}
