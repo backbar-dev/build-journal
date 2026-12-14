@@ -3,6 +3,126 @@
  "public": true,
  "commits": [
   {
+   "sha": "eeec3ec3730b7f44ca414814017435db4deff740",
+   "short": "eeec3ec",
+   "at": {
+    "utc": "2026-12-14T05:15:18Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "4:15 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Discard cleared and dismissed Handbook search results",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "79f196aff1e4046aca6dfeed836aa2a5428a705d",
+   "short": "79f196a",
+   "at": {
+    "utc": "2026-12-14T04:26:12Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "3:26 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Show access labels only where readers need to sign in",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "74aa058774ec94be1cf5d46cf53d6d2c92977060",
+   "short": "74aa058",
+   "at": {
+    "utc": "2026-12-14T03:54:40Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "2:54 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Bring the Sailcloth daylight regatta design to the club homepage",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "e2a18da37fb6efc90a9e16f1935f2f8d0bcacdea",
+   "short": "e2a18da",
+   "at": {
+    "utc": "2026-12-14T03:28:07Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "2:28 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Use Label Sailcloth for the South Bay race programme",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "49fafba3fb91afb715e96cc5e75e6ef9b4a72b82",
+   "short": "49fafba",
+   "at": {
+    "utc": "2026-12-14T01:35:01Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "12:35 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Take the brand pack from Label (backbar-dev/label v0.5.0)",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "75e51f95b8e21f74fc0f2a1d089e329eee4be389",
+   "short": "75e51f9",
+   "at": {
+    "utc": "2026-12-14T00:57:06Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "11:57 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Restore the daylight Sailcloth layout and public club export",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "8aa552bf27d8ef5324427e554a2cab005110686c",
+   "short": "8aa552b",
+   "at": {
+    "utc": "2026-12-14T00:37:30Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "11:37 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Backbar names in prose, in place of the legacy repository names",
+   "private": false,
+   "published": false
+  },
+  {
+   "sha": "a617a9b7649f58eb0021e007e1bd09ab72e38a62",
+   "short": "a617a9b",
+   "at": {
+    "utc": "2026-12-13T23:37:15Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "10:37 am",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "CI runs on every pull request, so its check can be required",
+   "private": false,
+   "published": false
+  },
+  {
    "sha": "0cfc51ae007a445c7bf568a85b710768c94fb017",
    "short": "0cfc51a",
    "at": {
