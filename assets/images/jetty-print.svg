@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 245">
+<defs><pattern id="etch" width="9" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)"><path d="M0 0h9" stroke="#324756" stroke-width="1.4"/></pattern></defs>
+<rect width="450" height="245" fill="#e2e5de"/>
+<circle cx="328" cy="69" r="47" fill="#c34c34"/>
+<path fill="#96a8a6" d="M0 60l80 9 20-4 80 20 64-6 45 19 106-22 55 13v36H0z"/>
+<path fill="url(#etch)" d="M0 76l75-5 83 20 60-5 45 14 135-20 52 21v144H0z"/>
+<path fill="#334554" d="M0 103l45-19 48 14 60-6 65 17 48-3 38 11 60-9 86-3v16H0Z"/>
+<path fill="#f7f5ee" d="M0 134l211-5-65 8zm208 16 241-14-49 8zm74 36 168-16-32 10zm-21 42 104-20-25 12z"/>
+<path fill="#253a46" d="M0 224l260-87 68 1L65 245H0zM92 94V52l39-19 48 19v49l-53-8Z"/>
+<path fill="#ebeee9" d="M95 54l27-16 18 16v39H95z"/>
+<path fill="#253a46" d="M104 94V63h21v31zM85 56l36-26 32 25h-13l-19-16-27 17zM80 245v-70h17v70zm93-39v-61h12v61zm86-36v-49h9v49zm62-13v-35h7v35z"/>
+<path fill="none" stroke="#bac8c7" stroke-width="2" d="M20 217l87 9m-50-22 84 8m-47-20 78 7m-48-17 75 6m-42-17 70 6m-41-15 64 5m-35-14 56 5m-33-12 54 4"/>
+</svg>

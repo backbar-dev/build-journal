@@ -8,7 +8,6 @@
 
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var phone = window.matchMedia('(max-width: 900px)');
   var RECENT_KEY = 'hb-recent';
   var FORGOT_KEY = 'hb-forgot-at';
   var RECENT_MAX = 8;
@@ -229,16 +228,14 @@
     input.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(document.activeElement)) close(); }, 150); });
   });
 
-  // The / key focuses the search box; Escape closes the phone menu.
+  // The / key focuses the search box; Escape closes the contents menu.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeMenu(); return; }
     if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     e.preventDefault();
-    if (phone.matches) { openMenu(true); return; }
-    var input = $('.hb-header-search .hb-search-input') || $('.hb-search-input');
-    if (input) input.focus();
+    openMenu(true);
   });
 
   // Recently viewed -------------------------------------------------------------

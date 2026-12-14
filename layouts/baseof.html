@@ -17,8 +17,7 @@
       <span class="hb-offline-phone">This phone is offline. Pages saved for offline use are still available.</span>
       <span class="hb-offline-device">This device is offline. Pages saved for offline use are still available.</span>
     </p>
-    <div class="jr-home-body">
-      {{ partial "hb/side.html" . }}
+    <div class="jr-home-body{{ if .IsHome }} jr-front{{ end }}">
       <main id="content" class="hb-main jr">
         {{ block "main" . }}{{ end }}
       </main>

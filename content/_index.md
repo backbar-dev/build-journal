@@ -1,4 +1,4 @@
 ---
-title: "How it was built"
-description: "Each app in the South Bay Sailing Club demonstration was built by a fresh AI agent, as a test of Backbar. These are the records of each build and of what Backbar changed as a result."
+title: "A sailing club in three builds"
+description: "How South Bay’s requests, equipment register and bookings took shape on one small server."
 ---

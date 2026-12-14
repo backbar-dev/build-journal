@@ -57,3 +57,9 @@ that repository's own VENDOR.md lists. When `site.yaml` names an
 organisation's own pack, `_vendor/` also holds that pack's module, at the
 version in `go.mod`. Never edit either here: change the pack's repository,
 tag a release, and let Renovate update `go.mod`, then run `make brands`.
+
+## Atlas field notes
+
+The jetty print and the editorial layout come from Backbar Label’s six-language
+illustration study, revision `18daed83c18a3c6067b78889bf38643917ec876c`.
+The vendored Label module supplies the Atlas pack, Source Serif 4 and Figtree.
