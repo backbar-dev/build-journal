@@ -1,27 +1,9 @@
-{{- /* Keep the phone and desktop menus in the same order. Each section's
-  index lists the pages for its own readers. */ -}}
 {{- $page := .page -}}
-{{- $cur := partial "hb/section.html" $page -}}
-{{- $brand := partialCached "hb/brand.html" "brand" -}}
-<ul class="hb-sections">
-  {{- range hugo.Data.site.sections }}
-    {{- $s := . -}}
-    {{- with site.GetPage (print "/" $s.path) }}
-      {{- $landing := . -}}
-      {{- $colour := print "hb-c" (mod (int $s.colour) (len $brand.colours)) -}}
-      {{- if eq $s.access "emergency" }}{{ $colour = "hb-cdanger" }}{{ end -}}
-      {{- $here := eq $cur.path $s.path }}
-  <li class="hb-section {{ $colour }}{{ if $here }} hb-section-current{{ end }}" data-section="{{ $s.path }}" data-access="{{ $s.access }}">
-    <a class="hb-section-link" href="{{ $landing.RelPermalink }}"{{ if eq $page $landing }} aria-current="page"{{ else if $here }} aria-current="true"{{ end }}>
-      <span class="hb-swatch" aria-hidden="true"></span>
-      <span class="hb-section-title">{{ $landing.LinkTitle }}</span>
-    </a>
-    {{ partial "hb/chip.html" (dict "access" $s.access) }}
-    <span class="hb-saved" hidden></span>
-    {{- if and (not $here) (eq $cur.access "public") (ne $s.access "public") }}
-    <p class="hb-signin-hint">Sign in to see these pages</p>
-    {{- end }}
-  </li>
-    {{- end }}
-  {{- end }}
+<ul class="jr-index">
+  {{ range slice "builds" "apps" "make" "learnt" "rejected" "investigations" "method" }}
+    {{ $section := . }}
+    {{ with site.GetPage (printf "/%s" .) }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ else if eq $page.Section $section }} aria-current="location"{{ end }}>{{ if eq $section "builds" }}Build records{{ else }}{{ .Title }}{{ end }}</a></li>
+    {{ end }}
+  {{ end }}
 </ul>

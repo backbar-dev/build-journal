@@ -1,9 +1,3 @@
-{{- /* Project override of Hextra's baseof.html for the Handbook layout: the
-  brand header band, the section menu, the footer and the Handbook script's
-  hooks (offline banner, progress bar, toast, back to top). The theme's
-  navbar, sidebar, footer and search dialog are not used. The <html>
-  element carries what the Handbook script needs to know about the site and
-  the page; the service worker adds data-reader and data-saved-at. */ -}}
 {{- $sec := partial "hb/section.html" . -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}" dir="ltr"
@@ -23,7 +17,12 @@
       <span class="hb-offline-phone">This phone is offline. Pages saved for offline use are still available.</span>
       <span class="hb-offline-device">This device is offline. Pages saved for offline use are still available.</span>
     </p>
-    {{- block "main" . }}{{ end -}}
+    <div class="jr-home-body">
+      {{ partial "hb/side.html" . }}
+      <main id="content" class="hb-main jr">
+        {{ block "main" . }}{{ end }}
+      </main>
+    </div>
     {{- partial "hb/footer.html" . -}}
     <button class="hb-top" type="button" aria-label="Back to the top of the page" hidden>Top</button>
     <p class="hb-toast" role="status" aria-live="polite"></p>

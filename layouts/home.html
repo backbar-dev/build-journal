@@ -1,34 +1,19 @@
 {{ define "main" }}
-<main id="content" class="hb-home-main jr">
-  <div class="jr-home-body">
-    <nav class="jr-contents" aria-label="Journal contents">
-      <h2>In this issue</h2>
-      <ul class="jr-next">
-        <li><a href="#builds">Build records</a></li>
-        {{- range slice "/apps" "/make" "/learnt" "/rejected" "/investigations" "/method" }}{{ with site.GetPage . }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{- end }}{{ end }}
-      </ul>
-    </nav>
-    <div>
-      <header class="jr-masthead">
-        <p class="jr-kicker">South Bay Sailing Club · Build journal</p>
-        <h1>{{ .Title }}</h1>
-        <p class="hb-lede">{{ .Description }}</p>
-      </header>
-      <h2 id="builds">Build records</h2>
-    <ol class="jr-builds">
-      {{- range (site.GetPage "/builds").Pages.ByWeight }}
-      {{- $r := index hugo.Data.builds .Params.record }}
-      <li class="jr-build">
-        <p class="jr-kicker">Round {{ $r.round }}{{ if eq $r.recording "reconstructed" }} · Written after the build{{ end }}</p>
-        <h3><a href="{{ .RelPermalink }}">{{ $r.title }}</a></h3>
-        <p>{{ $r.summary }}</p>
-        <details><summary>Build figures and evidence</summary>{{ partial "jr/facts.html" $r }}</details>
-      </li>
-      {{- end }}
-    </ol>
-    </div>
-  </div>
-</main>
+  <header class="jr-masthead">
+    <p class="jr-kicker">South Bay Sailing Club · Build journal</p>
+    <h1>{{ .Title }}</h1>
+    <p class="hb-lede">{{ .Description }}</p>
+  </header>
+  <h2 id="builds">Build records</h2>
+  <ol class="jr-builds">
+  {{- range (site.GetPage "/builds").Pages.ByWeight }}
+  {{- $r := index hugo.Data.builds .Params.record }}
+  <li class="jr-build">
+    <p class="jr-kicker">Round {{ $r.round }}{{ if eq $r.recording "reconstructed" }} · Written after the build{{ end }}</p>
+    <h3><a href="{{ .RelPermalink }}">{{ $r.title }}</a></h3>
+    <p>{{ $r.summary }}</p>
+    <details><summary>Build figures and evidence</summary>{{ partial "jr/facts.html" $r }}</details>
+  </li>
+  {{- end }}
+</ol>
 {{ end }}
