@@ -21,7 +21,7 @@ title: "How it was built"
 # module that holds it. AGENTS.md asks which. Run make access and make
 # brands after a change.
 brand:
-  name: neutral
+  name: atlas
   module: github.com/backbar-dev/label
 
 # The GitHub repository that holds this site, as owner/name.

@@ -1,6 +1,7 @@
 {{- /* Project override of Hextra's empty head-end hook: the brand pack's
   style sheet, the fixed status colours and the Handbook layout, as one
-  fingerprinted file, and the pack's fonts when it names any. */ -}}
+  fingerprinted file, and the pack's fonts when it names any. A version 2
+  pack adds css/brand-v2.css and preloads its heading and body faces. */ -}}
 {{- $brand := partialCached "hb/brand.html" "brand" -}}
 {{- $packCss := resources.Get (print $brand.base "brand.css") -}}
 {{- /* The pack imports the kit's fonts relative to itself; the kit's fonts are linked below instead. */ -}}
@@ -23,10 +24,24 @@
 {{- $classes := ".hb-caccent{--hb-colour:var(--brand-accent)}.hb-cdanger{--hb-colour:var(--status-danger)}" -}}
 {{- range $i, $c := $brand.colours }}{{ $classes = print $classes ".hb-c" $i "{--hb-colour:" $c "}" }}{{ end -}}
 {{- $classCss := resources.FromString (print "css/brand-" $brand.name "-sections.css") $classes -}}
-{{- $styles := slice $packCss $classCss (resources.Get "brands/status/status.css") (resources.Get "css/handbook.css") (resources.Get "css/logbook.css") | resources.Concat "css/handbook.css" -}}
+{{- $parts := slice $packCss $classCss (resources.Get "brands/status/status.css") (resources.Get "css/handbook.css") -}}
+{{- /* A version 2 pack's type, scale, corners and material, after the layout so that they win. */ -}}
+{{- if $brand.v2 }}{{ $parts = $parts | append (resources.Get "css/brand-v2.css") }}{{ end -}}
+{{- /* Journal layouts follow the shared brand styles. */ -}}
+{{- with resources.Get "css/logbook.css" }}{{ $parts = $parts | append . }}{{ end -}}
+{{- $styles := $parts | resources.Concat "css/handbook.css" -}}
 {{- if hugo.IsProduction }}{{ $styles = $styles | minify | fingerprint }}{{ end -}}
-{{- with $brand.info.heading_font }}
+{{- if or $brand.info.heading_font $brand.v2 }}
   <link rel="stylesheet" href="{{ "brands/fonts/fonts.css" | relURL }}" />
+{{- end }}
+{{- if $brand.v2 }}
+  {{- /* The pack's heading and body faces, fetched early so the first view is
+    drawn in them, when vps-site-brands serves them; each file is the face's
+    name without spaces, then -Variable.woff2. */ -}}
+  {{- $kitFaces := slice "Atkinson Hyperlegible Next" "Figtree" "Public Sans" "Unbounded" "Source Serif 4" "IBM Plex Sans" "Source Sans 3" -}}
+  {{- range uniq (slice $brand.info.type.heading $brand.info.type.body) }}{{ if in $kitFaces . }}
+  <link rel="preload" href="{{ printf "brands/fonts/%s-Variable.woff2" (replace . " " "") | relURL }}" as="font" type="font/woff2" crossorigin />
+  {{- end }}{{ end }}
 {{- end }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ with $styles.Data.Integrity }} integrity="{{ . }}"{{ end }} />
   <meta name="theme-color" content="{{ index (findRESubmatch `--brand-band:\s*(#[0-9a-fA-F]{6})` $packCss.Content 1) 0 1 }}" />

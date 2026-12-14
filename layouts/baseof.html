@@ -7,7 +7,7 @@
 {{- $sec := partial "hb/section.html" . -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}" dir="ltr"
-  data-brand="{{ hugo.Data.site.brand | default "neutral" }}"
+  data-brand="{{ hugo.Data.site.brand | default "neutral" }}"{{ with partialCached "hb/brand.html" "brand" }}{{ if .v2 }} data-brand-contract="2" data-material="{{ .material }}"{{ end }}{{ end }}
   data-access="{{ $sec.access }}"
   data-section="{{ $sec.path }}"
   data-site-offline="{{ cond (hugo.Data.site.offline | default false) "true" "false" }}"
