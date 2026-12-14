@@ -39,9 +39,9 @@
     drawn in them, when vps-site-brands serves them; each file is the face's
     name without spaces, then -Variable.woff2. */ -}}
   {{- $kitFaces := slice "Atkinson Hyperlegible Next" "Figtree" "Public Sans" "Unbounded" "Source Serif 4" "IBM Plex Sans" "Source Sans 3" -}}
-  {{- range uniq (slice $brand.info.type.heading $brand.info.type.body) }}{{ if in $kitFaces . }}
+  {{- range uniq (slice $brand.info.type.heading "Figtree") }}{{ if in $kitFaces . }}
   <link rel="preload" href="{{ printf "brands/fonts/%s-Variable.woff2" (replace . " " "") | relURL }}" as="font" type="font/woff2" crossorigin />
   {{- end }}{{ end }}
 {{- end }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ with $styles.Data.Integrity }} integrity="{{ . }}"{{ end }} />
-  <meta name="theme-color" content="{{ index (findRESubmatch `--brand-band:\s*(#[0-9a-fA-F]{6})` $packCss.Content 1) 0 1 }}" />
+  <meta name="theme-color" content="#fcfcf9" />

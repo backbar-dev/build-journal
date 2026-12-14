@@ -1,19 +1,42 @@
 {{ define "main" }}
-  <header class="jr-masthead">
-    <p class="jr-kicker">South Bay Sailing Club · Build journal</p>
-    <h1>{{ .Title }}</h1>
-    <p class="hb-lede">{{ .Description }}</p>
+  {{ $art := resources.Get "images/jetty-print.svg" | fingerprint }}
+  <header class="jr-spread">
+    <div>
+      <span class="jr-caption">Field notes &nbsp; / &nbsp; 01</span>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+    </div>
+    <figure>
+      <img src="{{ $art.RelPermalink }}" width="450" height="245" alt="A timber jetty leads to a boatshed beneath a red sun.">
+      <figcaption class="jr-caption">01.1 &nbsp; The South Bay jetty · Illustration</figcaption>
+    </figure>
   </header>
-  <h2 id="builds">Build records</h2>
-  <ol class="jr-builds">
-  {{- range (site.GetPage "/builds").Pages.ByWeight }}
-  {{- $r := index hugo.Data.builds .Params.record }}
-  <li class="jr-build">
-    <p class="jr-kicker">Round {{ $r.round }}{{ if eq $r.recording "reconstructed" }} · Written after the build{{ end }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ $r.title }}</a></h3>
-    <p>{{ $r.summary }}</p>
-    <details><summary>Build figures and evidence</summary>{{ partial "jr/facts.html" $r }}</details>
-  </li>
-  {{- end }}
-</ol>
+  <div class="jr-reading">
+    <article>
+      <p class="jr-opening">A club member reports a torn sail. Someone needs to find the boat in the register, arrange the repair and make sure nobody else books it for Saturday.</p>
+      <p>We asked three AI agents to build one app each. Each started with a brief and the same Backbar templates. The club is fictional. The build records are real.</p>
+      <h2>Who gets the boat?</h2>
+      <p>The bookings test sent forty requests for the same slot to two copies of the app at once. Only one booking made it into the diary.</p>
+      <p><a href="{{ "builds/bookings-round-5/" | relURL }}">Read the Bookings build record</a></p>
+      <h2>What changed after the builds</h2>
+      <p>When a builder got stuck, the maintainers looked for a change that would help the next one. <a href="{{ "learnt/" | relURL }}">Follow the changes</a> from each finding to the code that addressed it.</p>
+      <p><a href="{{ "investigations/" | relURL }}">Investigations</a> · <a href="{{ "make/" | relURL }}">Make your own app</a></p>
+    </article>
+    <aside aria-labelledby="builds">
+      <h2 id="builds">From the archive</h2>
+      {{ range (site.GetPage "/builds").Pages.ByWeight }}
+        {{ $r := index hugo.Data.builds .Params.record }}
+        <details>
+          <summary>{{ $r.title }}</summary>
+          <p>{{ $r.summary }}</p>
+          <p><a href="{{ .RelPermalink }}">Build record · Round {{ $r.round }}</a></p>
+          <p><a href="{{ printf "apps/%s/" $r.app | relURL }}">Brief and evidence</a></p>
+        </details>
+      {{ end }}
+      {{ with site.GetPage "/apps/website" }}
+        <details><summary>{{ .Title }}</summary><p><a href="{{ .RelPermalink }}">Read the site’s edit history</a></p></details>
+      {{ end }}
+      <p><a href="{{ "builds/" | relURL }}">All build records</a></p>
+    </aside>
+  </div>
 {{ end }}
