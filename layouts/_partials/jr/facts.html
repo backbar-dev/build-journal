@@ -8,8 +8,8 @@
   <div><dt>{{ partial "jr/icon.html" "model" }}Model</dt><dd>{{ with $r.builder.model }}<code>{{ . }}</code>{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
   <div><dt>{{ partial "jr/icon.html" "kit" }}Kit</dt><dd>{{ with $r.versions.kit }}<code>{{ . }}</code>{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
   <div><dt>{{ partial "jr/icon.html" "template" }}Template</dt><dd>{{ with $r.versions.template_commit }}<code>{{ . }}</code>{{ else }}<span class="jr-missing">{{ $na }}</span>{{ end }}</dd></div>
-  <div><dt>{{ partial "jr/icon.html" "stop" }}Places a person was needed</dt><dd>{{ len $r.interventions.hard_stops }}</dd></div>
-  <div><dt>{{ partial "jr/icon.html" "call" }}Decisions made provisionally</dt><dd>{{ len $r.interventions.soft_calls }}</dd></div>
-  <div><dt>{{ partial "jr/icon.html" "fail" }}Checks that failed first</dt><dd>{{ len $r.first_failures }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "stop" }}{{ if $r.interventions.hard_stops }}<a href="#hard-stops">Places a person was needed</a>{{ else }}Places a person was needed{{ end }}</dt><dd>{{ len $r.interventions.hard_stops }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "call" }}<a href="#calls">Decisions made provisionally</a></dt><dd>{{ len $r.interventions.soft_calls }}</dd></div>
+  <div><dt>{{ partial "jr/icon.html" "fail" }}<a href="#first-failures">Checks that failed first</a></dt><dd>{{ len $r.first_failures }}</dd></div>
   <div><dt>{{ partial "jr/icon.html" "deploy" }}Deployed</dt><dd>{{ with $r.links.deploy_evidence.url }}<a href="{{ . }}">Deploy evidence</a>{{ else }}<span class="jr-missing">Not deployed</span>{{ end }}</dd></div>
 </dl>
