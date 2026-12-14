@@ -1,0 +1,16 @@
+{{/* The Journal renders app and build pages from data. Their Markdown
+     bodies are empty, so index the public page description in that case. */}}
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $output := dict -}}
+{{- range where $pages "Params.excludeSearch" "!=" true -}}
+  {{- $title := .LinkTitle -}}
+  {{- if .Params.record -}}
+    {{- $title = printf "Build records · %s" $title -}}
+  {{- end -}}
+  {{- $data := dict "" (.Description | default $title) -}}
+  {{- if .Content -}}
+    {{- $data = partial "utils/fragments" (dict "context" . "type" "content") -}}
+  {{- end -}}
+  {{- $output = merge $output (dict .RelPermalink (dict "title" $title "data" $data)) -}}
+{{- end -}}
+{{- $output | jsonify -}}
