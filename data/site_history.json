@@ -3,6 +3,21 @@
  "public": true,
  "commits": [
   {
+   "sha": "d9de3063b81e520f5f561903abaf1d005083d371",
+   "short": "d9de306",
+   "at": {
+    "utc": "2026-12-14T07:56:59Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "6:56 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Connect Learn to Sail courses to term dates",
+   "private": false,
+   "published": false
+  },
+  {
    "sha": "252d15a33b5e42e877a9dd5eb67b834044c37ffe",
    "short": "252d15a",
    "at": {
