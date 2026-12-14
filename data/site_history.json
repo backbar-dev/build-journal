@@ -3,6 +3,21 @@
  "public": true,
  "commits": [
   {
+   "sha": "9ab6358d02cb1cf57eae913d4803a11e731cd95f",
+   "short": "9ab6358",
+   "at": {
+    "utc": "2026-12-14T06:29:40Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "5:29 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Link the twilight race report to the programme and the regatta notice",
+   "private": false,
+   "published": false
+  },
+  {
    "sha": "eeec3ec3730b7f44ca414814017435db4deff740",
    "short": "eeec3ec",
    "at": {
