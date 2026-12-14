@@ -1,7 +1,7 @@
 {
   "_generated": "from site.yaml by `make access`; do not edit by hand",
   "access": "public",
-  "brand": "neutral",
+  "brand": "atlas",
   "cms": false,
   "offline": true,
   "offline_days": 30,
