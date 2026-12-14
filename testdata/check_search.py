@@ -36,6 +36,13 @@ def visit(browser, origin, width, root):
     search.press("Enter")
     expect(page).to_have_url(origin + "/")
     assert search.get_attribute("aria-activedescendant") is None
+    page.evaluate("document.fonts.ready")
+    close = page.locator(".hb-menu-close")
+    assert close.evaluate("""button => {
+        const label = document.createRange();
+        label.selectNodeContents(button);
+        return label.getClientRects().length === 1;
+    }""")
     search.fill("requests")
     expect(options.first).to_be_visible()
     search.press("ArrowUp")
