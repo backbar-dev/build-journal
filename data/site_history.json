@@ -3,6 +3,21 @@
  "public": true,
  "commits": [
   {
+   "sha": "6430b895a15d1d9b46beb058bf183df5374169ad",
+   "short": "6430b89",
+   "at": {
+    "utc": "2026-12-14T08:18:15Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "7:18 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Connect the fleet guide to boat assessments",
+   "private": false,
+   "published": false
+  },
+  {
    "sha": "d9de3063b81e520f5f561903abaf1d005083d371",
    "short": "d9de306",
    "at": {
