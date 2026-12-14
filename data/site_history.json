@@ -3,6 +3,21 @@
  "public": true,
  "commits": [
   {
+   "sha": "252d15a33b5e42e877a9dd5eb67b834044c37ffe",
+   "short": "252d15a",
+   "at": {
+    "utc": "2026-12-14T07:30:58Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "6:30 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Keep membership fees readable on phones",
+   "private": false,
+   "published": false
+  },
+  {
    "sha": "9ab6358d02cb1cf57eae913d4803a11e731cd95f",
    "short": "9ab6358",
    "at": {
