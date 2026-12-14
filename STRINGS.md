@@ -181,6 +181,11 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - Description: The club's public website and members' handbook, built from Block, and the edit history recorded in this journal.
 - Editing paragraph: Visitors to the demonstration cannot edit the club's website. This page shows the edits the journal has recorded from before the repository was published and from its main branch since then. Work still on other branches is outside this history.
 
+### The club's website: published version (14 December 2026, awaiting review)
+
+- On 14 December 2026, the club’s website was built from source revision 74aa0587.
+- Return to South Bay Sailing Club
+
 ## Investigations (approved by the owner, 8 December 2026)
 
 - Section title: Investigations

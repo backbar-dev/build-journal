@@ -10,6 +10,10 @@
       <p class="hb-lede">{{ .Description }}</p>
     </header>
 
+    <aside class="jr-notice">
+      <p>On <time datetime="2026-12-14">14 December 2026</time>, the club’s website was built from <a href="https://github.com/backbar-dev/southbay-site/commit/74aa058774ec94be1cf5d46cf53d6d2c92977060">source revision <code>74aa0587</code></a>. <a href="https://southbay.backbar.run/">Return to South Bay Sailing Club</a></p>
+    </aside>
+
     <dl class="jr-facts jr-facts--app">
       <div><dt>{{ partial "jr/icon.html" "template" }}Built from</dt><dd><a href="https://github.com/uppertoe/vps-static-site-template">Block, the static site template</a></dd></div>
       <div><dt>{{ partial "jr/icon.html" "call" }}Edits</dt><dd>{{ with $h.commits }}{{ len . }} {{ if eq (len .) 1 }}edit{{ else }}edits{{ end }} since {{ (index (last 1 .) 0).at.date }}{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
