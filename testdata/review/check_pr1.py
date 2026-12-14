@@ -174,7 +174,7 @@ def check_app_pages(out: str, src: str, examples: str | None) -> None:
             check(fact(s, "Source") == "Not yet available", f"{where}: source cell not yet available")
             check("Not yet available. The source" in section(s, "source"), f"{where}: source row not yet available")
         check(fact(s, "Handover declaration") == "Not yet available", f"{where}: handover cell not yet available")
-        check("#44" in section(s, "source"), f"{where}: handover row names vps-app-template #44")
+        check("make generate" in section(s, "source"), f"{where}: handover row names make generate")
 
         # Brief with a copy button, the button hidden without JavaScript.
         brief = a.get("brief")
@@ -221,7 +221,7 @@ def check_app_pages(out: str, src: str, examples: str | None) -> None:
 
 def check_make(out: str, src: str) -> None:
     s = soup(out, os.path.join("make", "index.html"))
-    check(s.find("a", href="https://github.com/uppertoe/vps-app-template") is not None, "make: links the app template")
+    check(s.find("a", href="https://github.com/backbar-dev/gas") is not None, "make: links the app template")
     briefs = load_json(os.path.join(src, "data", "briefs.json"))["briefs"]
     apps = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(src, "data", "apps", "*.json")))
     check(sorted(b["app"] for b in briefs) == sorted(a for a in apps if load_json(

@@ -233,8 +233,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "title": "Child records, table aliases and matrix rows in a state"
+     "url": null,
+     "title": "Child records, table aliases and matrix rows in a state",
+     "pr": 51,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -244,8 +246,9 @@
      "number": 51,
      "state": "MERGED",
      "title": "Child records, table aliases and matrix rows in a state",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#51",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T11:56:16Z",
       "date": "6 December 2026",
@@ -297,8 +300,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults"
+     "url": null,
+     "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
+     "pr": 29,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -308,8 +313,9 @@
      "number": 29,
      "state": "MERGED",
      "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#29",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T12:08:19Z",
       "date": "6 December 2026",
@@ -361,8 +367,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "title": "Child records, table aliases and matrix rows in a state"
+     "url": null,
+     "title": "Child records, table aliases and matrix rows in a state",
+     "pr": 51,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -372,8 +380,9 @@
      "number": 51,
      "state": "MERGED",
      "title": "Child records, table aliases and matrix rows in a state",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#51",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T11:56:16Z",
       "date": "6 December 2026",
@@ -425,8 +434,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "title": "Child records, table aliases and matrix rows in a state"
+     "url": null,
+     "title": "Child records, table aliases and matrix rows in a state",
+     "pr": 51,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -436,8 +447,9 @@
      "number": 51,
      "state": "MERGED",
      "title": "Child records, table aliases and matrix rows in a state",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#51",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T11:56:16Z",
       "date": "6 December 2026",
@@ -489,12 +501,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "title": "Clean-room fixes"
+     "url": null,
+     "title": "Clean-room fixes",
+     "pr": 29,
+     "repo": "Gas"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/30",
-     "title": "The palette error, in the owner's plainer wording"
+     "url": null,
+     "title": "The palette error, in the owner's plainer wording",
+     "pr": 30,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -504,8 +520,9 @@
      "number": 29,
      "state": "MERGED",
      "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#29",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T12:08:19Z",
       "date": "6 December 2026",
@@ -554,8 +571,9 @@
      "number": 30,
      "state": "MERGED",
      "title": "The palette error, in the owner's plainer wording",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/30",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#30",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T12:22:28Z",
       "date": "6 December 2026",
@@ -583,12 +601,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "title": "Clean-room fixes"
+     "url": null,
+     "title": "Clean-room fixes",
+     "pr": 29,
+     "repo": "Gas"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/53",
-     "title": "kitlint: a provisional decision marked HARD is listed first, and loudly"
+     "url": null,
+     "title": "kitlint: a provisional decision marked HARD is listed first, and loudly",
+     "pr": 53,
+     "repo": "Circuit"
     }
    ],
    "retested": "round 4 (Register) used the path and stopped no times",
@@ -598,8 +620,9 @@
      "number": 29,
      "state": "MERGED",
      "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#29",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T12:08:19Z",
       "date": "6 December 2026",
@@ -648,8 +671,9 @@
      "number": 53,
      "state": "MERGED",
      "title": "kitlint: a provisional decision marked HARD is listed first, and loudly",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/53",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#53",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T12:12:03Z",
       "date": "6 December 2026",
@@ -677,8 +701,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/52",
-     "title": "gateway: a display name on the dev sign-in stand-in"
+     "url": null,
+     "title": "gateway: a display name on the dev sign-in stand-in",
+     "pr": 52,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -688,8 +714,9 @@
      "number": 52,
      "state": "MERGED",
      "title": "gateway: a display name on the dev sign-in stand-in",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/52",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#52",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T12:08:12Z",
       "date": "6 December 2026",
@@ -717,8 +744,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "title": "Clean-room fixes"
+     "url": null,
+     "title": "Clean-room fixes",
+     "pr": 29,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -728,8 +757,9 @@
      "number": 29,
      "state": "MERGED",
      "title": "Clean-room fixes: the declaration, the palette's forms, the unattended path and the mutation defaults",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/29",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#29",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T12:08:19Z",
       "date": "6 December 2026",
@@ -796,8 +826,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "title": "Child records, table aliases and matrix rows in a state"
+     "url": null,
+     "title": "Child records, table aliases and matrix rows in a state",
+     "pr": 51,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -807,8 +839,9 @@
      "number": 51,
      "state": "MERGED",
      "title": "Child records, table aliases and matrix rows in a state",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/51",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#51",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T11:56:16Z",
       "date": "6 December 2026",
@@ -909,7 +942,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 83842,
+    "age_seconds": 673154,
     "counts": {
      "pass": 129,
      "fail": 0,
@@ -974,7 +1007,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 83901,
+    "age_seconds": 673213,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false

@@ -237,12 +237,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/66",
-     "title": "sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees"
+     "url": null,
+     "title": "sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees",
+     "pr": 66,
+     "repo": "Circuit"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid"
+     "url": null,
+     "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
+     "pr": 35,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -252,8 +256,9 @@
      "number": 66,
      "state": "MERGED",
      "title": "sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/66",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#66",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T22:01:08Z",
       "date": "7 December 2026",
@@ -278,8 +283,9 @@
      "number": 35,
      "state": "MERGED",
      "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#35",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-07T01:47:53Z",
       "date": "7 December 2026",
@@ -331,12 +337,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/67",
-     "title": "wallclock: the app's time zone, local times that refuse a change of the clocks, UTC stamps"
+     "url": null,
+     "title": "wallclock: the app's time zone, local times that refuse a change of the clocks, UTC stamps",
+     "pr": 67,
+     "repo": "Circuit"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "title": "Clean-room round 5"
+     "url": null,
+     "title": "Clean-room round 5",
+     "pr": 35,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -346,8 +356,9 @@
      "number": 67,
      "state": "MERGED",
      "title": "wallclock: the app's time zone, local times that refuse a change of the clocks, UTC stamps",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/67",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#67",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T22:01:40Z",
       "date": "7 December 2026",
@@ -372,8 +383,9 @@
      "number": 35,
      "state": "MERGED",
      "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#35",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-07T01:47:53Z",
       "date": "7 December 2026",
@@ -425,8 +437,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/68",
-     "title": "testkit: tables with no owner column, explained, and an own cell on one refused"
+     "url": null,
+     "title": "testkit: tables with no owner column, explained, and an own cell on one refused",
+     "pr": 68,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -436,8 +450,9 @@
      "number": 68,
      "state": "MERGED",
      "title": "testkit: tables with no owner column, explained, and an own cell on one refused",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/68",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#68",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T22:01:24Z",
       "date": "7 December 2026",
@@ -465,8 +480,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "title": "Clean-room round 5"
+     "url": null,
+     "title": "Clean-room round 5",
+     "pr": 35,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -476,8 +493,9 @@
      "number": 35,
      "state": "MERGED",
      "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#35",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-07T01:47:53Z",
       "date": "7 December 2026",
@@ -529,8 +547,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/65",
-     "title": "kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole"
+     "url": null,
+     "title": "kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole",
+     "pr": 65,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -540,8 +560,9 @@
      "number": 65,
      "state": "MERGED",
      "title": "kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/65",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#65",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T22:01:56Z",
       "date": "7 December 2026",
@@ -569,12 +590,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "title": "Clean-room round 5"
+     "url": null,
+     "title": "Clean-room round 5",
+     "pr": 35,
+     "repo": "Gas"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/38",
-     "title": "init.sh keeps the links to the template"
+     "url": null,
+     "title": "init.sh keeps the links to the template",
+     "pr": 38,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -584,8 +609,9 @@
      "number": 35,
      "state": "MERGED",
      "title": "Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/35",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#35",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-07T01:47:53Z",
       "date": "7 December 2026",
@@ -634,8 +660,9 @@
      "number": 38,
      "state": "MERGED",
      "title": "init.sh keeps the links to the template",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/38",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#38",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T22:02:08Z",
       "date": "7 December 2026",
@@ -663,8 +690,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
-     "title": "Records added for someone else: create: on_behalf:<role>"
+     "url": null,
+     "title": "Records added for someone else: create: on_behalf:<role>",
+     "pr": 57,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -674,8 +703,9 @@
      "number": 57,
      "state": "MERGED",
      "title": "Records added for someone else: create: on_behalf:<role>",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#57",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T20:15:06Z",
       "date": "7 December 2026",
@@ -711,8 +741,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
-     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers"
+     "url": null,
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+     "pr": 58,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -722,8 +754,9 @@
      "number": 58,
      "state": "MERGED",
      "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#58",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T19:46:59Z",
       "date": "7 December 2026",
@@ -842,7 +875,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 48750,
+    "age_seconds": 638062,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -908,7 +941,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 48750,
+    "age_seconds": 638062,
     "counts": {
      "pass": 113,
      "fail": 0,
@@ -974,7 +1007,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 48741,
+    "age_seconds": 638053,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -1042,7 +1075,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 48741,
+    "age_seconds": 638053,
     "counts": {
      "pass": 0,
      "fail": 2,
@@ -1107,7 +1140,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 48750,
+    "age_seconds": 638062,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false

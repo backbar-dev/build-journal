@@ -185,7 +185,7 @@ the answer into `site.yaml`; then run `make access`.
    repository, ask the author to run `gh auth setup-git` and try again.
    Never copy an organisation's logo or colours into this repository; a new
    pack belongs in a repository of its own, as `CONTRACT.md` in
-   vps-site-brands describes.
+   Label describes.
 2. **Saving pages for offline use.** "Should a phone or computer that has
    opened a page keep a copy, so that the page still opens without a
    connection?" The default is yes (`offline: true`). A page that needs

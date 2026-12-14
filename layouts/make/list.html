@@ -1,18 +1,19 @@
-{{- /* Make your own: the app template, the steps, and every brief with a
+{{- /* Make your own: Gas, the steps, and every brief with a
   button that copies it. */ -}}
 {{ define "main" }}
     {{ partial "hb/crumbs.html" . }}
     <header class="jr-head">
       <h1>{{ .Title }}</h1>
-      <p class="hb-lede">Every app on this site began as a brief given to a fresh coding agent with the app template. You can do the same with your own agent.</p>
+      <p class="hb-lede">Every app on this site began as a brief given to a fresh coding agent with Gas, the Backbar starting point for an app. You can do the same with your own agent.</p>
     </header>
     <h2 id="steps">The steps</h2>
     <ol class="jr-steps">
-      <li>Create a repository from <a href="https://github.com/uppertoe/vps-app-template">the app template on GitHub</a>, with its <strong>Use this template</strong> button.</li>
+      <li>Create a repository from <a href="https://github.com/backbar-dev/gas">Gas on GitHub</a>, with its <strong>Use this template</strong> button, then run <code>scripts/init.sh</code> in your clone to name the app.</li>
       <li>Open the repository with your coding agent, and give it one of the briefs below or a brief of your own. The template's <code>AGENTS.md</code> tells the agent how to build the app and which decisions to leave to you.</li>
       <li>When the agent has finished, run <code>make ci</code>. The template's checks test who may do what, and refuse an app that breaks the platform's rules.</li>
       <li>Read the decisions the agent marked as provisional, and confirm or change each one before the app is deployed.</li>
     </ol>
+    <p>To run the app on a server, follow <code>docs/DEPLOYING.md</code> in your repository. The server is a Backbar instance made from <a href="https://github.com/backbar-dev/theatre">Theatre</a>.</p>
     <h2 id="briefs">The briefs</h2>
     {{- range hugo.Data.briefs.briefs }}
     <h3 id="brief-{{ .app }}">{{ .title }}</h3>

@@ -244,12 +244,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
-     "title": "Records added for someone else: create: on_behalf:<role>"
+     "url": null,
+     "title": "Records added for someone else: create: on_behalf:<role>",
+     "pr": 57,
+     "repo": "Circuit"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
-     "title": "Kit v0.13.0 with recipes for records added for someone else"
+     "url": null,
+     "title": "Kit v0.13.0 with recipes for records added for someone else",
+     "pr": 34,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet; round 5 began 12 minutes before the template adopted the fix, so Bookings met the same gap",
@@ -259,8 +263,9 @@
      "number": 57,
      "state": "MERGED",
      "title": "Records added for someone else: create: on_behalf:<role>",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/57",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#57",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T20:15:06Z",
       "date": "7 December 2026",
@@ -293,8 +298,9 @@
      "number": 34,
      "state": "MERGED",
      "title": "Kit v0.13.0 with signed identity in warn; recipes for records added for someone else, a list administrators keep, tests outside the matrix",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#34",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T20:56:08Z",
       "date": "7 December 2026",
@@ -330,8 +336,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
-     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers"
+     "url": null,
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+     "pr": 58,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet; round 5 met the same gap on the older kit",
@@ -341,8 +349,9 @@
      "number": 58,
      "state": "MERGED",
      "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#58",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T19:46:59Z",
       "date": "7 December 2026",
@@ -386,12 +395,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
-     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers"
+     "url": null,
+     "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
+     "pr": 58,
+     "repo": "Circuit"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
-     "title": "Kit v0.13.0 with recipes"
+     "url": null,
+     "title": "Kit v0.13.0 with recipes",
+     "pr": 34,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -401,8 +414,9 @@
      "number": 58,
      "state": "MERGED",
      "title": "kitmutate and tests outside the matrix; kitlint and public-read helpers",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/58",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#58",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T19:46:59Z",
       "date": "7 December 2026",
@@ -443,8 +457,9 @@
      "number": 34,
      "state": "MERGED",
      "title": "Kit v0.13.0 with signed identity in warn; recipes for records added for someone else, a list administrators keep, tests outside the matrix",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/34",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#34",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T20:56:08Z",
       "date": "7 December 2026",
@@ -480,8 +495,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
-     "title": "Clean-room round 4: starting offline, a wide table, the unattended path"
+     "url": null,
+     "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
+     "pr": 32,
+     "repo": "Gas"
     }
    ],
    "retested": "round 5: init.sh --offline --yes worked first time",
@@ -491,8 +508,9 @@
      "number": 32,
      "state": "MERGED",
      "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#32",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T19:47:17Z",
       "date": "7 December 2026",
@@ -536,12 +554,16 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
-     "title": "Clean-room round 4"
+     "url": null,
+     "title": "Clean-room round 4",
+     "pr": 32,
+     "repo": "Gas"
     },
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
-     "title": "kitlint: a provisional decision read to its end, and counted"
+     "url": null,
+     "title": "kitlint: a provisional decision read to its end, and counted",
+     "pr": 59,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet",
@@ -551,8 +573,9 @@
      "number": 32,
      "state": "MERGED",
      "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#32",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T19:47:17Z",
       "date": "7 December 2026",
@@ -593,8 +616,9 @@
      "number": 59,
      "state": "MERGED",
      "title": "kitlint: a provisional decision read to its end, and counted",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#59",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T19:47:05Z",
       "date": "7 December 2026",
@@ -630,8 +654,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
-     "title": "kitlint: a provisional decision read to its end, and counted"
+     "url": null,
+     "title": "kitlint: a provisional decision read to its end, and counted",
+     "pr": 59,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet; round 5 found the same truncation in YAML on the older kit (5.5)",
@@ -641,8 +667,9 @@
      "number": 59,
      "state": "MERGED",
      "title": "kitlint: a provisional decision read to its end, and counted",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/59",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#59",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T19:47:05Z",
       "date": "7 December 2026",
@@ -678,8 +705,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
-     "title": "Clean-room round 4"
+     "url": null,
+     "title": "Clean-room round 4",
+     "pr": 32,
+     "repo": "Gas"
     }
    ],
    "retested": "not yet",
@@ -689,8 +718,9 @@
      "number": 32,
      "state": "MERGED",
      "title": "Clean-room round 4: starting offline, a wide table, the unattended path",
-     "url": "https://github.com/uppertoe/vps-app-template/pull/32",
-     "repo": "vps-app-template",
+     "source": "uppertoe/vps-app-template#32",
+     "url": null,
+     "repo": "Gas",
      "merged": {
       "utc": "2026-12-06T19:47:17Z",
       "date": "7 December 2026",
@@ -734,8 +764,10 @@
    "belongs": "platform",
    "fixed_by": [
     {
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/60",
-     "title": "Design docs: a note on file uploads, and a roadmap"
+     "url": null,
+     "title": "Design docs: a note on file uploads, and a roadmap",
+     "pr": 60,
+     "repo": "Circuit"
     }
    ],
    "retested": "not yet; uploads are still not built",
@@ -745,8 +777,9 @@
      "number": 60,
      "state": "MERGED",
      "title": "Design docs: a note on file uploads, and a roadmap",
-     "url": "https://github.com/uppertoe/vps-app-kit/pull/60",
-     "repo": "vps-app-kit",
+     "source": "uppertoe/vps-app-kit#60",
+     "url": null,
+     "repo": "Circuit",
      "merged": {
       "utc": "2026-12-06T19:47:11Z",
       "date": "7 December 2026",
@@ -859,7 +892,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 76965,
+    "age_seconds": 666277,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false
@@ -925,7 +958,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 76962,
+    "age_seconds": 666274,
     "counts": {
      "pass": 106,
      "fail": 0,
@@ -990,7 +1023,7 @@
     "good": true,
     "stale": false,
     "historical": true,
-    "age_seconds": 77250,
+    "age_seconds": 666562,
     "counts": "not counted",
     "reconstructed": true,
     "corrected": false

@@ -11,7 +11,7 @@
     </header>
 
     <dl class="jr-facts jr-facts--app">
-      <div><dt>{{ partial "jr/icon.html" "template" }}Built from</dt><dd><a href="https://github.com/uppertoe/vps-static-site-template">Block, the static site template</a></dd></div>
+      <div><dt>{{ partial "jr/icon.html" "template" }}Built from</dt><dd><a href="https://github.com/backbar-dev/block">Block, the static site template</a></dd></div>
       <div><dt>{{ partial "jr/icon.html" "call" }}Edits</dt><dd>{{ with $h.commits }}{{ len . }} {{ if eq (len .) 1 }}edit{{ else }}edits{{ end }} since {{ (index (last 1 .) 0).at.date }}{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "brief" }}Source</dt><dd>{{ if $h.public }}<a href="https://github.com/{{ $h.repo }}">The site's repository</a>{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "stop" }}Editing by visitors</dt><dd>Not offered</dd></div>
@@ -27,6 +27,7 @@
       <li><span class="jr-label">{{ .at.date }}</span><span>{{ .subject }}.{{ if not .private }} The commit is {{ if $h.public }}<a href="https://github.com/{{ $h.repo }}/commit/{{ .sha }}"><code>{{ .short }}</code></a>{{ else }}<code>{{ .short }}</code>{{ end }}.{{ end }}</span></li>
       {{- end }}
     </ol>
+    <p class="jr-note">An edit whose subject names vps-static-site-template refers to Block, which was renamed on 14 December 2026.</p>
     {{- if where $h.commits "private" true }}
     <p class="jr-note">Edits made before the site's repository was published are listed without links, because that part of its history is kept private.</p>
     {{- end }}

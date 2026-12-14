@@ -24,7 +24,9 @@ each record's display state, each fix's pull request), and writes:
                           (defaults ../backbar-examples and ../southbay-site-history)
 
 Pull request details come from GitHub through `gh`, and are cached in
-data/prs.json so that a later run without the network keeps them.
+data/prs.json so that a later run without the network keeps them. A pull request
+in a retired repository is cached under owner/repo#number and shown by the component's
+Backbar name (see RETIRED).
 """
 from __future__ import annotations
 
@@ -65,21 +67,88 @@ def local(ts: str | None) -> dict | None:
     }
 
 
-def pr_details(url: str, cache: dict) -> dict:
-    if url in cache:
-        return cache[url]
+# The components were renamed, and their repositories moved to the backbar-dev
+# organisation, on 14 December 2026. The old repositories are archived, so a
+# link to one of their pull requests is dead for a reader. Each build record
+# still names the old repository, and that is kept as the record of what was
+# done; the journal shows the component's Backbar name instead, and links to
+# the pull request only where the same number resolves to a pull request with
+# the same title in the new repository (the histories were recreated, so most
+# do not).
+RETIRED = {
+    "vps-base-template": ("Machine", "machine"),
+    "server-instance-template": ("Theatre", "theatre"),
+    "vps-scaffold-auth": ("Interlock", "interlock"),
+    "vps-app-kit": ("Circuit", "circuit"),
+    "vps-app-template": ("Gas", "gas"),
+    "vps-static-site-template": ("Block", "block"),
+    "vps-site-brands": ("Label", "label"),
+}
+OLD_OWNERS = ("uppertoe",)
+NEW_OWNER = "backbar-dev"
+
+
+def pr_key(url: str) -> str:
+    """owner/repo#number, which names a pull request without being a link."""
     parts = url.rstrip("/").split("/")
-    repo, number = f"{parts[3]}/{parts[4]}", parts[6]
+    return f"{parts[3]}/{parts[4]}#{parts[6]}"
+
+
+def gh_title(repo: str, number: str) -> dict | None:
     try:
         out = subprocess.run(["gh", "pr", "view", number, "-R", repo, "--json", "number,title,state,mergedAt"],
                              capture_output=True, text=True, check=True, timeout=60).stdout
-        d = json.loads(out)
-    except (subprocess.SubprocessError, FileNotFoundError, json.JSONDecodeError) as e:
-        print(f"warning: could not read {url} ({e}); its date is shown as not known", file=sys.stderr)
+        return json.loads(out)
+    except (subprocess.SubprocessError, FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def pr_details(url: str, cache: dict) -> dict:
+    key = pr_key(url)
+    if key in cache:
+        return cache[key]
+    parts = url.rstrip("/").split("/")
+    owner, name, number = parts[3], parts[4], parts[6]
+    d = gh_title(f"{owner}/{name}", number)
+    if d is None:
+        print(f"warning: could not read {key} ({url}); its date is shown as not known", file=sys.stderr)
         d = {"number": int(number), "title": None, "state": None, "mergedAt": None}
-    d.update(url=url, repo=parts[4], merged=local(d.get("mergedAt")))
-    cache[url] = d
+    if owner in OLD_OWNERS and name in RETIRED:
+        label, new = RETIRED[name]
+        moved = gh_title(f"{NEW_OWNER}/{new}", number)
+        same = bool(moved and d.get("title") and moved.get("title") == d["title"])
+        link = f"https://github.com/{NEW_OWNER}/{new}/pull/{number}" if same else None
+    else:
+        label, link = name, url
+    d.update(source=key, url=link, repo=label, merged=local(d.get("mergedAt")))
+    cache[key] = d
     return d
+
+
+RETIRED_URL = re.compile(r"^https://github\.com/(?:%s)/(?:%s)/pull/\d+$" % ("|".join(OLD_OWNERS), "|".join(RETIRED)))
+
+
+def retire_links(node, cache: dict) -> None:
+    """Walk a record. A link to a pull request in a retired repository is
+    replaced by the component's Backbar name, and kept as a link only where the
+    same pull request resolves in the new repository. The record's text is not
+    touched."""
+    if isinstance(node, dict):
+        u = node.get("url")
+        if isinstance(u, str) and RETIRED_URL.match(u):
+            d = pr_details(u, cache)
+            old = u.split("/")[4]
+            node["url"] = d["url"]
+            if d["url"] is None and "label" in node:
+                node.setdefault("withheld", "The pull request is in an archived repository")
+            for k in ("label", "title"):
+                if isinstance(node.get(k), str):
+                    node[k] = node[k].replace(old, d["repo"])
+        for v in node.values():
+            retire_links(v, cache)
+    elif isinstance(node, list):
+        for v in node:
+            retire_links(v, cache)
 
 
 def brief_of(ex: str, app: str) -> str | None:
@@ -269,7 +338,7 @@ def main(argv):
     prs_path = os.path.join(ROOT, "data", "prs.json")
     try:
         with open(prs_path, encoding="utf-8") as f:
-            cache = {p["url"]: p for p in json.load(f)["prs"]}
+            cache = {p["source"]: p for p in json.load(f)["prs"] if p.get("source")}
     except (OSError, KeyError, ValueError):
         cache = {}
 
@@ -297,10 +366,14 @@ def main(argv):
             for fx in imp.get("fixed_by", []):
                 d = pr_details(fx["url"], cache)
                 imp["_prs"].append(d)
-                u = used_prs.setdefault(fx["url"], dict(d, findings=[]))
+                # The record's own link may be dead; keep the number and the
+                # component's name, and the link only where it resolves.
+                fx["pr"], fx["repo"], fx["url"] = d["number"], d["repo"], d["url"]
+                u = used_prs.setdefault(d["source"], dict(d, findings=[]))
                 u["findings"].append({"build": key, "app": rec["app"], "title": rec.get("title", rec["app"]),
                                       "round": rec["round"], "finding": imp["finding"], "text": imp["text"]})
         rec["_key"] = key
+        retire_links(rec, cache)
         with open(os.path.join(ROOT, "data", "builds", key + ".json"), "w", encoding="utf-8") as f:
             json.dump(rec, f, indent=1, ensure_ascii=False)
         page = os.path.join(ROOT, "content", "builds", key + ".md")
@@ -310,7 +383,7 @@ def main(argv):
                     f'record: {json.dumps(key)}\nweight: {rec["round"]}\ntoc: false\n---\n')
         builds.append(key)
 
-    prs = sorted(used_prs.values(), key=lambda p: (p.get("mergedAt") or "9999", p["url"]))
+    prs = sorted(used_prs.values(), key=lambda p: (p.get("mergedAt") or "9999", p["source"]))
     with open(prs_path, "w", encoding="utf-8") as f:
         json.dump({"prs": prs}, f, indent=1, ensure_ascii=False)
 
@@ -325,6 +398,7 @@ def main(argv):
                 print(f"{cat}: {r.get('id')}: {probs}", file=sys.stderr)
             r["_display"] = validate.display(r)
             r["_observed"] = local(r.get("observed_at"))
+            retire_links(r, cache)
         with open(os.path.join(ROOT, "data", "rejected.json"), "w", encoding="utf-8") as f:
             json.dump({"records": recs}, f, indent=1, ensure_ascii=False)
 

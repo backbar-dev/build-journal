@@ -23,6 +23,7 @@ access:
 ## check: everything CI checks. Run it before every commit.
 check: hugo-version
 	$(PYTHON) scripts/site.py validate
+	$(PYTHON) scripts/check-names.py
 	$(HUGO) --quiet --environment production --destination "$(CHECK_DIR)" --cleanDestinationDir
 	$(PYTHON) scripts/site.py leaks "$(CHECK_DIR)"
 	$(PYTHON) scripts/check-links.py "$(CHECK_DIR)"
@@ -31,7 +32,7 @@ check: hugo-version
 snippet:
 	@$(PYTHON) scripts/site.py snippet
 
-## brands: copy the brand pack's module, and vps-site-brands, into _vendor/,
+## brands: copy the brand pack's module, and Label, into _vendor/,
 ## after a change to site.yaml's brand or to go.mod. Needs Go and the
 ## network, and a private pack's repository needs Git's GitHub sign-in.
 brands: access

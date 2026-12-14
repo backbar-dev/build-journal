@@ -12,7 +12,7 @@ The static site template is the starting point for a department website,
 such as a handbook or a set of published guidelines. A site made from it is
 written in Markdown, built with Hugo and the Hextra theme, and served by the
 department's server beside its other tools. The template lives in the
-`vps-static-site-template` repository, and each new site is a copy of it in
+`backbar-dev/block` repository, and each new site is a copy of it in
 its own repository.
 
 The template is built so that an author can work on a site with an AI

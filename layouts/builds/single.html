@@ -50,13 +50,14 @@
 
     <h2 id="improvements">What Backbar changed as a result</h2>
     <p>Each gap the builder found was triaged as the platform's or the brief's. A platform gap is fixed in the platform, and a fresh agent then builds again.</p>
+    {{ partial "jr/renamed.html" . }}
     <ul class="jr-fixes">
       {{- range $r.improvements }}
       <li id="finding-{{ .finding }}">
         <p class="jr-fix-head"><span class="jr-label">{{ .finding }} · {{ if eq .belongs "brief" }}The brief{{ else }}The platform{{ end }}</span></p>
         <p>{{ .text }}</p>
         <p class="jr-ev-meta">
-        {{- range ._prs }}<a href="{{ .url }}">{{ .repo }} #{{ .number }}</a>{{ with .title }}: {{ . }}{{ end }}{{ with .merged }} (merged {{ .date }}){{ else }} (not merged){{ end }}. {{ end }}
+        {{- range ._prs }}{{ with .url }}<a href="{{ . }}">{{ end }}{{ .repo }} #{{ .number }}{{ if .url }}</a>{{ end }}{{ with .title }}: {{ . }}{{ end }}{{ with .merged }} (merged {{ .date }}){{ else }} (not merged){{ end }}. {{ end }}
         {{- range .fixed_by_commits }}Examples commit <code>{{ .commit }}</code>: {{ .title }} <span class="jr-missing">({{ .withheld }})</span>. {{ end }}
         </p>
         <p class="jr-ev-meta">Tested again by a fresh build: {{ .retested }}.</p>

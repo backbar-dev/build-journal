@@ -50,9 +50,9 @@ template's weekly self-test fails when the two differ.
 
 ## Brand packs
 
-`_vendor/github.com/backbar-dev/label/` is the vps-site-brands
+`_vendor/github.com/backbar-dev/label/` is the Label
 repository at the version in `go.mod`, copied by `make brands`. It holds
-the kit's brand packs, the status colours and the self-hosted fonts, which
+the platform's brand packs, the status colours and the self-hosted fonts, which
 that repository's own VENDOR.md lists. When `site.yaml` names an
 organisation's own pack, `_vendor/` also holds that pack's module, at the
 version in `go.mod`. Never edit either here: change the pack's repository,
