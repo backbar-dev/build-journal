@@ -1,0 +1,5 @@
+{{- $sec := partial "hb/section.html" . -}}
+<nav class="hb-crumbs" aria-label="Breadcrumb">
+  <a href="{{ site.Home.RelPermalink }}">Home</a>
+  {{- if and .IsPage $sec.path }}{{ with $sec.landing }} <span aria-hidden="true">›</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+</nav>

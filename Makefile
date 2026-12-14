@@ -25,6 +25,7 @@ check: hugo-version
 	$(PYTHON) scripts/site.py validate
 	$(HUGO) --quiet --environment production --destination "$(CHECK_DIR)" --cleanDestinationDir
 	$(PYTHON) scripts/site.py leaks "$(CHECK_DIR)"
+	$(PYTHON) scripts/check-links.py "$(CHECK_DIR)"
 
 ## snippet: print what the server owner adds to the server repo.
 snippet:
