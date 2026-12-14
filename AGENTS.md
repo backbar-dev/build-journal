@@ -179,7 +179,7 @@ the answer into `site.yaml`; then run `make access`.
    what is the pack's name and which repository holds it?" Set `brand` to
    the pack's `name` and the Go `module` that holds it, such as
    `name: acme` and `module: github.com/your-org/site-brand`. Without one,
-   keep `name: neutral` and `module: github.com/uppertoe/vps-site-brands`.
+   keep `name: neutral` and `module: github.com/backbar-dev/label`.
    Then run `make access` and `make brands`, and commit `go.mod`, `go.sum`,
    `hugo.toml` and `_vendor/`. If `make brands` cannot read a private pack
    repository, ask the author to run `gh auth setup-git` and try again.
