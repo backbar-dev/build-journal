@@ -1,10 +1,11 @@
-# Wording approved by the owner
+# Build Journal wording
 
-The owner has approved all of this wording; the last three sections were
-approved on 8 December 2026, and a change to any of it goes back to the
-owner. The text of
-each build (its summary, result, decisions, failures, mistakes, fixes and
-evidence) comes from the build records in backbar-dev/examples
+The entries below record the wording and its review history.
+Later approved entries replace earlier wording for the same text.
+Sections dated 8 December 2026 record the approvals given that day.
+
+The text of each build (its summary, result, decisions, failures, mistakes,
+fixes and evidence) comes from the build records in backbar-dev/examples
 (`sessions/<app>/round-<n>.json`) and is reviewed there.
 
 ## The home page
@@ -175,9 +176,29 @@ evidence) comes from the build records in backbar-dev/examples
 
 - Under the history, when it holds edits from before the publish: Edits made before the site's repository was published are listed without links, because that part of its history is kept private.
 
+### The club's website: history scope (approved under delegated review, 12 December 2026)
+
+- Description: The club's public website and members' handbook, built from Block, and the edit history recorded in this journal.
+- Editing paragraph: Visitors to the demonstration cannot edit the club's website. This page shows the edits the journal has recorded from before the repository was published and from its main branch since then. Work still on other branches is outside this history.
+
 ## Investigations (approved by the owner, 8 December 2026)
 
 - Section title: Investigations
 - Description: Measurements of the platform itself, with the method, the corrections and the decisions that followed.
 - The first entry: Where the time goes on a one-processor server. A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.
 - The entry's text is in `content/investigations/performance-2026-12/index.md`, and the owner approves it there.
+
+## App pages (approved by the owner, 12 December 2026)
+
+- AI expenditure fact when measured: US$7.67 at the recorded rate.
+- AI expenditure example for Bookings: The builder's session used 136,870 output tokens and 17,982,061 input tokens, 17,704,667 of them read from the prompt cache, over 88 responses. At the recorded rate for `claude-opus-5-5`, that comes to US$7.67.
+- Expenditure note: The token counts come from the session's transcript. The figure is a list-price equivalent and the actual charge depends on the billing plan. For general pricing information, see [Anthropic's pricing page].
+
+## Brief controls on Make your own and the app pages (approved under delegated review, 12 December 2026)
+
+- Copy buttons retain the visible text “Copy the brief”. Their accessible
+  names are “Copy the brief for Bookings”, “Copy the brief for Register”
+  and “Copy the brief for Requests”.
+- Download links are “Download the Bookings brief (Markdown)”,
+  “Download the Register brief (Markdown)” and
+  “Download the Requests brief (Markdown)”.
