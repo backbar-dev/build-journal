@@ -3,6 +3,21 @@
  "public": true,
  "commits": [
   {
+   "sha": "1be744600fc5c7648bfe89610cb088fed39f9f6a",
+   "short": "1be7446",
+   "at": {
+    "utc": "2026-12-14T08:51:23Z",
+    "date": "14 December 2026",
+    "short": "14 Dec",
+    "time": "7:51 pm",
+    "zone": "AEDT",
+    "iso_date": "2026-12-14"
+   },
+   "subject": "Link weekday room hire and keep room names readable on phones",
+   "private": false,
+   "published": false
+  },
+  {
    "sha": "6430b895a15d1d9b46beb058bf183df5374169ad",
    "short": "6430b89",
    "at": {
