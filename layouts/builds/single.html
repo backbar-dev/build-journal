@@ -70,6 +70,10 @@
     <h2 id="evidence">Evidence</h2>
     <ul class="jr-evs">{{ range $r.evidence }}{{ partial "jr/evidence.html" . }}{{ end }}</ul>
 
+    {{- with site.GetPage (print "/apps/" $r.app) }}
+    <div class="jr-next"><a href="{{ .RelPermalink }}#brief">{{ .LinkTitle }} · The brief</a></div>
+    {{- end }}
+
     <h2 id="links">Source, tests and deployment</h2>
     <dl class="jr-links">
       {{- range $k := slice "source" "tests" "access_matrix" "handover_declaration" "deploy_evidence" }}
