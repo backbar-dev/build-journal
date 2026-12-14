@@ -29,10 +29,10 @@
     </ol>
     {{- with $r.interventions.note }}<p class="jr-note">{{ . }}</p>{{ end }}
     {{- with $r.interventions.hard_stops }}
-    <h3>Where a person was needed</h3>
+    <h3 id="hard-stops">Where a person was needed</h3>
     <ul class="jr-plain">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     {{- end }}
-    <h3>Every call the builder made</h3>
+    <h3 id="calls">Every call the builder made</h3>
     <ul class="jr-plain">{{ range $r.interventions.soft_calls }}<li>{{ . }}</li>{{ end }}</ul>
 
     <h2 id="first-failures">Checks that failed first</h2>
