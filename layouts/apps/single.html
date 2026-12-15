@@ -13,13 +13,13 @@
     </header>
 
     <dl class="jr-facts jr-facts--app">
-      <div><dt>{{ partial "jr/icon.html" "time" }}Development time</dt><dd>{{ with $r.timing.wall_clock_minutes }}{{ . }} minutes, in round {{ $r.round }}{{ else }}<span class="jr-missing">Not recorded</span>{{ end }}</dd></div>
-      <div><dt>{{ partial "jr/icon.html" "model" }}AI expenditure</dt><dd>{{ if and $x (eq $x.outcome "measured") }}US${{ printf "%.2f" $x.cost.amount }} at the recorded rate{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
-      <div><dt>{{ partial "jr/icon.html" "call" }}Human decisions</dt><dd>{{ len $r.decisions }}, all provisional</dd></div>
-      <div><dt>{{ partial "jr/icon.html" "fail" }}Checks that failed first</dt><dd>{{ len $r.first_failures }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "time" }}<a href="#time">Development time</a></dt><dd>{{ with $r.timing.wall_clock_minutes }}{{ . }} minutes, in round {{ $r.round }}{{ else }}<span class="jr-missing">Not recorded</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "model" }}<a href="#expenditure">AI expenditure</a></dt><dd>{{ if and $x (eq $x.outcome "measured") }}US${{ printf "%.2f" $x.cost.amount }} at the recorded rate{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "call" }}<a href="#decisions">Human decisions</a></dt><dd>{{ len $r.decisions }}, all provisional</dd></div>
+      <div><dt>{{ partial "jr/icon.html" "fail" }}<a href="#first-failures">Checks that failed first</a></dt><dd>{{ len $r.first_failures }}</dd></div>
       <div><dt>{{ partial "jr/icon.html" "brief" }}Source</dt><dd>{{ with $r.links.source.url }}<a href="{{ . }}">The app's repository</a>{{ else }}<span class="jr-missing">Not yet available</span>{{ end }}</dd></div>
-      <div><dt>{{ partial "jr/icon.html" "template" }}Handover declaration</dt><dd><span class="jr-missing">Not yet available</span></dd></div>
-      <div><dt>{{ partial "jr/icon.html" "start" }}Development conversation</dt><dd><span class="jr-missing">Not yet available</span></dd></div>
+      <div><dt>{{ partial "jr/icon.html" "template" }}<a href="#source">Handover declaration</a></dt><dd><span class="jr-missing">Not yet available</span></dd></div>
+      <div><dt>{{ partial "jr/icon.html" "start" }}<a href="#source">Development conversation</a></dt><dd><span class="jr-missing">Not yet available</span></dd></div>
       <div><dt>{{ partial "jr/icon.html" "deploy" }}Deployed</dt><dd>{{ with $r.links.deploy_evidence.url }}<a href="{{ . }}">Deploy evidence</a>{{ else }}<span class="jr-missing">Not deployed</span>{{ end }}</dd></div>
     </dl>
 

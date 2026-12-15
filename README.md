@@ -1,9 +1,26 @@
 # How it was built
 
+Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide site` and `backbar guide engineering`.
+
 This site is built from
 [Block](https://github.com/backbar-dev/block)
 and served by the department's server. `site.yaml` records its address and
 who may read each part of it.
+
+## Local tools
+
+With mise installed, run these commands in the checkout.
+
+```sh
+mise install
+mise run setup
+mise exec -- make check
+```
+
+Setup installs PyYAML in the local virtual environment and checks the
+tool versions. Run `mise exec -- make doctor` to repeat the checks offline.
+If you manage the tools yourself, run `make doctor` to compare your
+versions with the project pins. The report goes to `doctor.json`.
 
 ## Editing
 

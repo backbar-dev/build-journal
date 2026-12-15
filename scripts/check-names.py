@@ -77,6 +77,14 @@ def main():
                     used.add((rel, what))
                     continue
                 problems.append(f"{rel}:{n}: {what} ({m.group(0)}). Use the Backbar name and link to the backbar-dev repository.")
+    if len(sys.argv) == 2:
+        output = Path(sys.argv[1])
+        if not (output / "index.html").is_file():
+            raise SystemExit("The production home page is missing.")
+        for f in output.rglob("*"):
+            if f.is_file() and f.suffix in {".html", ".xml", ".json", ".txt"}:
+                if CHECKS[0][1].search(f.read_text(encoding="utf-8").lower()):
+                    problems.append(f"{f.relative_to(output)} exposes a retired repository path.")
     for p in problems:
         print(p, file=sys.stderr)
     if problems:
