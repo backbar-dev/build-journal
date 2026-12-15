@@ -7,6 +7,21 @@ This site is built from
 and served by the department's server. `site.yaml` records its address and
 who may read each part of it.
 
+## Local tools
+
+With mise installed, run these commands in the checkout.
+
+```sh
+mise install
+mise run setup
+mise exec -- make check
+```
+
+Setup installs PyYAML in the local virtual environment and checks the
+tool versions. Run `mise exec -- make doctor` to repeat the checks offline.
+If you manage the tools yourself, run `make doctor` to compare your
+versions with the project pins. The report goes to `doctor.json`.
+
 ## Editing
 
 - **In the browser:** open `/admin` on the site and sign in. Changes are
