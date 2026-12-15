@@ -202,3 +202,19 @@ fixes and evidence) comes from the build records in backbar-dev/examples
 - Download links are “Download the Bookings brief (Markdown)”,
   “Download the Register brief (Markdown)” and
   “Download the Requests brief (Markdown)”.
+
+## Backbar's names (changes awaiting the owner's approval, 14 December 2026)
+
+These sentences replace the earlier wording for the same text, once approved.
+
+- Note on each page that lists records written before the move: Backbar's components were renamed on 14 December 2026, and their repositories moved to the backbar-dev organisation. Records written before then use the earlier names: vps-app-kit, or the kit, is now Circuit; vps-app-template is now Gas; and vps-base-template, or the scaffold, is now Machine. Their pull requests are in archived repositories, so most are listed without a link.
+- Fact labels on a build: Circuit (was Kit) and Gas (was Template).
+- What Backbar learnt: 17 pull requests to Circuit and Gas came from the builds so far. Each entry names the gap that led to it. (Was: to the kit and the app template.)
+- How these records are kept: A fresh agent builds each app from its brief, the public templates and Circuit, and from nothing else. (Was: and the kit.)
+- The sections of an app's page: The builder was given this brief, Gas and nothing else. (Was: the app template.)
+- Handover declaration: Not yet available. The declaration is written by make generate in Gas, and has not been copied into the build journal yet. (Was: written by make handover, which waits for the app template's pull request #44 to merge.)
+- Make your own, description: Take Gas and a brief to your own coding agent.
+- Make your own, lede: Every app on this site began as a brief given to a fresh coding agent with Gas, the Backbar starting point for an app. You can do the same with your own agent.
+- Make your own, step 1: Create a repository from [Gas on GitHub], with its **Use this template** button, then run `scripts/init.sh` in your clone to name the app. (Gas is at backbar-dev/gas.)
+- Make your own, after the steps: To run the app on a server, follow `docs/DEPLOYING.md` in your repository. The server is a Backbar instance made from [Theatre].
+- Edit history of the club's website: An edit whose subject names vps-static-site-template refers to Block, which was renamed on 14 December 2026.

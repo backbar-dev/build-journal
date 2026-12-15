@@ -4,7 +4,7 @@
   pack adds css/brand-v2.css and preloads its heading and body faces. */ -}}
 {{- $brand := partialCached "hb/brand.html" "brand" -}}
 {{- $packCss := resources.Get (print $brand.base "brand.css") -}}
-{{- /* The pack imports the kit's fonts relative to itself; the kit's fonts are linked below instead. */ -}}
+{{- /* The pack imports Label's fonts relative to itself; Label's fonts are linked below instead. */ -}}
 {{- $css := $packCss.Content | replaceRE `@import[^;]*;` "" -}}
 {{- /* A pack's own fonts sit in its fonts/ folder. Each is published from this
   site at a fingerprinted address under /brands/, with its licence beside it,
@@ -36,7 +36,7 @@
 {{- end }}
 {{- if $brand.v2 }}
   {{- /* The pack's heading and body faces, fetched early so the first view is
-    drawn in them, when vps-site-brands serves them; each file is the face's
+    drawn in them, when Label serves them; each file is the face's
     name without spaces, then -Variable.woff2. */ -}}
   {{- $kitFaces := slice "Atkinson Hyperlegible Next" "Figtree" "Public Sans" "Unbounded" "Source Serif 4" "IBM Plex Sans" "Source Sans 3" -}}
   {{- range uniq (slice $brand.info.type.heading "Figtree") }}{{ if in $kitFaces . }}

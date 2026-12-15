@@ -13,7 +13,7 @@
     {{- with $e.counts }}
     <p class="jr-ev-meta">{{ .pass }} passed, {{ .fail }} failed, {{ .error }} errors, {{ .not_checked }} not checked, {{ .not_applicable }} not applicable and {{ .accepted_exception }} accepted exceptions.</p>
     {{- end }}
-    {{- with $e.excerpt }}<pre class="jr-excerpt">{{ . }}</pre>{{ end }}
+    {{- with $e.excerpt }}<pre class="jr-excerpt">{{ replaceRE `(?m)^(ok[ \t]+)github\.com/[^/\s]+/[^/\s]+` "${1}…" . }}</pre>{{ end }}
     <p class="jr-ev-meta">
     {{- range $e.evidence }}
       {{- /* Catalogue log paths are relative to the source archive, outside the Journal. */ -}}

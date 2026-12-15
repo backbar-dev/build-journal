@@ -24,7 +24,7 @@
     </dl>
 
     <h2 id="brief">The brief</h2>
-    <p>The builder was given this brief, the app template and nothing else.</p>
+    <p>The builder was given this brief, Gas and nothing else.</p>
     {{- with $a.brief }}
     {{ partial "jr/brief.html" (dict "app" $a.app "id" (print "brief-" $a.app) "text" .) }}
     {{- else }}
@@ -72,7 +72,7 @@
     <dl class="jr-links">
       <div><dt>Source</dt><dd>{{ with $r.links.source.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The source is published when the app's repository is made public." }}{{ end }}</dd></div>
       <div><dt>Tests</dt><dd>{{ with $r.links.tests.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The tests are published with the source." }}{{ end }}</dd></div>
-      <div><dt>Handover declaration</dt><dd>{{ with $r.links.handover_declaration.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The declaration is written by make handover, which waits for the app template's pull request #44 to merge." }}{{ end }}</dd></div>
+      <div><dt>Handover declaration</dt><dd>{{ with $r.links.handover_declaration.url }}<a href="{{ . }}">{{ . }}</a>{{ else }}{{ partial "jr/notyet.html" "The declaration is written by make generate in Gas, and has not been copied into the build journal yet." }}{{ end }}</dd></div>
       <div><dt>Development conversation</dt><dd>{{ partial "jr/notyet.html" "The builder's written report exists, and sanitised excerpts of the conversation have not been published." }}</dd></div>
       <div><dt>No AI at runtime</dt><dd>{{ partial "jr/notyet.html" "The claim rests on the app's declaration and the server's egress enforcement, which are not yet published for this app." }}</dd></div>
     </dl>
@@ -83,6 +83,7 @@
     {{- else }}
     {{- with $a.rejected }}
     <p>Each of these builds of the app carried one deliberate defect. The record shows whether the platform's own check refused it, from a real run.</p>
+    {{ partial "jr/renamed.html" . }}
     <ul class="jr-evs">{{ range . }}{{ partial "jr/evidence.html" . }}{{ end }}</ul>
     {{- else }}
     <p>{{ partial "jr/notyet.html" "No deliberate defect has been planted in this app yet." }}</p>

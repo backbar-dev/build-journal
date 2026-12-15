@@ -46,7 +46,7 @@ server repo:
    server. The server deploys the change. For emergency sections, server CI
    flags the new card role, Emergency access; approve it if its paths match
    the site block.
-7. On the gateway's admin pages, give the site's User role to the people who
+7. On Interlock's admin pages, give the site's User role to the people who
    read the pages that need sign-in, emergency sections included. For
    emergency sections, create an Emergency access card on the app's page
    for each place that keeps one, with one of the site's card pages. If the
@@ -62,8 +62,9 @@ site's last build.
 
 Three server changes support the Handbook layout. Until each is in place,
 the site still works, and the part that depends on it stays off. The first
-two come with the gateway's guard catalogue from vps-scaffold-auth 8292e55
-onwards, in the server's `apps/auth/auth.caddy`.
+two come with the guard catalogue of Interlock, the gateway, from commit
+8292e55 onwards (made before Interlock moved to its present repository), in
+the server's `apps/auth/auth.caddy`.
 
 - **The `role_gate_person` guard.** A site with `signed_in` sections guards
   them with `import role_gate_person "<slug>" "user"`, which admits only a
@@ -77,7 +78,7 @@ onwards, in the server's `apps/auth/auth.caddy`.
   whose catalogue is older than 8292e55, the gate does not send the header,
   so no page that needs sign-in is saved on any device and "Recently
   viewed" stays empty. Public pages are saved either way.
-- **The sign-out cookie.** When someone signs out, the gateway sets a
+- **The sign-out cookie.** When someone signs out, Interlock sets a
   cookie that the site can read, holding the time of the sign-out. The
   cookie is named `vps_signed_out`, or `__Secure-vps_signed_out` under TLS
   on a gateway that prefixes its cookies, and such a gateway sets both names

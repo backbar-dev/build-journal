@@ -73,7 +73,7 @@ KIT_MODULE = "github.com/backbar-dev/label"
 DEFAULT_BRAND = {"name": "neutral", "module": KIT_MODULE}
 VENDOR = ROOT / "_vendor"
 GO_MOD = ROOT / "go.mod"
-# The files every pack holds (the brand pack contract in vps-site-brands).
+# The files every pack holds (the brand pack contract in Label).
 PACK_FILES = ("brand.yaml", "brand.css", "logo.svg", "logo-on-band.svg", "icon.svg")
 PACK_NAME_RE = re.compile(r"^[a-z][a-z0-9-]{0,31}$")
 # A Go module path: a host with a dot, then one or more path elements.
@@ -1257,7 +1257,7 @@ def caddy_block(site: dict) -> str:
         for s in site["sections"]:
             if s["access"] == "signed_in":
                 lines.append(f"#   /{s['path']}/: {s['reason']}")
-        lines.append("# role_gate_person needs the gateway catalogue from vps-scaffold-auth 8292e55 or later.")
+        lines.append("# role_gate_person needs the gateway catalogue from Interlock commit 8292e55 or later.")
     if site["cms"]:
         lines.append("# Saving through the content editor at /admin needs the site's role in the")
         lines.append("# CMS app, which the cms-auth broker checks.")
@@ -1404,7 +1404,7 @@ def cmd_snippet() -> int:
     out.append("")
     if paths_with(site, "signed_in"):
         out.append("   The site has signed_in sections, guarded by role_gate_person. The server's")
-        out.append("   apps/auth/auth.caddy needs the gateway catalogue from vps-scaffold-auth 8292e55")
+        out.append("   apps/auth/auth.caddy needs the gateway catalogue from Interlock commit 8292e55")
         out.append("   or later; with an older one, check-caddy-adapt.sh fails and Caddy would not start.")
         out.append("")
     gated = site["access"] == "protected" or is_mixed(site)
