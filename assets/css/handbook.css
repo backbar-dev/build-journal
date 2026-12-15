@@ -234,6 +234,7 @@ h2:hover > .hb-anchor, h3:hover > .hb-anchor, .hb-anchor:focus-visible { opacity
 .hb-menu:not([hidden]) { animation: hb-slide var(--hb-motion) ease; }
 .hb-menu-head { display: flex; align-items: center; justify-content: space-between; }
 .hb-menu-title { margin: 0; font: 800 var(--text-lg)/1.2 var(--brand-font-heading); }
+.hb-menu-close { flex-shrink: 0; }
 .hb-menu-close, .hb-menu-button { min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid currentColor; border-radius: var(--radius-m); background: none; color: inherit; font: 700 var(--text-sm)/1 var(--brand-font-body); cursor: pointer; }
 
 .hb-toc-phone { display: none; margin: 0 0 var(--space-5); border: 1px solid var(--brand-rule); border-radius: var(--radius-m); }

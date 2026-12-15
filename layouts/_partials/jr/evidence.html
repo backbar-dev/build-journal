@@ -16,7 +16,14 @@
     {{- with $e.excerpt }}<pre class="jr-excerpt">{{ . }}</pre>{{ end }}
     <p class="jr-ev-meta">
     {{- range $e.evidence }}
-      {{- if .url }}<a href="{{ .url }}">{{ .label }}</a>{{ else }}{{ .label }}: <span class="jr-missing">{{ .withheld }}</span>{{ end }}
+      {{- /* Catalogue log paths are relative to the source archive, outside the Journal. */ -}}
+      {{- if hasPrefix (.url | default "") "rejected-builds/runs/" }}
+        <span class="jr-missing">The full log is unavailable in the Journal.</span>
+      {{- else if .url }}
+        <a href="{{ .url }}">{{ .label }}</a>
+      {{- else }}
+        {{ .label }}: <span class="jr-missing">{{ .withheld }}</span>
+      {{- end }}
     {{- end }}
     </p>
   </div>

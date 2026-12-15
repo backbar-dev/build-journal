@@ -3,9 +3,6 @@
   listed, because they share its readers. */ -}}
 {{ define "main" }}
 {{- $sec := partial "hb/section.html" . -}}
-<div class="hb-shell">
-  {{ partial "hb/side.html" . }}
-  <main id="content" class="hb-main">
     {{ partial "hb/page-head.html" . }}
     <div class="content">{{ .Content }}</div>
     {{- with .Pages.ByWeight }}
@@ -19,6 +16,4 @@
     </ul>
     {{- end }}
     {{ partial "hb/page-end.html" . }}
-  </main>
-</div>
 {{ end }}

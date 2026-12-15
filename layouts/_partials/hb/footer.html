@@ -1,7 +1,7 @@
-{{- /* The footer band, in the pack's footer colour. */ -}}
-{{- $brand := partialCached "hb/brand.html" "brand" -}}
 <footer class="hb-footer">
   <div class="hb-footer-inner">
-    <p>{{ site.Title }}{{ with $brand.info.organisation }} · {{ . }}{{ end }}</p>
+    <a href="{{ site.Home.RelPermalink }}">The Build Journal</a>
+    <a href="{{ "method/" | relURL }}">How we keep the records</a>
+    <a href="https://southbay.backbar.run/">South Bay Sailing Club</a>
   </div>
 </footer>

@@ -1,0 +1,12 @@
+{{- /* Use the Journal shell for the generated Tags and Categories indexes. */ -}}
+{{ define "main" }}
+    {{ partial "hb/page-head.html" . }}
+    <div class="content">{{ .Content }}</div>
+    {{- with .Pages.ByTitle }}
+    <ul class="jr-next">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+{{ end }}

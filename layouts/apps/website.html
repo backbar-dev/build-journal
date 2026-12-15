@@ -4,10 +4,7 @@
   site's repository. A missing item is shown as not yet available. */ -}}
 {{ define "main" }}
 {{- $h := hugo.Data.site_history -}}
-<div class="hb-shell">
-  {{ partial "hb/side.html" . }}
-  <main id="content" class="hb-main jr">
-    <nav class="hb-crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">Home</a></nav>
+    {{ partial "hb/crumbs.html" . }}
     <header class="jr-head">
       <h1>{{ .Title }}</h1>
       <p class="hb-lede">{{ .Description }}</p>
@@ -21,7 +18,7 @@
     </dl>
 
     <h2 id="editing">How the site is edited</h2>
-    <p>Visitors to the demonstration cannot edit the club's website. This page lists every edit made to it.</p>
+    <p>Visitors to the demonstration cannot edit the club's website. This page shows the edits the journal has recorded from before the repository was published and from its main branch since then. Work still on other branches is outside this history.</p>
 
     <h2 id="history">The edit history</h2>
     {{- with $h.commits }}
@@ -42,6 +39,4 @@
     {{- with $h.withheld }}{{ $n := int . }}
     <p>{{ partial "jr/notyet.html" (printf "%d %s not listed, because %s did not pass the privacy check." $n (cond (eq $n 1) "edit is" "edits are") (cond (eq $n 1) "its message" "their messages")) }}</p>
     {{- end }}
-  </main>
-</div>
 {{ end }}

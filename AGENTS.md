@@ -1,11 +1,8 @@
 # Rules for working on this site
 
-Use the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for shared practices. If available, run `backbar guide site`. Follow this repository’s checks and release rules.
+Use the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for shared practices. Run `backbar guide site` when available. Follow this site's checks and release rules.
 
-This site is built by the department's server and served beside other
-sites and apps, some of which hold staff and patient information. A few
-rules are not negotiable. CI enforces each of them; this file explains them
-so that your changes pass the first time.
+This site shares a server with other sites and apps. CI enforces the rules below.
 
 Read `docs/COPY.md` before writing anything a person will read, and
 `docs/CONTENT.md` before adding pages or images.
@@ -181,7 +178,7 @@ the answer into `site.yaml`; then run `make access`.
    what is the pack's name and which repository holds it?" Set `brand` to
    the pack's `name` and the Go `module` that holds it, such as
    `name: acme` and `module: github.com/your-org/site-brand`. Without one,
-   keep `name: neutral` and the Label module pinned by this site.
+   keep `name: neutral` and `module: github.com/backbar-dev/label`.
    Then run `make access` and `make brands`, and commit `go.mod`, `go.sum`,
    `hugo.toml` and `_vendor/`. If `make brands` cannot read a private pack
    repository, ask the author to run `gh auth setup-git` and try again.
