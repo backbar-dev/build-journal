@@ -170,7 +170,7 @@
       "state": "verified",
       "note": "The owner approved the exact decision wording on 11 December 2026.",
       "evidence": [
-        "https://github.com/uppertoe/vps-base-template/blob/3a63f830b3d751ccdd7bb3e8cfa27491b5c620ee/design-docs/decisions/premise-cycle.md"
+        "https://github.com/backbar-dev/machine/blob/0c3b407e27eb505313751ddf7f151a84b5260f95/design-docs/decisions/premise-cycle.md"
       ]
     }
   ],
