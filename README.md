@@ -1,7 +1,5 @@
 # How it was built
 
-Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide site` and `backbar guide engineering`.
-
 This site is built from
 [Block](https://github.com/backbar-dev/block)
 and served by the department's server. `site.yaml` records its address and
@@ -28,7 +26,7 @@ versions with the project pins. The report goes to `doctor.json`.
   saved to this repository in your name, and the site is rebuilt within a
   minute or two.
 - **With an assistant:** open this repository with your assistant, which
-  follows `AGENTS.md`. Run `make check` before every commit.
+  follows [AGENTS.md](AGENTS.md). Run `make check` before every commit.
 
 `docs/CONTENT.md` explains how pages, sections and images work, and
 `docs/COPY.md` describes the site's writing style.
