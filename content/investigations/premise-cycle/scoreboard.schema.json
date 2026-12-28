@@ -1,0 +1,797 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Premise cycle scoreboard record, draft 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cycle",
+    "brief",
+    "state",
+    "attempts",
+    "models",
+    "metrics",
+    "environments",
+    "prerequisites",
+    "acceptance",
+    "ledger",
+    "cost_cap_usd",
+    "cost_complete",
+    "findings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "cycle": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "brief": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "preparing",
+        "commissioning",
+        "building",
+        "observing",
+        "handover",
+        "complete",
+        "stopped"
+      ],
+      "description": "complete means every measured stage finished, with evidence; stopped preserves a failed, blocked or aborted cycle. A public write-up can exist in any state."
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stage",
+          "outcome",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "running",
+              "passed",
+              "failed",
+              "blocked",
+              "aborted"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "model",
+          "tier",
+          "reason",
+          "evidence"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_touches",
+        "owner_minutes",
+        "owner_touches_with_unknown_time",
+        "engineering_leakage",
+        "business_questions",
+        "unattended_total_days",
+        "unattended_longest_days",
+        "faults_attempted",
+        "faults_recovered_unassisted",
+        "alerts_sent",
+        "handover_questions",
+        "requests_per_second",
+        "p95_latency",
+        "memory_peak",
+        "actual_cost",
+        "estimated_cost",
+        "complexity_added",
+        "complexity_removed"
+      ],
+      "properties": {
+        "owner_touches": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "owner_minutes": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "minutes"
+                }
+              }
+            }
+          ]
+        },
+        "owner_touches_with_unknown_time": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "engineering_leakage": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "business_questions": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "unattended_total_days": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "days"
+                }
+              }
+            }
+          ]
+        },
+        "unattended_longest_days": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "days"
+                }
+              }
+            }
+          ]
+        },
+        "faults_attempted": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "faults_recovered_unassisted": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "alerts_sent": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "handover_questions": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "requests_per_second": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "requests/second"
+                }
+              }
+            }
+          ]
+        },
+        "p95_latency": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "milliseconds"
+                }
+              }
+            }
+          ]
+        },
+        "memory_peak": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "MiB"
+                }
+              }
+            }
+          ]
+        },
+        "actual_cost": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "USD"
+                }
+              }
+            }
+          ]
+        },
+        "estimated_cost": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "USD"
+                }
+              }
+            }
+          ]
+        },
+        "complexity_added": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        },
+        "complexity_removed": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measurement"
+            },
+            {
+              "properties": {
+                "unit": {
+                  "const": "count"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purpose",
+          "reference",
+          "capacity_mib",
+          "release",
+          "evidence"
+        ],
+        "properties": {
+          "purpose": {
+            "enum": [
+              "commissioning",
+              "demo_observation",
+              "fault_drill",
+              "load"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "capacity_mib": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "release": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "state",
+          "note",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "verified",
+              "blocked"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "verified"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_sha256",
+        "scorer_revision",
+        "review",
+        "state"
+      ],
+      "properties": {
+        "spec_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scorer_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "frozen",
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "frozen",
+                  "passed",
+                  "failed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "spec_sha256": {
+                "type": "string"
+              },
+              "scorer_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "review": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ledger": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cost_cap_usd": {
+      "const": 6
+    },
+    "cost_complete": {
+      "type": "boolean"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "state",
+        "unit",
+        "evidence",
+        "note"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "measured",
+            "partial",
+            "not_started",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "count",
+            "minutes",
+            "days",
+            "USD",
+            "requests/second",
+            "milliseconds",
+            "MiB"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "measured"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "unknown",
+                  "not_started"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unit": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "evidence": {
+                "minItems": 1
+              },
+              "note": {
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "cost_complete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "properties": {
+              "actual_cost": {
+                "properties": {
+                  "state": {
+                    "const": "measured"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ledger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attempts": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "passed",
+                    "failed"
+                  ]
+                },
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "models": {
+            "minItems": 1
+          },
+          "environments": {
+            "minItems": 1
+          },
+          "prerequisites": {
+            "minItems": 6,
+            "items": {
+              "properties": {
+                "state": {
+                  "const": "verified"
+                }
+              }
+            }
+          },
+          "acceptance": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "passed",
+                  "failed"
+                ]
+              }
+            }
+          },
+          "cost_complete": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}
