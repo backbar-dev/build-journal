@@ -1,0 +1,17 @@
+{
+  "schema": "backbar.evidence/1",
+  "id": "closed-loop.stage0.outcome-1",
+  "subject": "Outcome of closed-loop.stage0.prediction-1",
+  "prediction_id": "closed-loop.stage0.prediction-1",
+  "recorded_at": "2026-12-09T09:56:29Z",
+  "outcome": "inconclusive",
+  "against_prediction": {
+    "mandatory_context_tokens": {"predicted": "fall by at least 50 per cent", "observed": "5,440 to 1,497, a fall of 72 per cent", "met": true},
+    "cost_per_build": {"predicted": "fall by at least 15 per cent in at least three of four treatment builds", "observed": "baseline mean US$1.61, treatment mean US$1.50, a fall of 7 per cent; two of four treatment builds were at least 15 per cent below the baseline mean (Register fell 36 per cent, Requests rose 29 per cent)", "met": false},
+    "first_pass_acceptance": {"predicted": "at the baseline rate or better", "observed": "0 of 4 in each arm, so the measure could not tell the arms apart", "met": "not informative"},
+    "new_invariant_violations": {"predicted": "none", "observed": "none; every invariant the treatment builds violated was also violated by a baseline build of the same brief", "met": true}
+  },
+  "rule_applied": "Retain needs the cost reduction in at least three of four treatment builds. It appeared in two, so the outcome is inconclusive and not revert, because no new violation appeared and acceptance did not fall.",
+  "suite_note": "Both suites were revised from version 1 to version 2 after the pilot builds, before any treatment build ran, because version 1 could not reach pages that an app's home page did not link to. All eight builds are scored on version 2. The version 1 results of the two pilot builds were kept privately and are superseded.",
+  "limits": "Eight builds. No build passed first time, so nothing here shows whether the reduced context changes pass rates. Variance of the cheap model is unknown. The suites were written by Sonnet agents, and the same organisation wrote the platform, the briefs and the runner."
+}
