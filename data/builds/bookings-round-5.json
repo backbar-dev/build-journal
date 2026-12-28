@@ -802,12 +802,12 @@
     {
      "commit": "ac7e9ea",
      "title": "Briefs after round 5",
-     "withheld": "backbar-dev/examples is private until launch"
+     "withheld": "the public backbar-dev/examples repository does not include this commit"
     },
     {
      "commit": "1531297",
      "title": "The owner confirms the sessions, room hours and booking limits",
-     "withheld": "backbar-dev/examples is private until launch"
+     "withheld": "the public backbar-dev/examples repository does not include this commit"
     }
    ],
    "fixed_by": [],
@@ -822,7 +822,7 @@
     {
      "commit": "ac7e9ea",
      "title": "Briefs after round 5",
-     "withheld": "backbar-dev/examples is private until launch"
+     "withheld": "the public backbar-dev/examples repository does not include this commit"
     }
    ],
    "fixed_by": [],
