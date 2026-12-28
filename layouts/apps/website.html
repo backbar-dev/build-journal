@@ -8,6 +8,7 @@
     <header class="jr-head">
       <h1>{{ .Title }}</h1>
       <p class="hb-lede">{{ .Description }}</p>
+      <p class="jr-live"><a href="https://southbay.backbar.run/handbook/" rel="noreferrer">Visit the Front desk <span aria-hidden="true">↗</span></a></p>
     </header>
 
     <dl class="jr-facts jr-facts--app">
@@ -20,7 +21,7 @@
     <h2 id="editing">How the site is edited</h2>
     <p>Visitors to the demonstration cannot edit the club's website. This page shows the edits the journal has recorded from before the repository was published and from its main branch since then. Work still on other branches is outside this history.</p>
 
-    <h2 id="history">The edit history</h2>
+    <h2 id="history">Recorded edits{{ with $h.commits }} through {{ (index . 0).at.date }}{{ end }}</h2>
     {{- with $h.commits }}
     <ol class="jr-rows">
       {{- range . }}

@@ -1,6 +1,6 @@
 ---
 title: "Requests"
-description: "Members send maintenance, administrative and general requests, and follow each one to its resolution."
+description: "Ask the committee about the clubroom, report a fault or read a reply."
 app: "requests"
 toc: false
 ---

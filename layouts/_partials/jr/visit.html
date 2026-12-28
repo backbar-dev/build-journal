@@ -1,0 +1,8 @@
+{{- /* Keep today’s app and repository separate from evidence of a specific build. */ -}}
+{{- $app := . -}}
+{{- with index hugo.Data.demos $app }}
+<p class="jr-live">
+  <a href="{{ .url }}" rel="noreferrer">{{ .action }} at South Bay <span aria-hidden="true">↗</span></a>
+  <a href="https://github.com/backbar-dev/{{ $app }}">Current source on GitHub</a>
+</p>
+{{- end }}

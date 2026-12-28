@@ -4,9 +4,10 @@
 {{- $r := index hugo.Data.builds .Params.record -}}
     {{ partial "hb/crumbs.html" . }}
     <header class="jr-head">
-      <p class="jr-kicker">Round {{ $r.round }}</p>
+      <p class="jr-kicker">Build record · Round {{ $r.round }}</p>
       <h1>{{ $r.title }}</h1>
-      <p class="hb-lede">{{ $r.summary }}</p>
+      <p class="hb-lede"><strong>Goal for this round</strong> · {{ $r.summary }}</p>
+      {{ partial "jr/visit.html" $r.app }}
     </header>
     {{- if eq $r.recording "reconstructed" }}
     <aside class="jr-notice">
@@ -75,7 +76,8 @@
     <div class="jr-next"><a href="{{ .RelPermalink }}#brief">{{ .LinkTitle }} · The brief</a></div>
     {{- end }}
 
-    <h2 id="links">Source, tests and deployment</h2>
+    <h2 id="links">Source, tests and deployment in round {{ $r.round }}</h2>
+    <p>The notes below describe what was available at the time of this build.</p>
     <dl class="jr-links">
       {{- range $k := slice "source" "tests" "access_matrix" "handover_declaration" "deploy_evidence" }}
       {{- $l := index $r.links $k }}

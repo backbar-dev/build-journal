@@ -12,31 +12,37 @@
     </figure>
   </header>
   <div class="jr-reading">
-    <article>
-      <p class="jr-opening">A club member reports a torn sail. Someone needs to find the boat in the register, arrange the repair and make sure nobody else books it for Saturday.</p>
-      <p>We asked three AI agents to build one app each. Each started with a brief and the same Backbar templates. The club is fictional. The build records are real.</p>
-      <h2>Who gets the boat?</h2>
-      <p>The bookings test sent forty requests for the same slot to two copies of the app at once. Only one booking made it into the diary.</p>
-      <p><a href="{{ "builds/bookings-round-5/" | relURL }}">Read the Bookings build record</a></p>
-      <h2>What changed after the builds</h2>
-      <p>When a builder got stuck, the maintainers looked for a change that would help the next one. <a href="{{ "learnt/" | relURL }}">Follow the changes</a> from each finding to the code that addressed it.</p>
-      <p><a href="{{ "investigations/" | relURL }}">Investigations</a> · <a href="{{ "make/" | relURL }}">Make your own app</a></p>
+    <article aria-labelledby="builds">
+      <h2 id="builds">Try the apps at South Bay</h2>
+      <ul class="jr-visit">
+        {{- range $app := slice "register" "bookings" "requests" }}
+          {{- $demo := index hugo.Data.demos $app }}
+          {{- $a := index hugo.Data.apps $app }}
+          {{- $r := index hugo.Data.builds $a.latest }}
+          <li>
+            <a class="jr-task" href="{{ $demo.url }}" rel="noreferrer"><strong>{{ $a.title }}</strong>{{ $demo.action }} <span aria-hidden="true">↗</span></a>
+            <div>
+              <a href="{{ printf "apps/%s/" $app | relURL }}" aria-label="{{ $a.title }} brief and source">Brief and source</a>
+              {{- with site.GetPage (print "/builds/" $a.latest) }}
+              <a href="{{ .RelPermalink }}" aria-label="{{ $a.title }} build record, round {{ $r.round }}">Round {{ $r.round }}</a>
+              {{- end }}
+            </div>
+          </li>
+        {{- end }}
+      </ul>
+      <p class="jr-note">Everyone can see what you enter. Use fictional details only. The demo resets every 12 hours.</p>
+      <h2>One slot, forty requests</h2>
+      <p>In the <a href="{{ "builds/bookings-round-5/" | relURL }}">original Bookings test</a>, two copies of the app received forty requests for the same slot at once. Only one booking reached the diary. Today’s demo saves sailing plans without reserving a boat.</p>
     </article>
-    <aside aria-labelledby="builds">
-      <h2 id="builds">From the archive</h2>
-      {{ range (site.GetPage "/builds").Pages.ByWeight }}
-        {{ $r := index hugo.Data.builds .Params.record }}
-        <details>
-          <summary>{{ $r.title }}</summary>
-          <p>{{ $r.summary }}</p>
-          <p><a href="{{ .RelPermalink }}">Build record · Round {{ $r.round }}</a></p>
-          <p><a href="{{ printf "apps/%s/" $r.app | relURL }}">Brief and evidence</a></p>
-        </details>
-      {{ end }}
-      {{ with site.GetPage "/apps/website" }}
-        <details><summary>{{ .Title }}</summary><p><a href="{{ .RelPermalink }}">Read the site’s edit history</a></p></details>
-      {{ end }}
-      <p><a href="{{ "builds/" | relURL }}">All build records</a></p>
+    <aside aria-labelledby="more">
+      <h2 id="more">Behind the builds</h2>
+      <ul class="jr-next">
+        <li><a href="{{ "apps/website/" | relURL }}">The club website</a><span>Read the edit history or visit the Front desk.</span></li>
+        <li><a href="{{ "learnt/" | relURL }}">What Backbar learnt</a><span>Follow a finding to the change it prompted.</span></li>
+        <li><a href="{{ "investigations/" | relURL }}">Investigations</a></li>
+        <li><a href="{{ "make/" | relURL }}">Make your own app</a></li>
+        <li><a href="{{ "builds/" | relURL }}">All build records</a></li>
+      </ul>
     </aside>
   </div>
 {{ end }}
