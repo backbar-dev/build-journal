@@ -1,6 +1,6 @@
 ---
 title: "Bookings"
-description: "Members book the club's boats and rooms without double-booking them."
+description: "Choose a day and session for a sail. Saving a plan does not reserve a boat."
 app: "bookings"
 toc: false
 ---

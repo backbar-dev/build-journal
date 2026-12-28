@@ -1,4 +1,7 @@
 /* Atlas field notes. Both faces ship with Label. */
+/* Keep the round and the current app distinct when returning from an app. */
+@view-transition { navigation: none; }
+
 :root[data-brand="atlas"] {
   --brand-ground: #fcfcf9;
   --brand-ink: #232f34;
@@ -59,10 +62,19 @@ body.hb { font: 18px/1.58 var(--jr-serif); }
 .hb .jr-reading h2 { font-size: 24px; letter-spacing: -.035em; margin: 1em 0 .5em; padding: 0; border: 0; }
 .jr-reading aside { font-size: 16px; }
 .hb .jr-reading aside h2 { margin: 0; padding: 0 0 13px; }
-.jr-reading details { border-top: 1px solid var(--brand-rule); }
-.jr-reading details:last-of-type { border-bottom: 1px solid var(--brand-rule); margin-bottom: 1rem; }
-.jr-reading summary { padding: .9rem 0; font-weight: 600; }
-.jr-reading summary::before { display: inline-block; width: 1.5em; color: var(--brand-accent); }
+.hb .jr-reading #builds { margin: 0; padding-bottom: 13px; }
+.jr-visit { margin: 0 0 1rem; padding: 0; list-style: none; border-bottom: 1px solid var(--brand-ink); }
+.jr-visit li, .jr-visit div, .jr-live { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; }
+.jr-visit li { justify-content: space-between; padding-block: 10px; border-top: 1px solid var(--brand-rule); }
+.jr-visit a, .jr-live a { display: inline-block; box-sizing: border-box; min-height: 44px; padding-block: 11px; font: 600 1rem/1.35 var(--jr-sans); text-underline-offset: .2em; }
+.jr-visit .jr-task { padding-block: 4px; }
+@media (max-width: 24rem) {
+  .jr-visit .jr-task { flex-basis: 100%; }
+}
+.jr-task strong { display: block; font: 600 1.45rem/1.35 var(--jr-serif); letter-spacing: -.03em; color: var(--brand-ink); }
+.jr-visit a:hover, .jr-visit a:focus-visible, .jr-live a:hover, .jr-live a:focus-visible { text-decoration: underline; }
+.jr-live { margin: .25rem 0 .75rem; }
+.jr-reading .jr-next { margin: 0; }
 .jr-home-body a { text-underline-offset: .2em; }
 .jr-home-body .hb-crumbs, .jr-facts, .jr-rows, .jr-links, .jr-ev-meta, .jr-kicker, .jr-label { font-family: var(--jr-sans); }
 @media (max-width: 820px) {

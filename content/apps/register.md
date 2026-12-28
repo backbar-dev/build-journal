@@ -1,6 +1,6 @@
 ---
 title: "Register"
-description: "An equipment register that tracks the club's boats and gear, their condition and who has them on loan."
+description: "Find a boat, check its condition and report damage to its gear."
 app: "register"
 toc: false
 ---

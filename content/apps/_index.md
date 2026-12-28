@@ -1,5 +1,5 @@
 ---
 title: "The apps"
-description: "How each of the club's apps was built: its brief, its time, its decisions, its first failures and what the platform refused."
+description: "The apps you can try at South Bay and the original briefs behind them."
 weight: 2
 ---

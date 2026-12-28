@@ -1,0 +1,17 @@
+{
+  "register": {
+    "action": "Find a dinghy",
+    "url": "https://register.demo.backbar.run/assets?q=two-person",
+    "description": "Find a boat, check its condition and report damage to its gear."
+  },
+  "bookings": {
+    "action": "Plan a sail",
+    "url": "https://bookings.demo.backbar.run/bookings",
+    "description": "Choose a day and session for a sail. Saving a plan does not reserve a boat."
+  },
+  "requests": {
+    "action": "Ask the club",
+    "url": "https://requests.demo.backbar.run/requests",
+    "description": "Ask the committee about the clubroom, report a fault or read a reply."
+  }
+}

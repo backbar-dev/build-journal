@@ -1,4 +1,4 @@
 ---
 title: "A sailing club in three builds"
-description: "How South Bay’s requests, equipment register and bookings took shape on one small server."
+description: "Three AI agents each built an app for South Bay Sailing Club. Each started with the same templates and a different brief."
 ---
